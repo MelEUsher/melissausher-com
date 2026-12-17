@@ -73,7 +73,7 @@ test('Experience lists every role newest first, from the resume data', async ({ 
     'Marketing Operations & CRM (GoHighLevel), Elev8Tek',
     'Junior Software Developer, TechJoy Software',
     'Academic Recruiting Counselor | Enrollment & Admissions, Job Corps',
-    'Emergency Communications Supervisor, Johnson County',
+    'Emergency Communications Supervisor, Johnson County Emergency Communications',
     'Independent Sales Representative | Agency Owner, Farmers Insurance',
     'Independent Sales Representative, GMAC Real Estate',
     'Independent Sales Representative & Office Manager, Fire Specialists, Inc.',

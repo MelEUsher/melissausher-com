@@ -1251,3 +1251,197 @@
     text-underline-offset: 3px;
   }
 }
+
+/* ---------- Contact form (build step 11) ---------- */
+@layer components {
+  .form {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .form.is-leaving {
+    opacity: 0;
+    transition: opacity 250ms ease-out;
+  }
+
+  .form__note {
+    color: var(--color-sage);
+    font-size: 0.9375rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .field label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ivory);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    border: 1px solid var(--color-ivory);
+    border-radius: 4px;
+    padding: 0.75rem 0.875rem;
+    transition: border-width 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  .field input {
+    min-height: 48px;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  .field input[readonly],
+  .field textarea[readonly] {
+    cursor: progress;
+  }
+
+  .field--error input,
+  .field--error textarea {
+    border: 2px solid var(--color-error-border);
+  }
+
+  .field__error {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-error-text);
+    font-size: 0.9375rem;
+  }
+
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .form__trap {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__summary,
+  .form__alert {
+    background: var(--color-navy-raised);
+    color: var(--color-ivory);
+    border-left: 4px solid var(--color-error-text);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+  }
+
+  .form__summary[hidden],
+  .form__alert[hidden] {
+    display: none;
+  }
+
+  .form__summary-title {
+    font-weight: 600;
+  }
+
+  .form__summary ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .form__summary a {
+    color: var(--color-ivory);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .form__send {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .form__send {
+      width: auto;
+      justify-self: start;
+      min-width: 8rem;
+    }
+  }
+
+  .form__send[aria-disabled="true"] {
+    cursor: progress;
+  }
+
+  .sending-dots {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .sending-dots[hidden] {
+    display: none;
+  }
+
+  .sending-dots span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: dot-pulse 900ms ease-in-out infinite;
+  }
+
+  .sending-dots span:nth-child(2) {
+    animation-delay: 150ms;
+  }
+
+  .sending-dots span:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sending-dots {
+      display: none !important;
+    }
+
+    .form.is-leaving {
+      transition: none;
+    }
+  }
+
+  .form__sent {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.35;
+    color: var(--color-ivory);
+    animation: fade-in 250ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form__sent {
+      animation: none;
+    }
+  }
+}

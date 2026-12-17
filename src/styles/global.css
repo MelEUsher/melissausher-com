@@ -1223,3 +1223,31 @@
     break-inside: avoid;
   }
 }
+
+/* ---------- No-JavaScript form result pages (build step 10) ---------- */
+@layer components {
+  .result-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding-block: 4rem;
+  }
+
+  .result-page__line {
+    font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+    line-height: 1.25;
+    max-width: 30ch;
+  }
+
+  .result-page__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-brass);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

@@ -1,0 +1,117 @@
+---
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('resume', 'engineering');
+if (!entry) throw new Error('Resume entry "engineering" is missing.');
+const r = entry.data;
+
+/** Entity-encode the address so it is not a plain string in the HTML source (deterrence only). */
+const encode = (value: string) => Array.from(value, (ch) => `&#${ch.codePointAt(0)};`).join('');
+---
+
+<article id="resume" class="resume" aria-labelledby="resume-name">
+  <header class="resume__header">
+    <h1 id="resume-name" class="resume__name">{r.name}</h1>
+    <p class="resume__headline">{r.headline}</p>
+    <p class="resume__line">{r.location}</p>
+    <p class="resume__line">
+      <span set:html={encode(r.email)} />
+      {
+        r.profiles.map((p) => (
+          <>
+            {' | '}
+            <a href={p.url}>{p.label}</a>
+          </>
+        ))
+      }
+    </p>
+  </header>
+
+  <section class="resume__section" aria-labelledby="resume-skills">
+    <h2 id="resume-skills" class="resume__heading">Technical Skills</h2>
+    <ul class="resume__skills">
+      {
+        r.skills.map((s) => (
+          <li>
+            <strong>{s.label}:</strong> {s.items}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="resume__section" aria-labelledby="resume-experience">
+    <h2 id="resume-experience" class="resume__heading">Experience</h2>
+    {
+      r.experience.map((job) => {
+        const org = job.orgNote ? `${job.org} (${job.orgNote})` : job.org;
+        if (job.roles.length === 1 && !job.dates) {
+          const [role] = job.roles;
+          return (
+            <div class="resume__job">
+              <p class="resume__role">
+                <strong>{role!.title}</strong> | {org} | {role!.dates}
+              </p>
+              <ul class="resume__bullets">
+                {role!.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+        return (
+          <div class="resume__job">
+            <p class="resume__org">
+              <strong>{org}</strong>
+              {job.dates && <> | {job.dates}</>}
+            </p>
+            {job.roles.map((role) => (
+              <div class="resume__subrole">
+                <p class="resume__role">
+                  <strong>{role.title}</strong> | {role.dates}
+                </p>
+                <ul class="resume__bullets">
+                  {role.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <section class="resume__section" aria-labelledby="resume-projects">
+    <h2 id="resume-projects" class="resume__heading">Projects</h2>
+    {
+      r.projects.map((p) => (
+        <div class="resume__job">
+          <p class="resume__role">
+            <strong>{p.name}</strong>
+          </p>
+          <p class="resume__stack">{p.stack.join(' | ')}</p>
+          {p.links.map((l) => (
+            <p class="resume__stack">
+              {l.label}: <a href={l.url}>{l.url}</a>
+            </p>
+          ))}
+          <ul class="resume__bullets">
+            {p.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="resume__section" aria-labelledby="resume-education">
+    <h2 id="resume-education" class="resume__heading">Education</h2>
+    <ul class="resume__bullets">
+      {r.education.map((e) => <li>{e}</li>)}
+    </ul>
+  </section>
+</article>

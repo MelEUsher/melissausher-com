@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/engineer-showcase/'];
+const PAGES = ['/engineer-showcase/', '/engineer-showcase/resume/'];
 
 // Scan the settled page. Entrance animations pass through partial opacity,
 // which axe would otherwise measure mid-fade.

@@ -883,3 +883,343 @@
     animation: fade-in 120ms linear both;
   }
 }
+
+/* ---------- Resume window (build step 8) ---------- */
+@layer components {
+  .btn-sm {
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .btn-close {
+    color: var(--color-ivory);
+    background: transparent;
+  }
+
+  .btn-close:hover {
+    background: var(--color-navy);
+  }
+
+  .btn-close__word {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .btn-close__word {
+      display: inline;
+    }
+  }
+
+  html:has(.resume-dialog[open]) {
+    overflow: hidden;
+  }
+
+  .resume-dialog {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    inset: auto 0 0 0;
+    background: transparent;
+    color: var(--color-ink);
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 220ms ease-out,
+      opacity 220ms ease-out,
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .resume-dialog::backdrop {
+    background: rgb(20 35 58 / 0.6);
+    transition:
+      opacity 220ms ease-out,
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .resume-dialog:not([open]) {
+    transform: translateY(100%);
+  }
+
+  .resume-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  .resume-dialog[open] {
+    transition-duration: 300ms;
+  }
+
+  @starting-style {
+    .resume-dialog[open] {
+      transform: translateY(100%);
+    }
+
+    .resume-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .resume-dialog {
+      width: min(760px, 100vw);
+      inset: 0 0 0 auto;
+    }
+
+    .resume-dialog:not([open]) {
+      transform: translateX(100%);
+    }
+
+    @starting-style {
+      .resume-dialog[open] {
+        transform: translateX(100%);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .resume-dialog,
+    .resume-dialog[open] {
+      transition-duration: 120ms;
+    }
+
+    .resume-dialog:not([open]) {
+      transform: none;
+      opacity: 0;
+    }
+
+    @starting-style {
+      .resume-dialog[open] {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  }
+
+  .resume-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-ivory);
+  }
+
+  .resume-dialog__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-navy-raised);
+    color: var(--color-ivory);
+  }
+
+  .resume-dialog__bar :focus-visible {
+    outline-color: var(--color-brass);
+  }
+
+  .resume-dialog__title {
+    font-weight: 500;
+    font-size: 1.375rem;
+  }
+
+  .resume-dialog__controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .resume-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .resume-dialog__body {
+      padding: 2rem 2.5rem;
+    }
+  }
+
+  .resume-dialog__footer {
+    justify-content: flex-end;
+  }
+
+  .print-frame {
+    position: fixed;
+    width: 0;
+    height: 0;
+    border: 0;
+    visibility: hidden;
+  }
+
+  /* The resume article, on screen (page and window) */
+  .resume {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .resume a {
+    color: var(--color-brass-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .resume__name {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--color-navy);
+  }
+
+  .resume__headline {
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .resume__line {
+    color: var(--color-sage-deep);
+  }
+
+  .resume__section {
+    margin-top: 1.5rem;
+  }
+
+  .resume__heading {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--color-navy);
+    border-bottom: 1px solid rgb(20 35 58 / 0.25);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .resume__skills li + li {
+    margin-top: 0.125rem;
+  }
+
+  .resume__job + .resume__job {
+    margin-top: 1rem;
+  }
+
+  .resume__subrole {
+    margin-top: 0.5rem;
+  }
+
+  .resume__stack {
+    color: var(--color-sage-deep);
+  }
+
+  .resume__bullets {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .resume__bullets li + li {
+    margin-top: 0.125rem;
+  }
+
+  /* Standalone resume page */
+  .resume-page {
+    background: var(--color-ivory);
+  }
+
+  .resume-page main {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  .resume-toolbar {
+    display: flex;
+    justify-content: space-between;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .resume-toolbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-brass-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Print: the resume page is what Print prints and what the Save PDF is made
+   from. Single column, no letter-spacing, real text (ATS-safe). */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  .skip-link,
+  .resume-toolbar {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .resume-page {
+    background: #fff !important;
+  }
+
+  .resume-page main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .resume {
+    font-size: 9.5pt;
+    line-height: 1.35;
+    color: #000;
+    letter-spacing: normal;
+  }
+
+  .resume a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .resume__name {
+    font-size: 20pt;
+    color: #000;
+  }
+
+  .resume__line,
+  .resume__stack {
+    color: #222;
+  }
+
+  .resume__heading {
+    font-size: 12pt;
+    color: #000;
+    border-bottom-color: #000;
+    break-after: avoid;
+  }
+
+  .resume__section {
+    margin-top: 10pt;
+  }
+
+  .resume__role,
+  .resume__org {
+    break-after: avoid;
+  }
+
+  .resume__bullets li {
+    break-inside: avoid;
+  }
+}

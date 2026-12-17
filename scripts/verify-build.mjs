@@ -2,7 +2,9 @@
 //  1. the Save PDF and the resume page say different things;
 //  2. any phone number appears in any built file (HTML, JS, CSS, PDF, ...);
 //  3. the email address appears anywhere except the resume page and the PDF;
-//  4. a long dash (em dash, en dash, horizontal bar) appears in a built page.
+//  4. a long dash (em dash, en dash, horizontal bar) appears in a built page;
+//  5. a built page contains an inline script, inline style or style attribute,
+//     which the Content-Security-Policy in public/_headers would block.
 // Optional: FORBIDDEN_PHONE_NUMBERS="digits,digits" (set in Netlify, never committed)
 // adds an explicit check for specific numbers.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -78,6 +80,15 @@ for (const { name, file, text } of sources) {
 
   if (!addressAllowed.has(file) && containsAddress(text, ADDRESS)) fail(`Email address outside the resume: ${name}`);
 
+  if (file.endsWith('.html') && file.startsWith(DIST)) {
+    const inlineScript = /<script\b(?![^>]*\bsrc=)[^>]*>/i.test(text);
+    const inlineStyle = /<style\b/i.test(text);
+    const styleAttr = /<[a-z][^>]*\sstyle=/i.test(text);
+    if (inlineScript || inlineStyle || styleAttr) {
+      fail(`Inline ${[inlineScript && 'script', inlineStyle && 'style', styleAttr && 'style attribute'].filter(Boolean).join(', ')} in ${name}; the CSP allows 'self' only`);
+    }
+  }
+
   if (file.endsWith('.html') || file === RESUME_PDF) {
     // Check visible copy, not code: drop scripts and styles from pages.
     const copy = file.endsWith('.html') ? text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '') : text;
@@ -92,6 +103,6 @@ if (failures.length) {
 }
 console.log(
   `[verify-build] OK: ${scanned} files scanned. PDF matches the resume page (${pageText.length} chars). ` +
-    `No phone numbers. Address only in the resume page and PDF. No long dashes.` +
+    `No phone numbers. Address only in the resume page and PDF. No long dashes. No inline scripts or styles.` +
     (SPECIFIC.length ? ` ${SPECIFIC.length} specific number(s) checked.` : ''),
 );

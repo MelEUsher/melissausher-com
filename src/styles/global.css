@@ -292,11 +292,20 @@
     padding-block: 3.5rem 4rem;
   }
 
+  /* One grid for both layouts, so the single portrait sits between the name
+     and the line on mobile and spans the right column on desktop. */
   .hero__inner {
     display: grid;
-    gap: 2.5rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "role" "name" "portrait" "line" "actions" "social";
   }
+
+  .hero__role { grid-area: role; }
+  .hero__name { grid-area: name; }
+  .hero__portrait { grid-area: portrait; }
+  .hero__line { grid-area: line; }
+  .hero__actions { grid-area: actions; }
+  .hero__social { grid-area: social; }
 
   @media (min-width: 900px) {
     .hero {
@@ -305,6 +314,16 @@
 
     .hero__inner {
       grid-template-columns: 3fr 2fr;
+      grid-template-rows: 1fr auto auto auto auto auto 1fr;
+      grid-template-areas:
+        ". portrait"
+        "role portrait"
+        "name portrait"
+        "line portrait"
+        "actions portrait"
+        "social portrait"
+        ". portrait";
+      column-gap: 2.5rem;
     }
   }
 
@@ -363,23 +382,17 @@
     color: var(--color-ivory);
   }
 
-  .hero__portrait-mobile {
+  .hero__portrait {
     display: flex;
     justify-content: center;
     margin-top: 1.5rem;
   }
 
-  .hero__portrait-desktop {
-    display: none;
-  }
-
   @media (min-width: 900px) {
-    .hero__portrait-mobile {
-      display: none;
-    }
-
-    .hero__portrait-desktop {
-      display: block;
+    .hero__portrait {
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 0;
     }
   }
 
@@ -766,7 +779,16 @@
     color: var(--color-brass);
   }
 
-  /* Portrait */
+  /* Portrait: 160px circle with a 2px brass ring; from 900px, a 4:5 crop
+     with a 1px brass frame set 12px out. */
+  .portrait {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--color-brass);
+    overflow: hidden;
+  }
+
   .portrait img {
     display: block;
     width: 100%;
@@ -774,20 +796,19 @@
     object-fit: cover;
   }
 
-  .portrait--frame {
-    aspect-ratio: 4 / 5;
-    max-width: 445px;
-    margin: 12px 12px 12px auto;
-    outline: 1px solid var(--color-brass);
-    outline-offset: 12px;
-  }
-
-  .portrait--circle {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--color-brass);
-    overflow: hidden;
+  @media (min-width: 900px) {
+    .portrait {
+      width: 100%;
+      max-width: 445px;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      margin: 12px;
+      outline: 1px solid var(--color-brass);
+      outline-offset: 12px;
+    }
   }
 }
 

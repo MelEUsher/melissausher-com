@@ -20,7 +20,7 @@ const encode = (value: string) => Array.from(value, (ch) => `&#${ch.codePointAt(
         r.profiles.map((p) => (
           <>
             {' | '}
-            <a href={p.url}>{p.label}</a>
+            <a href={p.url} target="_blank" rel="noopener noreferrer">{p.label}</a>
           </>
         ))
       }
@@ -95,7 +95,7 @@ const encode = (value: string) => Array.from(value, (ch) => `&#${ch.codePointAt(
           <p class="resume__stack">{p.stack.join(' | ')}</p>
           {p.links.map((l) => (
             <p class="resume__stack">
-              {l.label}: <a href={l.url}>{l.url}</a>
+              {l.label}: <a href={l.url} target="_blank" rel="noopener noreferrer">{l.url}</a>
             </p>
           ))}
           <ul class="resume__bullets">

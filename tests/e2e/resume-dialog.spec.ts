@@ -86,10 +86,11 @@ test('open window passes axe', async ({ page }) => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('View My Resume opens the resume page', async ({ page }) => {
+  test('View My Resume opens the resume page in a new tab', async ({ page }) => {
     await page.goto('/engineer-showcase/');
-    await heroResume(page).click();
-    await expect(page).toHaveURL(/\/engineer-showcase\/resume\/$/);
-    await expect(page.locator('h1')).toHaveText('Melissa E Usher');
+    const [resumeTab] = await Promise.all([page.waitForEvent('popup'), heroResume(page).click()]);
+    await expect(resumeTab).toHaveURL(/\/engineer-showcase\/resume\/$/);
+    await expect(resumeTab.locator('h1')).toHaveText('Melissa E Usher');
+    await expect(page).toHaveURL(/\/engineer-showcase\/$/);
   });
 });

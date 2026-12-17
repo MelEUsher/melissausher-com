@@ -22,7 +22,7 @@ const headingId = `project-${project.id}`;
   <div class="card__links">
     {
       data.links.live && (
-        <a class="text-link" href={data.links.live.url}>
+        <a class="text-link" href={data.links.live.url} target="_blank" rel="noopener noreferrer">
           {data.links.live.label}
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
@@ -30,7 +30,7 @@ const headingId = `project-${project.id}`;
     }
     {
       data.links.github && (
-        <a class="text-link" href={data.links.github}>
+        <a class="text-link" href={data.links.github} target="_blank" rel="noopener noreferrer">
           GitHub
           <span class="arrow" aria-hidden="true">↗</span>
         </a>

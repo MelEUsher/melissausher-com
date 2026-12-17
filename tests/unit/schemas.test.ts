@@ -47,4 +47,14 @@ describe('resume schema', () => {
     const result = resumeSchema.safeParse({ ...withoutId(resume!), phone: '555 010 0000' });
     expect(result.success).toBe(false);
   });
+
+  it('lists experience newest first by end date', () => {
+    type Job = { dates?: string; roles: Array<{ dates: string }> };
+    const endYear = (dates: string) =>
+      /present/i.test(dates) ? Number.POSITIVE_INFINITY : Math.max(...(dates.match(/\d{4}/g) ?? []).map(Number));
+    const ends = (resume!.experience as Job[]).map((job) =>
+      Math.max(...[job.dates, ...job.roles.map((r) => r.dates)].filter((d): d is string => Boolean(d)).map(endYear)),
+    );
+    expect(ends).toEqual([...ends].sort((a, b) => b - a));
+  });
 });

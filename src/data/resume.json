@@ -92,6 +92,21 @@
         ]
       },
       {
+        "org": "Job Corps",
+        "orgNote": "Dynamic Educational Systems, Inc., St. Louis, MO",
+        "roles": [
+          {
+            "title": "Academic Recruiting Counselor | Enrollment & Admissions",
+            "dates": "2014 to 2015",
+            "bullets": [
+              "Met the monthly student recruitment quota every month I held the job",
+              "Generated my own leads alongside assigned leads, and owned the process from first contact through enrollment",
+              "Educated prospective students and their families on the program, guided them through application, and arranged travel to their assigned campus"
+            ]
+          }
+        ]
+      },
+      {
         "org": "Johnson County",
         "roles": [
           {
@@ -100,6 +115,51 @@
             "bullets": [
               "Supervised high-pressure emergency response operations coordinating real-time multi-agency decision workflows",
               "Authored department training manual and scalable onboarding system adopted organization-wide"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Farmers Insurance",
+        "orgNote": "Osage Beach, MO",
+        "roles": [
+          {
+            "title": "Independent Sales Representative | Agency Owner",
+            "dates": "2007 to 2008",
+            "bullets": [
+              "Built and owned an independent agency, generating my own leads and closing property, casualty, and life policies for Farmers and Foremost",
+              "Earned the quarterly and annual sales incentives set on written policy volume, and ranked in the top 5% of salespeople in the region",
+              "Recommended coverage based on each client's circumstances and maintained the relationship after the sale"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "GMAC Real Estate",
+        "orgNote": "Farmington, MO",
+        "roles": [
+          {
+            "title": "Independent Sales Representative",
+            "dates": "2005 to 2006",
+            "bullets": [
+              "Qualified as a top seller across the brokerage's three offices for 2006",
+              "Generated my own leads and marketed my services to buyers and sellers in the local market",
+              "Signed buyers and sellers, showed properties, and walked transactions through to closing"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Fire Specialists, Inc.",
+        "orgNote": "North Kansas City, MO",
+        "roles": [
+          {
+            "title": "Independent Sales Representative & Office Manager",
+            "dates": "2004",
+            "bullets": [
+              "Sold home fire safety equipment and bulk fire suppressant chemicals for residential framing, working primarily referral-generated leads",
+              "Earned the annual sales incentive trip awarded for meeting the sales quota",
+              "Recruited employees and independent sales representatives into the sales operation"
             ]
           }
         ]

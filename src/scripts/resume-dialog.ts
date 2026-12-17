@@ -99,7 +99,8 @@ export const initResumeDialog = () => {
   });
 
   // Print the resume page itself, so the output uses the same print stylesheet as the PDF.
-  dialog.querySelector('[data-resume-print]')?.addEventListener('click', () => {
+  const printButton = dialog.querySelector<HTMLButtonElement>('[data-resume-print]');
+  printButton?.addEventListener('click', () => {
     if (isIOS()) {
       window.open(src, '_blank', 'noopener');
       return;
@@ -116,6 +117,9 @@ export const initResumeDialog = () => {
       win.addEventListener('afterprint', () => frame.remove(), { once: true });
       win.focus();
       win.print();
+      // print() returns when the print dialog closes. Bring focus back so
+      // Escape and Tab work in the resume window again.
+      printButton.focus();
     });
     document.body.append(frame);
   });

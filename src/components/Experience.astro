@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+
+const resume = await getEntry('resume', 'engineering');
+if (!resume) throw new Error('Resume entry "engineering" is missing.');
+
+// One row per role, read from the resume so roles and dates have a single source.
+const rows = resume.data.experience.flatMap((job) =>
+  job.roles.map((role) => ({ title: role.title, org: job.org, dates: role.dates })),
+);
+---
+
+<section id="experience" class="band ground-sage" aria-labelledby="experience-heading" data-reveal-section>
+  <div class="wrap">
+    <span class="section-rule" aria-hidden="true"></span>
+    <h2 id="experience-heading" class="section-heading">Experience</h2>
+    <ul class="roles">
+      {
+        rows.map((r) => (
+          <li class="role" data-reveal>
+            <p class="role__title">
+              {r.title}, {r.org}
+            </p>
+            <p class="role__dates mono">{r.dates}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="btn btn-navy" href="/engineer-showcase/resume/" data-open-resume>View My Resume</a>
+  </div>
+</section>

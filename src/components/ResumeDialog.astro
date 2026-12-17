@@ -1,0 +1,31 @@
+---
+import { RESUME_PAGE_PATH, RESUME_PDF_NAME, RESUME_PDF_PATH } from '../lib/resume-files';
+---
+
+<dialog id="resume-dialog" class="resume-dialog" aria-labelledby="resume-dialog-title" data-resume-src={RESUME_PAGE_PATH}>
+  <div class="resume-dialog__panel">
+    <div class="resume-dialog__bar resume-dialog__header" data-resume-swipe>
+      <h2 id="resume-dialog-title" class="resume-dialog__title">Resume</h2>
+      <div class="resume-dialog__controls">
+        <a class="btn btn-outline-ivory btn-sm" href={RESUME_PDF_PATH} download={RESUME_PDF_NAME}>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13h12" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+          Save
+        </a>
+        <button type="button" class="btn btn-outline-ivory btn-sm" data-resume-print>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6V1.5h8V6M4 12H2V6.5h12V12h-2M4 9.5h8V15H4z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+          Print
+        </button>
+        <button type="button" class="btn btn-close btn-sm" data-resume-close aria-label="Close resume">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+          <span class="btn-close__word" aria-hidden="true">Close</span>
+        </button>
+      </div>
+    </div>
+    <div class="resume-dialog__body" data-resume-body tabindex="-1">
+      <p class="resume-dialog__status" data-resume-status>Loading the resume.</p>
+    </div>
+    <div class="resume-dialog__bar resume-dialog__footer">
+      <a class="btn btn-brass" href="#contact" data-contact-link>Contact Me</a>
+    </div>
+  </div>
+</dialog>

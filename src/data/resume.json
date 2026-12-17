@@ -1,0 +1,164 @@
+[
+  {
+    "id": "engineering",
+    "name": "Melissa E Usher",
+    "headline": "Full-Stack Software Engineer | CI/CD & Automated Testing | Backend Systems & API Architecture",
+    "location": "Remote (St. Louis, MO, U.S.)",
+    "email": "melissa.e.usher@zohomail.com",
+    "profiles": [
+      { "label": "linkedin.com/in/melissa-usher", "url": "https://www.linkedin.com/in/melissa-usher" },
+      { "label": "github.com/MelEUsher", "url": "https://github.com/MelEUsher" }
+    ],
+    "skills": [
+      { "label": "DevOps & Infrastructure", "items": "CI/CD pipelines, GitHub Actions, Docker, serverless deployment, Netlify, Vercel" },
+      { "label": "Testing", "items": "PyTest, Vitest, Playwright, TDD, regression testing, integration testing" },
+      { "label": "Languages", "items": "Python, JavaScript, TypeScript, SQL" },
+      { "label": "Backend & APIs", "items": "FastAPI, RESTful API design, service-layer architecture, OAuth, JWT, Clerk" },
+      { "label": "Security & Validation", "items": "Backend data validation, error handling, API rate limiting, HTTP security headers" },
+      { "label": "Databases", "items": "PostgreSQL, Prisma ORM, row-level security policies, relational data modeling, Alembic migrations" },
+      { "label": "Frontend", "items": "React, Next.js, TypeScript, Tailwind CSS, component-based architecture" },
+      { "label": "AI & Data", "items": "Gemini API, Pandas, Scikit-Learn, predictive modeling" }
+    ],
+    "experience": [
+      {
+        "org": "The Free Range Dev, LLC",
+        "orgNote": "Remote",
+        "roles": [
+          {
+            "title": "Founder & Principal Engineer",
+            "dates": "June 2025 to Present",
+            "bullets": [
+              "Built and deployed thefreerangedev.com using Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, and Netlify, with transactional contact-form delivery through the Resend API and server-side Zod validation",
+              "Implemented layered application security including HTTP security headers, fixed-window API rate limiting, and phased CSP hardening while preserving rollback safety",
+              "Upgraded the site through major versions of Next.js, React, TypeScript, and Tailwind CSS, including the Next.js 16 middleware architecture change",
+              "Founded and registered a Missouri LLC focused on AI automation and custom software solutions, with Free Range Studio as its first subsidiary delivering fixed-scope client builds",
+              "Designed a 17-agent AI operations architecture in Claude Code, defining each agent's scope, delegation path, escalation rules, and verification requirements in configuration files",
+              "Wrote the research agent's reporting standard, requiring each finding to be labeled by how well it is evidenced before it reaches a decision"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Elev8Tek",
+        "orgNote": "Remote",
+        "dates": "2025 to June 2026",
+        "roles": [
+          {
+            "title": "Full-Stack Software Engineer",
+            "dates": "Oct 2025 to June 2026",
+            "bullets": [
+              "Shipped core features on BYOB (app.byobudget.com), a launched envelope-budgeting product for service-industry workers, authoring schema migrations for envelope types, tax handling, and soft delete against a live multi-user PostgreSQL database",
+              "Created the unit-test CI workflow that ran the test suite and coverage on every contributor's pull request",
+              "Engineered core financial domain logic (envelope allocation, automated tax distribution, transactional fund transfers) with backend validation safeguards enforcing data integrity",
+              "Represented currency with decimal arithmetic rather than floating-point values throughout the income and tax engine, so account balances stay exact instead of drifting by fractions of a cent",
+              "Tested the authentication boundary end to end in Playwright, covering email sign-up and sign-in, the Google OAuth handoff, and protected-route enforcement",
+              "Added GA4 analytics to a launched Next.js app behind a consent gate, enabled by an environment flag set only in production"
+            ]
+          },
+          {
+            "title": "Project Manager",
+            "dates": "Jan 2026 to June 2026",
+            "bullets": [
+              "Translated requirements into structured tickets and sprint-ready user stories",
+              "Facilitated Scrum ceremonies and tracked sprint progress across two concurrent product builds, holding engineers and interns accountable to delivery cadence",
+              "Onboarded engineering interns to active projects and sprint workflow"
+            ]
+          },
+          {
+            "title": "Marketing Operations & CRM (GoHighLevel)",
+            "dates": "Dec 2025 to June 2026",
+            "bullets": [
+              "Built production landing pages and workflow automations in GoHighLevel, resolving Stripe configuration, webhook, and mobile CSS issues across live funnels"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "TechJoy Software",
+        "orgNote": "Remote",
+        "roles": [
+          {
+            "title": "Junior Software Developer",
+            "dates": "2024 to 2025",
+            "bullets": [
+              "Engineered CI/CD pipelines using GitHub Actions with automated PyTest regression suites, reducing manual QA cycles and increasing deployment confidence",
+              "Standardized Docker-based development environments to eliminate configuration drift and ensure consistent onboarding across distributed contributors",
+              "Performed code reviews and guided junior contributors on testing strategy, version control practices, and structured pull request workflows",
+              "Led migration from MySQL to PostgreSQL across a multi-contributor codebase, improving query performance by 25% and resolving development environment inconsistencies affecting 20+ contributors",
+              "Developed production React/TypeScript components for customer-facing workflows, increasing form completion rates by 40%",
+              "Built the test coverage for a Discord support bot that answered preliminary student questions and escalated to the on-duty mentor"
+            ]
+          }
+        ]
+      },
+      {
+        "org": "Johnson County",
+        "roles": [
+          {
+            "title": "Emergency Communications Supervisor",
+            "dates": "2002 to 2010",
+            "bullets": [
+              "Supervised high-pressure emergency response operations coordinating real-time multi-agency decision workflows",
+              "Authored department training manual and scalable onboarding system adopted organization-wide"
+            ]
+          }
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Biohacking Optimizer",
+        "stack": ["Python", "FastAPI", "PostgreSQL", "PyTest", "Pandas", "Scikit-Learn"],
+        "links": [{ "label": "GitHub", "url": "https://github.com/MelEUsher/Biohacking-Optimizer" }],
+        "bullets": [
+          "Developed 19 test modules containing 113 tests validating API routes, schema validation, database interactions, and data pipeline logic to enforce regression safety",
+          "Architected a modular FastAPI backend exposing authenticated user workflows and predictive endpoints for health data analysis",
+          "Trained and evaluated three machine learning models (Linear Regression, Gradient Boosting, Random Forest), benchmarking performance and identifying dataset limitations to guide future model refinement",
+          "Built a synthetic dataset generation pipeline enabling repeatable experimentation and controlled ML training workflows"
+        ]
+      },
+      {
+        "name": "Secure AI API Integration Tutorial",
+        "stack": ["JavaScript", "Vercel Serverless Functions", "Gemini API"],
+        "links": [
+          { "label": "Live", "url": "https://ai-api-tutorial.vercel.app" },
+          { "label": "GitHub", "url": "https://github.com/MelEUsher/ai-api-tutorial" }
+        ],
+        "bullets": [
+          "Authored a hands-on tutorial teaching secure AI API integration: routing model calls through a serverless backend to keep keys server-side, environment/gitignore discipline, key rotation, and Vercel deployment"
+        ]
+      },
+      {
+        "name": "Personal Transport API",
+        "stack": ["Python", "FastAPI", "SQLite", "JWT", "PyTest"],
+        "links": [{ "label": "GitHub", "url": "https://github.com/MelEUsher/PersonalTransportAPI" }],
+        "bullets": [
+          "Refactored an existing rental service API to support domain-specific bicycle rental workflows through redesigned relational schema and service-layer architecture",
+          "Introduced migration-based schema evolution using Alembic to enable safe structural changes without compromising existing data integrity",
+          "Developed automated tests validating routing, authentication enforcement, and business logic, totaling 18 test cases",
+          "Implemented JWT-based authentication with bcrypt password hashing, requiring a valid bearer token on write endpoints while leaving read endpoints public"
+        ]
+      },
+      {
+        "name": "Kingdom Exchange Mission Network",
+        "stack": ["Next.js 14 (App Router)", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Better Auth", "Vercel"],
+        "links": [
+          { "label": "Live", "url": "https://kingdomexchangenetwork.com" },
+          { "label": "GitHub", "url": "https://github.com/Kingdom-Exchange-Network/Kingdom_Network_Website" }
+        ],
+        "bullets": [
+          "Sole engineer on a humanitarian aid connection network linking organizations, volunteers, and donors",
+          "Architected the application on Next.js 14, TypeScript, and Tailwind, with Supabase (PostgreSQL) authentication via Better Auth (email/password and Google OAuth), deployed to Vercel with auto-deploy on merge to main",
+          "Designed and built the full design system and component library from scratch, shipping the home, about, organization profile, and donate pages against it",
+          "Authored developer onboarding documentation and a four-phase delivery roadmap"
+        ]
+      }
+    ],
+    "education": [
+      "TekInnov8rs Professional Development Program | Software Engineering | 2025 to Jan 2026",
+      "Joy of Coding Academy | Software Engineering | 2023 to 2024",
+      "B.A. Interdisciplinary Studies, Minor in Business Management | Columbia College",
+      "Graduate Coursework Completed | M.A. Education, University of Central Missouri"
+    ]
+  }
+]

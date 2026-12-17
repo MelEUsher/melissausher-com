@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import AiOpsDiagram from './AiOpsDiagram.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const headingId = `project-${project.id}`;
+---
+
+<article class="card" aria-labelledby={headingId} data-reveal-card>
+  <h3 id={headingId} class="card__title">{data.title}</h3>
+  {data.context && <p class="card__meta mono">{data.context}</p>}
+  <ul class="card__bullets">
+    {data.bullets.map((b) => <li>{b}</li>)}
+  </ul>
+  {data.builtWith && <p class="card__meta mono">Built with: {data.builtWith.join(' · ')}</p>}
+  <div class="card__links">
+    {
+      data.links.live && (
+        <a class="text-link" href={data.links.live.url}>
+          {data.links.live.label}
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+    {
+      data.links.github && (
+        <a class="text-link" href={data.links.github}>
+          GitHub
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+    {data.links.diagram && <AiOpsDiagram />}
+  </div>
+</article>

@@ -1,0 +1,10 @@
+# Netlify reads this on import. Site creation, environment variables and the
+# domain are configured in the Netlify UI, not here.
+[build]
+  # Chromium prints the resume PDF and runs the build-time checks. Whether it
+  # runs in Netlify's build image is unverified until the first deploy preview.
+  command = "npx playwright install chromium && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

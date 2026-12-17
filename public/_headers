@@ -1,0 +1,18 @@
+# Pre-launch: keep every path out of search results while the site is reviewed
+# on its netlify.app address. Remove this line in its own pull request at launch.
+/*
+  X-Robots-Tag: noindex
+
+# Security headers for every static path. The pages are fully static and the
+# build emits no inline scripts, inline styles or style attributes (the build
+# check fails if one appears), so the policy needs no 'unsafe-inline', no
+# nonces and no hashes. frame-ancestors and X-Frame-Options allow 'self' only
+# because Print loads the resume page in a same-origin frame.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin

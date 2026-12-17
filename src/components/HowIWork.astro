@@ -1,0 +1,33 @@
+---
+const points = [
+  {
+    lead: 'I test what I build.',
+    body: 'The Biohacking Optimizer has 113 tests across 19 modules. At Elev8Tek I wrote the team\u2019s testing standard and the pull request gate that enforced it, and I wrote the CI workflow that runs the unit tests. I then taught the other developers how to use them and helped the team adopt the new process.',
+  },
+  {
+    lead: 'I use AI tools every day, and I check what they produce.',
+    body: 'I built a 17-agent AI operations system with defined roles, escalation paths, and a verification step. Every research claim is labeled Verified, Likely, or Unconfirmed before anyone relies on it.',
+  },
+  {
+    lead: 'I build so the next person can pick it up.',
+    body: 'I put the Kingdom Exchange Mission Network repository in its own GitHub organization so it can be handed to a future development team. I wrote the developer onboarding documentation and post feature updates to a Discord server where stakeholders can find them.',
+  },
+];
+---
+
+<section id="how-i-work" class="band ground-sage" aria-labelledby="how-i-work-heading" data-reveal-section>
+  <div class="wrap">
+    <span class="section-rule" aria-hidden="true"></span>
+    <h2 id="how-i-work-heading" class="section-heading">How I Work</h2>
+    <div class="how-grid">
+      {
+        points.map((p) => (
+          <div class="how-point" data-reveal>
+            <p class="how-point__lead">{p.lead}</p>
+            <p>{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

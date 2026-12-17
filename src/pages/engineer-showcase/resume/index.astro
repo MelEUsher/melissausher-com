@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Resume from '../../../components/Resume.astro';
+import { RESUME_PDF_NAME, RESUME_PDF_PATH } from '../../../lib/resume-files';
+---
+
+<Base title="Resume, Melissa Usher" noindex bodyClass="resume-page">
+  <nav class="resume-toolbar" aria-label="Resume">
+    <a href="/engineer-showcase/">Back to showcase</a>
+    <a href={RESUME_PDF_PATH} download={RESUME_PDF_NAME}>Save PDF</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <Resume />
+  </main>
+</Base>

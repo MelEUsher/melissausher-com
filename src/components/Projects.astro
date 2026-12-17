@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+
+import ProjectCard from './ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="band ground-ivory" aria-labelledby="projects-heading" data-reveal-section>
+  <div class="wrap">
+    <span class="section-rule" aria-hidden="true"></span>
+    <h2 id="projects-heading" class="section-heading">Projects, Live and on GitHub</h2>
+    <div class="card-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <p class="after-projects" data-reveal>
+      Want to talk about work like this? <a class="text-link-inline" href="#contact" data-contact-link>Contact me.</a>
+    </p>
+  </div>
+</section>

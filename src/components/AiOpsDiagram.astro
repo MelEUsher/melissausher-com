@@ -1,0 +1,107 @@
+---
+// Wren's spec (Section 4): Request -> Coordinator agent -> Specialist agents
+// -> Verification step -> Result, with an Escalation arrow from the specialists
+// back to the coordinator. Horizontal on wide screens, vertical on narrow ones.
+// Both drawings are decorative; the text description carries the same content.
+const descId = 'ai-ops-diagram-desc';
+---
+
+<details class="diagram">
+  <summary class="text-link diagram__toggle">
+    <span class="diagram__label-closed">View diagram</span>
+    <span class="diagram__label-open">Hide diagram</span>
+  </summary>
+  <figure class="diagram__figure" aria-describedby={descId}>
+    <p id={descId} class="sr-only">
+      Diagram of the AI operations system. A request goes to a coordinator agent. The coordinator delegates to specialist
+      agents, 17 agents with defined roles. Specialist agents can escalate back to the coordinator. Their work then passes
+      a verification step that labels each claim Verified, Likely, or Unconfirmed. Only then does it become a result.
+    </p>
+
+    <svg class="diagram__svg diagram__svg--wide" viewBox="0 0 840 210" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="diagram__arrowhead"></path>
+        </marker>
+      </defs>
+
+      <!-- Escalation: specialists back to coordinator -->
+      <path d="M 424 70 C 424 24, 244 24, 244 76" class="diagram__line diagram__line--dashed" marker-end="url(#arrow-wide)"></path>
+      <text x="334" y="28" class="diagram__small" text-anchor="middle">Escalation</text>
+
+      <rect x="0" y="80" width="140" height="56" rx="6" class="diagram__box"></rect>
+      <text x="70" y="113" class="diagram__text" text-anchor="middle">Request</text>
+
+      <line x1="140" y1="108" x2="172" y2="108" class="diagram__line" marker-end="url(#arrow-wide)"></line>
+
+      <rect x="174" y="80" width="140" height="56" rx="6" class="diagram__box"></rect>
+      <text x="244" y="113" class="diagram__text" text-anchor="middle">Coordinator agent</text>
+
+      <line x1="314" y1="108" x2="346" y2="108" class="diagram__line" marker-end="url(#arrow-wide)"></line>
+
+      <rect x="356" y="70" width="140" height="56" rx="6" class="diagram__box diagram__box--back"></rect>
+      <rect x="352" y="75" width="140" height="56" rx="6" class="diagram__box diagram__box--back"></rect>
+      <rect x="348" y="80" width="140" height="56" rx="6" class="diagram__box"></rect>
+      <text x="418" y="113" class="diagram__text" text-anchor="middle">Specialist agents</text>
+      <text x="418" y="158" class="diagram__small" text-anchor="middle">17 agents with defined roles</text>
+
+      <line x1="496" y1="108" x2="520" y2="108" class="diagram__line" marker-end="url(#arrow-wide)"></line>
+
+      <rect x="522" y="80" width="140" height="56" rx="6" class="diagram__box diagram__box--accent"></rect>
+      <text x="592" y="113" class="diagram__text" text-anchor="middle">Verification step</text>
+      <rect x="511" y="174" width="58" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="540" y="189" class="diagram__tagtext" text-anchor="middle">Verified</text>
+      <rect x="573" y="174" width="48" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="597" y="189" class="diagram__tagtext" text-anchor="middle">Likely</text>
+      <rect x="625" y="174" width="80" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="665" y="189" class="diagram__tagtext" text-anchor="middle">Unconfirmed</text>
+
+      <line x1="662" y1="108" x2="694" y2="108" class="diagram__line" marker-end="url(#arrow-wide)"></line>
+
+      <rect x="696" y="80" width="140" height="56" rx="6" class="diagram__box"></rect>
+      <text x="766" y="113" class="diagram__text" text-anchor="middle">Result</text>
+    </svg>
+
+    <svg class="diagram__svg diagram__svg--tall" viewBox="0 0 360 560" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="arrow-tall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="diagram__arrowhead"></path>
+        </marker>
+      </defs>
+
+      <rect x="40" y="10" width="200" height="52" rx="6" class="diagram__box"></rect>
+      <text x="140" y="41" class="diagram__text" text-anchor="middle">Request</text>
+      <line x1="140" y1="62" x2="140" y2="98" class="diagram__line" marker-end="url(#arrow-tall)"></line>
+
+      <rect x="40" y="100" width="200" height="52" rx="6" class="diagram__box"></rect>
+      <text x="140" y="131" class="diagram__text" text-anchor="middle">Coordinator agent</text>
+      <line x1="140" y1="152" x2="140" y2="178" class="diagram__line" marker-end="url(#arrow-tall)"></line>
+
+      <rect x="48" y="182" width="200" height="52" rx="6" class="diagram__box diagram__box--back"></rect>
+      <rect x="44" y="186" width="200" height="52" rx="6" class="diagram__box diagram__box--back"></rect>
+      <rect x="40" y="190" width="200" height="52" rx="6" class="diagram__box"></rect>
+      <text x="140" y="221" class="diagram__text" text-anchor="middle">Specialist agents</text>
+      <text x="140" y="262" class="diagram__small" text-anchor="middle">17 agents with defined roles</text>
+
+      <!-- Escalation on the right side -->
+      <path d="M 248 214 C 300 214, 300 126, 244 126" class="diagram__line diagram__line--dashed" marker-end="url(#arrow-tall)"></path>
+      <text x="290" y="174" class="diagram__small">Escalation</text>
+
+      <line x1="140" y1="272" x2="140" y2="308" class="diagram__line" marker-end="url(#arrow-tall)"></line>
+
+      <rect x="40" y="310" width="200" height="52" rx="6" class="diagram__box diagram__box--accent"></rect>
+      <text x="140" y="341" class="diagram__text" text-anchor="middle">Verification step</text>
+      <rect x="40" y="372" width="62" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="71" y="387" class="diagram__tagtext" text-anchor="middle">Verified</text>
+      <rect x="108" y="372" width="52" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="134" y="387" class="diagram__tagtext" text-anchor="middle">Likely</text>
+      <rect x="166" y="372" width="84" height="22" rx="11" class="diagram__tag"></rect>
+      <text x="208" y="387" class="diagram__tagtext" text-anchor="middle">Unconfirmed</text>
+
+      <line x1="140" y1="404" x2="140" y2="440" class="diagram__line" marker-end="url(#arrow-tall)"></line>
+
+      <rect x="40" y="442" width="200" height="52" rx="6" class="diagram__box"></rect>
+      <text x="140" y="473" class="diagram__text" text-anchor="middle">Result</text>
+    </svg>
+  </figure>
+</details>

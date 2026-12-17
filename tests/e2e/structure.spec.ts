@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+
+test('heading outline: one H1, an H2 per section, an H3 per project card', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Melissa Usher');
+
+  const h2 = await page.locator('main h2').allTextContents();
+  expect(h2.map((t) => t.trim())).toEqual([
+    'How I Work',
+    'Projects, Live and on GitHub',
+    'Experience',
+    'What I Want to Work on Next',
+    "Let's Talk",
+  ]);
+
+  const cards = page.locator('#projects article');
+  await expect(cards).toHaveCount(6);
+  for (const card of await cards.all()) {
+    await expect(card.locator('h3')).toHaveCount(1);
+  }
+  await expect(page.locator('h3')).toHaveCount(6);
+
+  // No heading level is skipped.
+  const levels = await page.$$eval('h1, h2, h3, h4, h5, h6', (els) => els.map((e) => Number(e.tagName[1])));
+  for (let i = 1; i < levels.length; i++) expect(levels[i]! - levels[i - 1]!).toBeLessThanOrEqual(1);
+});
+
+test('project cards follow Jack\u2019s order and each ends in something to click', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const titles = await page.locator('#projects article h3').allTextContents();
+  expect(titles).toEqual([
+    'Kingdom Exchange Mission Network',
+    'Biohacking Optimizer',
+    'BYOB, an Envelope Budgeting App (Elev8Tek)',
+    'AI Operations System',
+    'Secure AI API Integration Tutorial',
+    'Personal Transport API',
+  ]);
+  for (const card of await page.locator('#projects article').all()) {
+    expect(await card.locator('.card__links a, .card__links summary').count()).toBeGreaterThan(0);
+  }
+});
+
+test('stats expose their full original wording to assistive technology', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const srText = await page.locator('.stats .sr-only').allTextContents();
+  expect(srText).toEqual([
+    '113 tests across 19 modules in a FastAPI backend, on GitHub',
+    '25% faster queries after a MySQL to PostgreSQL migration',
+    '40% higher form completion on React and TypeScript components',
+    '17-agent AI operations system with a verification step',
+  ]);
+});
+
+test('AI operations diagram opens from its card and has a text description', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const toggle = page.getByText('View diagram');
+  await toggle.click();
+  const figure = page.locator('.diagram__figure');
+  await expect(figure).toBeVisible();
+  await expect(page.locator('#ai-ops-diagram-desc')).toContainText('verification step');
+});

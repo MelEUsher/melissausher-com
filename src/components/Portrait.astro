@@ -1,0 +1,33 @@
+---
+import { getImage } from 'astro:assets';
+
+import face from '../assets/portrait-face.jpg';
+import frame from '../assets/portrait-frame.jpg';
+
+// Wren, Section 7. One <picture> with art direction: a 160px face-and-shoulders
+// circle on narrow screens, the 4:5 framed crop from 900px up. Only one image
+// is ever downloaded, so it can load eagerly as the likely LCP element.
+// AVIF and WebP are generated at build time from the downsized masters in
+// src/assets (the 2.6MB source PNG is not committed).
+const DESKTOP = '(min-width: 900px)';
+const frameSizes = '(min-width: 1200px) 445px, 36vw';
+
+const set = async (src: ImageMetadata, format: 'avif' | 'webp' | 'jpg', widths: number[], sizes: string) =>
+  (await getImage({ src, format, widths, sizes, quality: 72 })).srcSet.attribute;
+
+const frameAvif = await set(frame, 'avif', [460, 736], frameSizes);
+const frameWebp = await set(frame, 'webp', [460, 736], frameSizes);
+const faceAvif = await set(face, 'avif', [160, 320], '160px');
+const faceWebp = await set(face, 'webp', [160, 320], '160px');
+const fallback = await getImage({ src: face, format: 'jpg', width: 320, quality: 72 });
+---
+
+<div class="portrait">
+  <picture>
+    <source media={DESKTOP} type="image/avif" srcset={frameAvif} sizes={frameSizes} />
+    <source media={DESKTOP} type="image/webp" srcset={frameWebp} sizes={frameSizes} />
+    <source type="image/avif" srcset={faceAvif} sizes="160px" />
+    <source type="image/webp" srcset={faceWebp} sizes="160px" />
+    <img src={fallback.src} alt="Melissa Usher" width="320" height="320" fetchpriority="high" decoding="async" />
+  </picture>
+</div>

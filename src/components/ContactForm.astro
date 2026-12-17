@@ -1,0 +1,64 @@
+---
+// Wren, Section 11. The error, sending and failure lines below are Wren's
+// placeholders, pending Jack's final copy. The confirmation line is Mel's.
+const warn = `<svg class="field__icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M8 1.5 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M8 6v3.5M8 11.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>`;
+---
+
+<div class="contact-form" data-contact-form-root>
+  <form
+    id="contact-form"
+    class="form"
+    action="/api/contact/"
+    method="post"
+    data-contact-form
+    data-msg-name="Enter your name."
+    data-msg-email="Enter an email address, like name@company.com."
+    data-msg-message="Write a message before sending."
+    data-msg-summary-one="Please fix 1 field before sending."
+    data-msg-summary-many="Please fix {count} fields before sending."
+    data-msg-failed="Your message didn't send. Please try again in a moment."
+    data-msg-sending="Sending your message"
+  >
+    <div class="form__summary" data-error-summary tabindex="-1" hidden>
+      <p class="form__summary-title" data-error-summary-title></p>
+      <ul data-error-summary-list></ul>
+    </div>
+
+    <p class="form__note">All fields are required.</p>
+
+    <div class="field" data-field="name">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+      <p id="contact-name-error" class="field__error" hidden><Fragment set:html={warn} /><span></span></p>
+    </div>
+
+    <div class="field" data-field="email">
+      <label for="contact-email">Email</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+      <p id="contact-email-error" class="field__error" hidden><Fragment set:html={warn} /><span></span></p>
+    </div>
+
+    <div class="field" data-field="message">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="6" autocomplete="off" required maxlength="5000"></textarea>
+      <p id="contact-message-error" class="field__error" hidden><Fragment set:html={warn} /><span></span></p>
+    </div>
+
+    <!-- Spam trap. People never see or reach it; a value here means a bot. -->
+    <div class="form__trap" aria-hidden="true">
+      <label for="contact-website">Website</label>
+      <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form__alert" role="alert" data-send-failed tabindex="-1" hidden></div>
+
+    <button type="submit" class="btn btn-brass form__send" data-send-button>
+      <span data-send-label>Send</span>
+      <span class="sending-dots" aria-hidden="true" hidden data-send-dots><span></span><span></span><span></span></span>
+    </button>
+
+    <p class="sr-only" role="status" data-send-status></p>
+  </form>
+
+  <p class="form__sent" tabindex="-1" data-sent hidden>Thank you for reaching out. I'll be in touch by email shortly.</p>
+</div>

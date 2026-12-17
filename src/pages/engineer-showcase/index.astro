@@ -1,5 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import Experience from '../../components/Experience.astro';
+import Footer from '../../components/Footer.astro';
+import Hero from '../../components/Hero.astro';
+import HowIWork from '../../components/HowIWork.astro';
+import NextWork from '../../components/NextWork.astro';
+import Projects from '../../components/Projects.astro';
 import SiteBar from '../../components/SiteBar.astro';
 ---
 
@@ -9,12 +16,14 @@ import SiteBar from '../../components/SiteBar.astro';
 >
   <SiteBar />
   <main id="main" tabindex="-1">
-    <section id="top" class="ground-navy">
-      <div class="wrap py-16">
-        <h1 class="text-5xl">Melissa Usher</h1>
-      </div>
-    </section>
+    <Hero />
+    <HowIWork />
+    <Projects />
+    <Experience />
+    <NextWork />
+    <Contact />
   </main>
+  <Footer />
 </Base>
 
 <script>

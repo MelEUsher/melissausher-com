@@ -1,0 +1,9 @@
+---
+// Placeholder until the photo derivatives land (build step 13).
+interface Props {
+  variant: 'frame' | 'circle';
+}
+const { variant } = Astro.props;
+---
+
+<div class={`portrait portrait--${variant}`}></div>

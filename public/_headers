@@ -1,0 +1,4 @@
+# Pre-launch: keep every path out of search results while the site is reviewed
+# on its netlify.app address. Remove this block in its own pull request at launch.
+/*
+  X-Robots-Tag: noindex

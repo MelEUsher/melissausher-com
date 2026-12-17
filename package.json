@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/generate-resume-pdf.mjs && node scripts/verify-build.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -30,6 +30,7 @@
     "@types/node": "22.20.8",
     "linkinator": "8.1.0",
     "typescript": "6.0.3",
+    "unpdf": "3.1.0",
     "vitest": "5.1.2"
   }
 }

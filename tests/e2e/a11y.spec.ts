@@ -3,6 +3,10 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = ['/engineer-showcase/'];
 
+// Scan the settled page. Entrance animations pass through partial opacity,
+// which axe would otherwise measure mid-fade.
+test.use({ reducedMotion: 'reduce' });
+
 for (const path of PAGES) {
   test(`axe finds no WCAG A/AA violations on ${path}`, async ({ page }) => {
     await page.goto(path);

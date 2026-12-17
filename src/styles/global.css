@@ -781,3 +781,105 @@
     overflow: hidden;
   }
 }
+
+/* ---------- Movement (build step 7) ----------
+   Content is visible by default. The hidden starting states below apply only
+   under .motion-ok, which the script sets when motion is allowed. */
+@keyframes rise-12 {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-8 {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.motion-ok [data-hero-item] {
+  animation: rise-12 450ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.motion-ok [data-hero-portrait] {
+  animation: fade-in 600ms ease-out both;
+}
+
+.motion-ok [data-hero-stats] {
+  animation: rise-8 450ms ease-out both;
+  animation-delay: 420ms;
+}
+
+.motion-ok [data-reveal-section] .section-rule,
+.motion-ok [data-reveal-section] .section-heading,
+.motion-ok [data-reveal-section] [data-reveal],
+.motion-ok [data-reveal-section] [data-reveal-card] {
+  opacity: 0;
+}
+
+.motion-ok [data-reveal-section].is-in .section-rule {
+  opacity: 1;
+  animation: draw-rule 500ms ease-in-out both;
+}
+
+.motion-ok [data-reveal-section].is-in .section-heading,
+.motion-ok [data-reveal-section].is-in [data-reveal] {
+  animation: rise-8 400ms ease-out both;
+}
+
+.motion-ok [data-reveal-section].is-in [data-reveal-card] {
+  animation: fade-in 400ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.diagram[open] .diagram__figure {
+  animation: rise-8 250ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  a:hover .arrow,
+  a:focus-visible .arrow {
+    transform: none;
+  }
+
+  .diagram[open] .diagram__figure {
+    animation: fade-in 120ms linear both;
+  }
+}

@@ -61,6 +61,14 @@ if (pdfBytes) {
 }
 if (!containsAddress(readFileSync(RESUME_HTML, 'utf8'), ADDRESS)) fail('Sanity: the address is missing from the resume page.');
 
+// ---- Images: every derivative stays under 200KB (Wren, Section 7) ----
+const IMAGE_EXT = new Set(['.avif', '.webp', '.jpg', '.jpeg', '.png']);
+for (const f of walk(DIST)) {
+  if (IMAGE_EXT.has(extname(f).toLowerCase()) && statSync(f).size > 200 * 1024) {
+    fail(`Image over 200KB: ${rel(f)} (${Math.round(statSync(f).size / 1024)}KB)`);
+  }
+}
+
 // ---- 2-4. Scan every built file ----
 const files = [DIST, ...EXTRA_DIRS].flatMap(walk);
 const sources = [];
@@ -103,6 +111,6 @@ if (failures.length) {
 }
 console.log(
   `[verify-build] OK: ${scanned} files scanned. PDF matches the resume page (${pageText.length} chars). ` +
-    `No phone numbers. Address only in the resume page and PDF. No long dashes. No inline scripts or styles.` +
+    `No phone numbers. Address only in the resume page and PDF. No long dashes. No inline scripts or styles. Images under 200KB.` +
     (SPECIFIC.length ? ` ${SPECIFIC.length} specific number(s) checked.` : ''),
 );

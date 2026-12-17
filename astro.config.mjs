@@ -7,7 +7,9 @@ export default defineConfig({
   site: 'https://melissausher.com',
   trailingSlash: 'always',
   // Static by default. Only src/pages/api/contact.ts opts out of prerendering.
-  adapter: netlify(),
+  // imageCDN off: the portrait derivatives are generated at build time with sharp,
+  // so the page has no runtime image dependency.
+  adapter: netlify({ imageCDN: false }),
   security: {
     // Explicit, though it is the default: rejects cross-site form posts to on-demand routes.
     checkOrigin: true,

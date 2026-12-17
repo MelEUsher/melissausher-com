@@ -1,9 +1,45 @@
 ---
-// Placeholder until the photo derivatives land (build step 13).
+import { Picture } from 'astro:assets';
+
+import face from '../assets/portrait-face.jpg';
+import frame from '../assets/portrait-frame.jpg';
+
+// Wren, Section 7. Desktop: 4:5 crop with a brass frame. Mobile: 160px circle.
+// AVIF and WebP are generated at build time from the downsized masters in
+// src/assets (the 2.6MB source PNG is not committed). Both are lazy so the
+// one hidden at the current breakpoint is never downloaded.
 interface Props {
   variant: 'frame' | 'circle';
 }
 const { variant } = Astro.props;
 ---
 
-<div class={`portrait portrait--${variant}`}></div>
+{
+  variant === 'frame' ? (
+    <div class="portrait portrait--frame">
+      <Picture
+        src={frame}
+        alt="Melissa Usher"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[460, 736]}
+        sizes="(min-width: 1200px) 445px, 36vw"
+        quality={72}
+        loading="lazy"
+      />
+    </div>
+  ) : (
+    <div class="portrait portrait--circle">
+      <Picture
+        src={face}
+        alt="Melissa Usher"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[160, 320]}
+        sizes="160px"
+        quality={72}
+        loading="lazy"
+      />
+    </div>
+  )
+}

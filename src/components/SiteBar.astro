@@ -1,0 +1,22 @@
+---
+const RESUME_URL = '/engineer-showcase/resume/';
+---
+
+<header class="site-bar" data-site-bar>
+  <div class="wrap">
+    <div class="site-bar__row">
+      <a class="site-bar__name" href="#top">Melissa Usher</a>
+      <nav class="site-tabs site-tabs--desktop" aria-label="Page">
+        <a href="#top">Showcase</a>
+        <a href="#how-i-work">How I Work</a>
+        <a href={RESUME_URL} data-open-resume>Resume</a>
+      </nav>
+      <a class="btn btn-brass" href="#contact" data-contact-link>Contact Me</a>
+    </div>
+    <nav class="site-tabs site-tabs--mobile" aria-label="Page">
+      <a href="#top">Showcase</a>
+      <a href="#how-i-work">How I Work</a>
+      <a href={RESUME_URL} data-open-resume>Resume</a>
+    </nav>
+  </div>
+</header>

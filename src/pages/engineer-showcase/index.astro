@@ -1,16 +1,23 @@
 ---
-import '../../styles/global.css';
+import Base from '../../layouts/Base.astro';
+import SiteBar from '../../components/SiteBar.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Melissa Usher, Full-Stack Software Engineer</title>
-  </head>
-  <body>
-    <main>
-      <h1>Melissa Usher</h1>
-    </main>
-  </body>
-</html>
+
+<Base
+  title="Melissa Usher, Full-Stack Software Engineer"
+  description="Melissa Usher is a full-stack software engineer who tests what she builds. Projects, experience, and a way to get in touch."
+>
+  <SiteBar />
+  <main id="main" tabindex="-1">
+    <section id="top" class="ground-navy">
+      <div class="wrap py-16">
+        <h1 class="text-5xl">Melissa Usher</h1>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { initSiteBar } from '../../scripts/bar';
+  initSiteBar();
+</script>

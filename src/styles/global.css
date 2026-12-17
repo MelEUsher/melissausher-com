@@ -1,1 +1,237 @@
 @import "tailwindcss";
+
+/* Midnight Horizon (Wren, 2026-12-16). Mirrored in src/lib/tokens.ts. */
+@theme {
+  --color-ivory: #F4EEE3;
+  --color-navy: #14233A;
+  --color-brass: #C9A46A;
+  --color-sage: #AEBCB8;
+  --color-ink: #1E1E20;
+  --color-navy-raised: #1B2E4A;
+  --color-brass-deep: #7A5C2C;
+  --color-sage-deep: #56655F;
+  --color-sage-ink: #3F4B47;
+  --color-brass-light: #D6B886;
+  --color-error-border: #9E2F22;
+  --color-error-text: #F2A89A;
+
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  /* Focus: 2px ring, 3px offset. Color follows the ground (Wren, Section 9). */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-deep);
+    outline-offset: 3px;
+  }
+
+  .ground-navy :focus-visible {
+    outline-color: var(--color-brass);
+  }
+
+  .ground-sage :focus-visible {
+    outline-color: var(--color-navy);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--color-brass);
+    color: var(--color-navy);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .ground-navy {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+  }
+
+  .ground-ivory {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  .ground-sage {
+    background: var(--color-sage);
+    color: var(--color-ink);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  /* Buttons. Brass fill is reserved for Contact Me and Send, on navy only. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .btn-brass {
+    background: var(--color-brass);
+    color: var(--color-navy);
+  }
+
+  .btn-brass:hover {
+    background: var(--color-brass-light);
+  }
+
+  .btn-outline-ivory {
+    border-color: var(--color-ivory);
+    color: var(--color-ivory);
+    background: transparent;
+  }
+
+  .btn-outline-ivory:hover {
+    background: var(--color-navy-raised);
+  }
+
+  .btn-navy {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+  }
+
+  .btn-navy:hover {
+    background: var(--color-navy-raised);
+  }
+
+  /* Sticky top bar */
+  .site-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-navy);
+    border-bottom: 1px solid transparent;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .site-bar[data-scrolled="true"] {
+    background: var(--color-navy-raised);
+    border-bottom-color: rgb(244 238 227 / 0.18);
+  }
+
+  .site-bar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+  }
+
+  .site-bar__name {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: var(--color-ivory);
+    text-decoration: none;
+  }
+
+  .site-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-sage);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-tabs a:hover,
+  .site-tabs a[aria-current="true"] {
+    color: var(--color-ivory);
+  }
+
+  .site-tabs--desktop {
+    display: none;
+  }
+
+  .site-tabs--mobile {
+    padding-bottom: 0.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-tabs--desktop {
+      display: flex;
+    }
+
+    .site-tabs--mobile {
+      display: none;
+    }
+  }
+}

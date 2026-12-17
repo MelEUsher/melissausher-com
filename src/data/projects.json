@@ -1,0 +1,87 @@
+[
+  {
+    "id": "kingdom-exchange-mission-network",
+    "order": 1,
+    "title": "Kingdom Exchange Mission Network",
+    "context": "Humanitarian aid connection network · Volunteer, Sole Developer · Mar 2026 to present",
+    "bullets": [
+      "Wrote the PostgreSQL schema by hand, including row-level security policies",
+      "Placed the repository in its own organization so it can be handed off to a future team"
+    ],
+    "builtWith": ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Better Auth", "Vercel"],
+    "links": {
+      "live": { "label": "Live site", "url": "https://kingdomexchangenetwork.com" },
+      "github": "https://github.com/Kingdom-Exchange-Network/Kingdom_Network_Website"
+    }
+  },
+  {
+    "id": "biohacking-optimizer",
+    "order": 2,
+    "title": "Biohacking Optimizer",
+    "bullets": [
+      "FastAPI backend with SQLAlchemy and Alembic migrations",
+      "113 tests across 19 modules covering API routes, schema validation, database interactions, and the data pipeline",
+      "Trained and compared three models: linear regression, gradient boosting, and random forest"
+    ],
+    "builtWith": ["Python", "FastAPI", "PostgreSQL", "PyTest", "Pandas", "Scikit-Learn"],
+    "links": {
+      "github": "https://github.com/MelEUsher/Biohacking-Optimizer"
+    }
+  },
+  {
+    "id": "byob",
+    "order": 3,
+    "title": "BYOB, an Envelope Budgeting App (Elev8Tek)",
+    "bullets": [
+      "One of two managing engineers, idea to production",
+      "Income and tax engine that uses decimal math for money rather than floating point",
+      "Playwright end-to-end tests for sign-up, authentication, and protected routes",
+      "Wrote the unit-test CI workflow and the team testing standard it enforced"
+    ],
+    "links": {
+      "live": { "label": "Live product", "url": "https://app.byobudget.com" }
+    }
+  },
+  {
+    "id": "ai-operations-system",
+    "order": 4,
+    "title": "AI Operations System",
+    "bullets": [
+      "17 agents with defined roles, delegation, escalation, and a verification step",
+      "Evidence labels on every research claim: Verified, Likely, Unconfirmed",
+      "In daily use"
+    ],
+    "builtWith": ["Claude Code"],
+    "links": {
+      "diagram": true
+    }
+  },
+  {
+    "id": "secure-ai-api-integration-tutorial",
+    "order": 5,
+    "title": "Secure AI API Integration Tutorial",
+    "bullets": [
+      "Shows how to route AI model calls through a serverless backend so API keys stay off the client",
+      "Public and used with students"
+    ],
+    "builtWith": ["JavaScript", "Vercel Serverless Functions", "Gemini API"],
+    "links": {
+      "live": { "label": "Live site", "url": "https://ai-api-tutorial.vercel.app" },
+      "github": "https://github.com/MelEUsher/ai-api-tutorial"
+    }
+  },
+  {
+    "id": "personal-transport-api",
+    "order": 6,
+    "title": "Personal Transport API",
+    "bullets": [
+      "Extended an existing rental API for bicycle rentals",
+      "JWT authentication on protected endpoints and Alembic migrations",
+      "18 tests across 4 modules"
+    ],
+    "builtWith": ["Python", "FastAPI", "SQLite", "JWT", "PyTest"],
+    "links": {
+      "github": "https://github.com/MelEUsher/PersonalTransportAPI"
+    }
+  }
+]

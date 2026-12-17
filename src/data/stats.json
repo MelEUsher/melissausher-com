@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tests",
+    "order": 1,
+    "numeral": "113",
+    "caption": "tests across 19 modules in a FastAPI backend",
+    "href": "https://github.com/MelEUsher/Biohacking-Optimizer"
+  },
+  {
+    "id": "queries",
+    "order": 2,
+    "numeral": "25%",
+    "caption": "faster queries after a MySQL to PostgreSQL migration"
+  },
+  {
+    "id": "form-completion",
+    "order": 3,
+    "numeral": "40%",
+    "caption": "higher form completion on React and TypeScript components"
+  },
+  {
+    "id": "agents",
+    "order": 4,
+    "numeral": "17",
+    "caption": "-agent AI operations system with a verification step",
+    "joinCaption": true
+  }
+]

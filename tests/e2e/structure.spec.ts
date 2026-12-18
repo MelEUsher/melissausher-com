@@ -62,3 +62,20 @@ test('AI operations diagram opens from its card and has a text description', asy
   await expect(figure).toBeVisible();
   await expect(page.locator('#ai-ops-diagram-desc')).toContainText('verification step');
 });
+
+test('Experience lists every role newest first, from the resume data', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const titles = await page.locator('#experience .role__title').allTextContents();
+  expect(titles.map((t) => t.replace(/\s+/g, ' ').trim())).toEqual([
+    'Founder & Principal Engineer, The Free Range Dev, LLC',
+    'Full-Stack Software Engineer, Elev8Tek',
+    'Project Manager, Elev8Tek',
+    'Marketing Operations & CRM (GoHighLevel), Elev8Tek',
+    'Junior Software Developer, TechJoy Software',
+    'Academic Recruiting Counselor | Enrollment & Admissions, Job Corps',
+    'Emergency Communications Supervisor, Johnson County Emergency Communications',
+    'Independent Sales Representative | Agency Owner, Farmers Insurance',
+    'Independent Sales Representative, GMAC Real Estate',
+    'Independent Sales Representative & Office Manager, Fire Specialists, Inc.',
+  ]);
+});

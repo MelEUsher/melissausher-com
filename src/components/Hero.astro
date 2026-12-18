@@ -20,12 +20,12 @@ const fullText = (s: (typeof stats)[number]['data']) =>
     </p>
     <div class="hero__actions" data-hero-item>
       <a class="btn btn-brass" href="#contact" data-contact-link>Contact Me</a>
-      <a class="btn btn-outline-ivory" href="/engineer-showcase/resume/" data-open-resume>
+      <a class="btn btn-outline-ivory" href="/engineer-showcase/resume/" target="_blank" rel="noopener noreferrer" data-open-resume>
         View My Resume
       </a>
     </div>
     <p class="hero__social" data-hero-item>
-      <a href="https://www.linkedin.com/in/melissa-usher">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/melissa-usher" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </p>
   </div>
 
@@ -35,7 +35,7 @@ const fullText = (s: (typeof stats)[number]['data']) =>
         stats.map(({ data }) => (
           <li class="stat">
             {data.href ? (
-              <a class="stat__link" href={data.href}>
+              <a class="stat__link" href={data.href} target="_blank" rel="noopener noreferrer">
                 <span class="sr-only">{fullText(data)}, on GitHub</span>
                 <span class="stat__numeral" aria-hidden="true">
                   {data.numeral}

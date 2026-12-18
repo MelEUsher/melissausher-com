@@ -78,4 +78,17 @@ test('Experience lists every role newest first, from the resume data', async ({ 
     'Independent Sales Representative, GMAC Real Estate',
     'Independent Sales Representative & Office Manager, Fire Specialists, Inc.',
   ]);
+  const dates = await page.locator('#experience .role__dates').allTextContents();
+  expect(dates.map((t) => t.trim())).toEqual([
+    'June 2025 to Present',
+    'Oct 2025 to June 2026',
+    'Jan 2026 to June 2026',
+    'Dec 2025 to June 2026',
+    'Jan 2024 to Nov 2025',
+    '2014 to 2015',
+    'Jul 2002 to Aug 2010',
+    '2007 to 2008',
+    '2005 to 2006',
+    '2004',
+  ]);
 });

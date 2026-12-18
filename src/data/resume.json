@@ -79,7 +79,7 @@
         "roles": [
           {
             "title": "Junior Software Developer",
-            "dates": "2024 to 2025",
+            "dates": "Jan 2024 to Nov 2025",
             "bullets": [
               "Engineered CI/CD pipelines using GitHub Actions with automated PyTest regression suites, reducing manual QA cycles and increasing deployment confidence",
               "Standardized Docker-based development environments to eliminate configuration drift and ensure consistent onboarding across distributed contributors",

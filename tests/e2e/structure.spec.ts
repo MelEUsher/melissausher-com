@@ -92,3 +92,17 @@ test('Experience lists every role newest first, from the resume data', async ({ 
     '2004',
   ]);
 });
+
+test('the Projects tab in both navs scrolls to the Projects section in the same tab', async ({ page }) => {
+  for (const [nav, width] of [['.site-tabs--desktop', 1280], ['.site-tabs--mobile', 390]] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/engineer-showcase/');
+    const link = page.locator(nav).getByRole('link', { name: 'Projects' });
+    await expect(link).toHaveAttribute('href', '#projects');
+    await expect(link).not.toHaveAttribute('target', /.+/);
+    await link.click();
+    await expect(page).toHaveURL(/\/engineer-showcase\/#projects$/);
+    await expect(page.locator('#projects-heading')).toBeInViewport();
+  }
+  await expect(page.locator('.site-bar a', { hasText: 'Showcase' })).toHaveCount(0);
+});

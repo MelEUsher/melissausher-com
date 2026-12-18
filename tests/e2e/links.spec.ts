@@ -24,3 +24,11 @@ test('every off-page link inside the resume opens in a new tab', async ({ page }
   await page.goto('/engineer-showcase/resume/');
   await expectNewTab(page, '#resume');
 });
+
+// Mel's rule: a page that opens in a new tab has no back link. The resume page opens in a new tab.
+test('the standalone resume page has no back link', async ({ page }) => {
+  await page.goto('/engineer-showcase/resume/');
+  await expect(page.getByRole('link', { name: /back/i })).toHaveCount(0);
+  await expect(page.locator('a[href="/engineer-showcase/"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Save PDF' })).toBeVisible();
+});

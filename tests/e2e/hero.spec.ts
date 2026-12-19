@@ -86,3 +86,18 @@ test('the Contact section lists GitHub then LinkedIn, matching the hero', async 
   await expect(links.nth(0)).toHaveAttribute('href', 'https://github.com/MelEUsher');
   await expect(links.nth(1)).toHaveAttribute('href', 'https://www.linkedin.com/in/melissa-usher');
 });
+
+test('How I Work and What I Want to Work on Next carry the approved wording', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const leads = (await page.locator('#how-i-work .how-point__lead').allTextContents()).map((t) => t.trim());
+  expect(leads).toEqual([
+    'I need to understand the why.',
+    'I make complex systems manageable.',
+    'I take ownership beyond the code.',
+  ]);
+  const next = (await page.locator('#next .next-copy').textContent())!.replace(/\s+/g, ' ').trim();
+  expect(next).toContain(
+    'I like work behind the scenes, where the job is to sort out something messy and keep it working.',
+  );
+  expect(next).not.toContain('bring order');
+});

@@ -1,11 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Resume from '../../../components/Resume.astro';
+import SiteName from '../../../components/SiteName.astro';
 import { RESUME_PDF_NAME, RESUME_PDF_PATH } from '../../../lib/resume-files';
 ---
 
 <Base title="Resume, Melissa Usher" noindex bodyClass="resume-page">
   <nav class="resume-toolbar" aria-label="Resume">
+    <SiteName class="resume-toolbar__name" />
     <a href={RESUME_PDF_PATH} download={RESUME_PDF_NAME}>Save PDF</a>
   </nav>
   <main id="main" tabindex="-1">

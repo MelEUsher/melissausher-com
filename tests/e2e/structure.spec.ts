@@ -141,3 +141,22 @@ test('section bands alternate: no two neighbours share a background', async ({ p
   expect(grounds).toHaveLength(6);
   for (let i = 1; i < grounds.length; i++) expect(grounds[i], `section ${i} matches section ${i - 1}`).not.toBe(grounds[i - 1]);
 });
+
+for (const width of [375, 390]) {
+  test(`at ${width}px the name and Contact Me share one row, and the four tabs fit on the row below`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/engineer-showcase/');
+    await page.evaluate(() => document.fonts.ready);
+    const name = (await page.locator('.site-bar [data-site-name]').boundingBox())!;
+    const contact = (await page.locator('.site-bar').getByRole('link', { name: 'Contact Me' }).boundingBox())!;
+    expect(Math.abs(name.y + name.height / 2 - (contact.y + contact.height / 2)), 'name and Contact Me on one row').toBeLessThan(4);
+    expect(name.x + name.width, 'name does not run into Contact Me').toBeLessThan(contact.x);
+    const nav = page.locator('.site-tabs--mobile');
+    const { scrollWidth, clientWidth } = await nav.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+    expect(scrollWidth, `tabs overflow at ${width}px`).toBeLessThanOrEqual(clientWidth);
+    const boxes = await nav.locator('a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), w: r.width, h: r.height })));
+    expect(new Set(boxes.map((b) => b.top)).size, `tabs wrap at ${width}px`).toBe(1);
+    for (const b of boxes) expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(44);
+    expect(boxes[0]!.top, 'tabs sit below the name row').toBeGreaterThanOrEqual(Math.round(name.y + name.height));
+  });
+}

@@ -78,3 +78,11 @@ test('the 113-tests stat still opens GitHub in a new tab with the external arrow
   await expect(stat).toHaveAttribute('target', '_blank');
   await expect(stat.locator('.arrow')).toHaveText('↗');
 });
+
+test('the Contact section lists GitHub then LinkedIn, matching the hero', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const links = page.locator('.contact__links a');
+  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['GitHub', 'LinkedIn']);
+  await expect(links.nth(0)).toHaveAttribute('href', 'https://github.com/MelEUsher');
+  await expect(links.nth(1)).toHaveAttribute('href', 'https://www.linkedin.com/in/melissa-usher');
+});

@@ -121,6 +121,20 @@ test('both navs list the tabs in order: Projects, How I Work, Experience, Resume
   }
 });
 
+test('the four mobile tabs fit on one row at 390px without scrolling sideways', async ({ page }) => {
+  for (const width of [390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/engineer-showcase/');
+    await page.evaluate(() => document.fonts.ready);
+    const nav = page.locator('.site-tabs--mobile');
+    const { scrollWidth, clientWidth } = await nav.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+    expect(scrollWidth, `tabs overflow at ${width}px`).toBeLessThanOrEqual(clientWidth);
+    const boxes = await nav.locator('a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), w: r.width, h: r.height })));
+    expect(new Set(boxes.map((b) => b.top)).size, `tabs wrap at ${width}px`).toBe(1);
+    for (const b of boxes) expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test('section bands alternate: no two neighbours share a background', async ({ page }) => {
   await page.goto('/engineer-showcase/');
   const grounds = await page.$$eval('main > section', (els) => els.map((e) => getComputedStyle(e).backgroundColor));

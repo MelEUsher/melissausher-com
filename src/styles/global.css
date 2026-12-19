@@ -115,7 +115,7 @@
     line-height: 1.5;
   }
 
-  /* Buttons. Brass fill is reserved for Contact Me and Send, on navy only. */
+  /* Buttons. Brass fill is reserved for the primary action on navy: See My Projects, Contact Me, and Send. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -369,6 +369,9 @@
   }
 
   .hero__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
     margin-top: 1.25rem;
     font-family: var(--font-mono);
     font-size: 0.8125rem;

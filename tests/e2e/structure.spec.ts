@@ -8,8 +8,8 @@ test('heading outline: one H1, an H2 per section, an H3 per project card', async
 
   const h2 = await page.locator('main h2').allTextContents();
   expect(h2.map((t) => t.trim())).toEqual([
-    'How I Work',
     'Projects, Live and on GitHub',
+    'How I Work',
     'Experience',
     'What I Want to Work on Next',
     "Let's Talk",
@@ -105,4 +105,11 @@ test('the Projects tab in both navs scrolls to the Projects section in the same 
     await expect(page.locator('#projects-heading')).toBeInViewport();
   }
   await expect(page.locator('.site-bar a', { hasText: 'Showcase' })).toHaveCount(0);
+});
+
+test('section bands alternate: no two neighbours share a background', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const grounds = await page.$$eval('main > section', (els) => els.map((e) => getComputedStyle(e).backgroundColor));
+  expect(grounds).toHaveLength(6);
+  for (let i = 1; i < grounds.length; i++) expect(grounds[i], `section ${i} matches section ${i - 1}`).not.toBe(grounds[i - 1]);
 });

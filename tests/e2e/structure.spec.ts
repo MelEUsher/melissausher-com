@@ -93,18 +93,32 @@ test('Experience lists every role newest first, from the resume data', async ({ 
   ]);
 });
 
-test('the Projects tab in both navs scrolls to the Projects section in the same tab', async ({ page }) => {
-  for (const [nav, width] of [['.site-tabs--desktop', 1280], ['.site-tabs--mobile', 390]] as const) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto('/engineer-showcase/');
-    const link = page.locator(nav).getByRole('link', { name: 'Projects' });
-    await expect(link).toHaveAttribute('href', '#projects');
-    await expect(link).not.toHaveAttribute('target', /.+/);
-    await link.click();
-    await expect(page).toHaveURL(/\/engineer-showcase\/#projects$/);
-    await expect(page.locator('#projects-heading')).toBeInViewport();
-  }
+for (const [name, id] of [['Projects', 'projects'], ['Experience', 'experience']] as const) {
+  test(`the ${name} tab in both navs scrolls to the ${name} section in the same tab`, async ({ page }) => {
+    for (const [nav, width] of [['.site-tabs--desktop', 1280], ['.site-tabs--mobile', 390]] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/engineer-showcase/');
+      const link = page.locator(nav).getByRole('link', { name, exact: true });
+      await expect(link).toHaveAttribute('href', `#${id}`);
+      await expect(link).not.toHaveAttribute('target', /.+/);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/engineer-showcase/#${id}$`));
+      await expect(page.locator(`#${id}-heading`)).toBeInViewport();
+    }
+  });
+}
+
+test('no Showcase tab remains in the site bar', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
   await expect(page.locator('.site-bar a', { hasText: 'Showcase' })).toHaveCount(0);
+});
+
+test('both navs list the tabs in order: Projects, How I Work, Experience, Resume', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  for (const nav of ['.site-tabs--desktop', '.site-tabs--mobile']) {
+    const labels = await page.locator(`${nav} a`).allTextContents();
+    expect(labels.map((l) => l.trim())).toEqual(['Projects', 'How I Work', 'Experience', 'Resume']);
+  }
 });
 
 test('section bands alternate: no two neighbours share a background', async ({ page }) => {

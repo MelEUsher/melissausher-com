@@ -8,8 +8,8 @@ test('heading outline: one H1, an H2 per section, an H3 per project card', async
 
   const h2 = await page.locator('main h2').allTextContents();
   expect(h2.map((t) => t.trim())).toEqual([
-    'How I Work',
     'Projects, Live and on GitHub',
+    'How I Work',
     'Experience',
     'What I Want to Work on Next',
     "Let's Talk",
@@ -93,16 +93,51 @@ test('Experience lists every role newest first, from the resume data', async ({ 
   ]);
 });
 
-test('the Projects tab in both navs scrolls to the Projects section in the same tab', async ({ page }) => {
-  for (const [nav, width] of [['.site-tabs--desktop', 1280], ['.site-tabs--mobile', 390]] as const) {
+for (const [name, id] of [['Projects', 'projects'], ['Experience', 'experience']] as const) {
+  test(`the ${name} tab in both navs scrolls to the ${name} section in the same tab`, async ({ page }) => {
+    for (const [nav, width] of [['.site-tabs--desktop', 1280], ['.site-tabs--mobile', 390]] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/engineer-showcase/');
+      const link = page.locator(nav).getByRole('link', { name, exact: true });
+      await expect(link).toHaveAttribute('href', `#${id}`);
+      await expect(link).not.toHaveAttribute('target', /.+/);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/engineer-showcase/#${id}$`));
+      await expect(page.locator(`#${id}-heading`)).toBeInViewport();
+    }
+  });
+}
+
+test('no Showcase tab remains in the site bar', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  await expect(page.locator('.site-bar a', { hasText: 'Showcase' })).toHaveCount(0);
+});
+
+test('both navs list the tabs in order: Projects, How I Work, Experience, Resume', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  for (const nav of ['.site-tabs--desktop', '.site-tabs--mobile']) {
+    const labels = await page.locator(`${nav} a`).allTextContents();
+    expect(labels.map((l) => l.trim())).toEqual(['Projects', 'How I Work', 'Experience', 'Resume']);
+  }
+});
+
+test('the four mobile tabs fit on one row at 390px without scrolling sideways', async ({ page }) => {
+  for (const width of [390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/engineer-showcase/');
-    const link = page.locator(nav).getByRole('link', { name: 'Projects' });
-    await expect(link).toHaveAttribute('href', '#projects');
-    await expect(link).not.toHaveAttribute('target', /.+/);
-    await link.click();
-    await expect(page).toHaveURL(/\/engineer-showcase\/#projects$/);
-    await expect(page.locator('#projects-heading')).toBeInViewport();
+    await page.evaluate(() => document.fonts.ready);
+    const nav = page.locator('.site-tabs--mobile');
+    const { scrollWidth, clientWidth } = await nav.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+    expect(scrollWidth, `tabs overflow at ${width}px`).toBeLessThanOrEqual(clientWidth);
+    const boxes = await nav.locator('a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ top: Math.round(r.top), w: r.width, h: r.height })));
+    expect(new Set(boxes.map((b) => b.top)).size, `tabs wrap at ${width}px`).toBe(1);
+    for (const b of boxes) expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(44);
   }
-  await expect(page.locator('.site-bar a', { hasText: 'Showcase' })).toHaveCount(0);
+});
+
+test('section bands alternate: no two neighbours share a background', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const grounds = await page.$$eval('main > section', (els) => els.map((e) => getComputedStyle(e).backgroundColor));
+  expect(grounds).toHaveLength(6);
+  for (let i = 1; i < grounds.length; i++) expect(grounds[i], `section ${i} matches section ${i - 1}`).not.toBe(grounds[i - 1]);
 });

@@ -47,3 +47,34 @@ test('hero social links: GitHub then LinkedIn, each in a new tab', async ({ page
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   }
 });
+
+test('the 17-agent stat scrolls to the AI Operations System card in the same tab and opens its diagram', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const stat = page.locator('.stats .stat').nth(3).locator('a');
+  await expect(stat).toHaveAttribute('href', '#ai-operations-system');
+  await expect(stat).not.toHaveAttribute('target', /.+/);
+  await expect(stat.locator('.stat__numeral')).toHaveText('17');
+  await expect(stat.locator('.stat__caption')).toContainText(
+    '-agent AI operations system I designed and run daily, with escalation and a verification step',
+  );
+  // Same-page link: a down arrow, never the external ↗.
+  await expect(stat.locator('.arrow')).toHaveText('↓');
+
+  const card = page.locator('#ai-operations-system');
+  await expect(card.locator('h3')).toHaveText('AI Operations System');
+  await expect(card.locator('details.diagram')).not.toHaveAttribute('open', /.*/);
+
+  await stat.click();
+  await expect(page).toHaveURL(/\/engineer-showcase\/#ai-operations-system$/);
+  await expect(card.locator('h3')).toBeInViewport();
+  await expect(card.locator('details.diagram')).toHaveAttribute('open', /.*/);
+  await expect(card.locator('.diagram__figure')).toBeVisible();
+});
+
+test('the 113-tests stat still opens GitHub in a new tab with the external arrow', async ({ page }) => {
+  await page.goto('/engineer-showcase/');
+  const stat = page.locator('.stats .stat').nth(0).locator('a');
+  await expect(stat).toHaveAttribute('href', 'https://github.com/MelEUsher/Biohacking-Optimizer');
+  await expect(stat).toHaveAttribute('target', '_blank');
+  await expect(stat.locator('.arrow')).toHaveText('↗');
+});

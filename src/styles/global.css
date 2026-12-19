@@ -293,6 +293,12 @@
     transform: translate(3px, -3px);
   }
 
+  /* A down arrow marks a same-page link, so it nudges down, not up and out. */
+  a:hover .arrow--down,
+  a:focus-visible .arrow--down {
+    transform: translateY(3px);
+  }
+
   /* Hero */
   .hero {
     padding-block: 3.5rem 4rem;

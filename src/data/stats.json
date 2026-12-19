@@ -22,7 +22,8 @@
     "id": "agents",
     "order": 4,
     "numeral": "17",
-    "caption": "-agent AI operations system with a verification step",
-    "joinCaption": true
+    "caption": "-agent AI operations system I designed and run daily, with escalation and a verification step",
+    "joinCaption": true,
+    "href": "#ai-operations-system"
   }
 ]

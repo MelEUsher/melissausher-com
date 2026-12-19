@@ -2,6 +2,9 @@ import { z } from 'astro/zod';
 
 const url = z.url({ protocol: /^https$/ });
 
+/** A same-page anchor, such as #ai-operations-system. It scrolls; it never opens a tab. */
+const anchor = z.string().regex(/^#[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
 /** Every project card must end in something to click: a live link, a repo, or the diagram. */
 /** The file() loader passes each entry's id through to the schema. */
 const entryId = z.string().min(1).optional();
@@ -39,7 +42,8 @@ export const statSchema = z
     caption: z.string().min(1),
     /** The caption continues the numeral with no space (the "17-agent" stat). */
     joinCaption: z.boolean().optional(),
-    href: url.optional(),
+    /** An https link opens in a new tab; an anchor scrolls to a card on this page. */
+    href: z.union([url, anchor]).optional(),
   })
   .strict();
 

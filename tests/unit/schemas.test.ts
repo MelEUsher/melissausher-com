@@ -30,8 +30,24 @@ describe('project schema', () => {
 });
 
 describe('stat schema', () => {
+  const stats = load('stats');
+
   it('accepts every stat in the data file', () => {
-    for (const s of load('stats')) expect(statSchema.safeParse(withoutId(s)).success).toBe(true);
+    for (const s of stats) expect(statSchema.safeParse(withoutId(s)).success).toBe(true);
+  });
+
+  it('accepts a same-page anchor and rejects a non-https link or a malformed anchor', () => {
+    const base = withoutId(stats[0]!);
+    expect(statSchema.safeParse({ ...base, href: '#ai-operations-system' }).success).toBe(true);
+    expect(statSchema.safeParse({ ...base, href: 'http://github.com/x' }).success).toBe(false);
+    expect(statSchema.safeParse({ ...base, href: '#Not An Id' }).success).toBe(false);
+  });
+
+  it('every anchor stat points at a project card that exists', () => {
+    const projectIds = new Set(load('projects').map((p) => p.id));
+    const anchors = stats.map((s) => s.href).filter((h): h is string => typeof h === 'string' && h.startsWith('#'));
+    expect(anchors).toEqual(['#ai-operations-system']);
+    for (const a of anchors) expect(projectIds.has(a.slice(1)), `${a} has no matching project`).toBe(true);
   });
 });
 

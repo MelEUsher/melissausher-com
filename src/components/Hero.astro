@@ -35,7 +35,18 @@ const fullText = (s: (typeof stats)[number]['data']) =>
       {
         stats.map(({ data }) => (
           <li class="stat">
-            {data.href ? (
+            {data.href?.startsWith('#') ? (
+              <a class="stat__link" href={data.href} data-stat-anchor>
+                <span class="sr-only">{fullText(data)}, in Projects</span>
+                <span class="stat__numeral" aria-hidden="true">
+                  {data.numeral}
+                </span>
+                <span class="stat__caption mono" aria-hidden="true">
+                  {data.caption}
+                  <span class="arrow arrow--down">↓</span>
+                </span>
+              </a>
+            ) : data.href ? (
               <a class="stat__link" href={data.href} target="_blank" rel="noopener noreferrer">
                 <span class="sr-only">{fullText(data)}, on GitHub</span>
                 <span class="stat__numeral" aria-hidden="true">

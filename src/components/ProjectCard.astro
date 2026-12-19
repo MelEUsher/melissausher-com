@@ -12,7 +12,7 @@ const { data } = project;
 const headingId = `project-${project.id}`;
 ---
 
-<article class="card" aria-labelledby={headingId} data-reveal-card>
+<article id={project.id} class="card" aria-labelledby={headingId} data-reveal-card>
   <h3 id={headingId} class="card__title">{data.title}</h3>
   {data.context && <p class="card__meta mono">{data.context}</p>}
   <ul class="card__bullets">

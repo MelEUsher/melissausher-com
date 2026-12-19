@@ -54,9 +54,7 @@ test('the 17-agent stat scrolls to the AI Operations System card in the same tab
   await expect(stat).toHaveAttribute('href', '#ai-operations-system');
   await expect(stat).not.toHaveAttribute('target', /.+/);
   await expect(stat.locator('.stat__numeral')).toHaveText('17');
-  await expect(stat.locator('.stat__caption')).toContainText(
-    '-agent AI operations system I designed and run daily, with escalation and a verification step',
-  );
+  await expect(stat.locator('.stat__caption')).toHaveText(/^-agent AI operations system I designed and run daily\s*↓$/);
   // Same-page link: a down arrow, never the external ↗.
   await expect(stat.locator('.arrow')).toHaveText('↓');
 
@@ -101,3 +99,20 @@ test('How I Work and What I Want to Work on Next carry the approved wording', as
   );
   expect(next).not.toContain('bring order');
 });
+
+// Mel's rule: the 17 tile is never taller than the tile beside it on a phone.
+for (const width of [375, 390]) {
+  test(`at ${width}px the 17 tile is no taller than the 40% tile beside it`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/engineer-showcase/');
+    await page.evaluate(() => document.fonts.ready);
+    const content = (i: number) =>
+      page.locator('.stats .stat').nth(i).evaluate((el) => {
+        const inner = el.firstElementChild!.getBoundingClientRect();
+        return Math.round(inner.height);
+      });
+    const forty = await content(2);
+    const agents = await content(3);
+    expect(agents, `17 tile ${agents}px vs 40% tile ${forty}px`).toBeLessThanOrEqual(forty);
+  });
+}

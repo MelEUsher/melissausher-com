@@ -50,7 +50,7 @@ test('stats expose their full original wording to assistive technology', async (
     '113 tests across 19 modules in a FastAPI backend, on GitHub',
     '25% faster queries after a MySQL to PostgreSQL migration',
     '40% higher form completion on React and TypeScript components',
-    '17-agent AI operations system I designed and run daily, with escalation and a verification step, in Projects',
+    '17-agent AI operations system I designed and run daily, in Projects',
   ]);
 });
 

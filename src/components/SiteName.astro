@@ -1,0 +1,12 @@
+---
+import { HOME_URL } from '../lib/site';
+
+interface Props {
+  class?: string;
+}
+
+// Mel's rule: a link to a different page opens in a new tab.
+const { class: className = 'site-bar__name' } = Astro.props;
+---
+
+<a class={className} href={HOME_URL} target="_blank" rel="noopener noreferrer" data-site-name>Melissa Usher</a>

@@ -115,7 +115,7 @@
     line-height: 1.5;
   }
 
-  /* Buttons. Brass fill is reserved for Contact Me and Send, on navy only. */
+  /* Buttons. Brass fill is reserved for the primary action on navy: See My Projects, Contact Me, and Send. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -186,6 +186,9 @@
   }
 
   .site-bar__name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: 1.125rem;
@@ -293,6 +296,12 @@
     transform: translate(3px, -3px);
   }
 
+  /* A down arrow marks a same-page link, so it nudges down, not up and out. */
+  a:hover .arrow--down,
+  a:focus-visible .arrow--down {
+    transform: translateY(3px);
+  }
+
   /* Hero */
   .hero {
     padding-block: 3.5rem 4rem;
@@ -369,6 +378,9 @@
   }
 
   .hero__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
     margin-top: 1.25rem;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
@@ -1176,7 +1188,9 @@
 
   .resume-toolbar {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     max-width: 52rem;
     margin-inline: auto;
     padding: 0.5rem 1.25rem;
@@ -1190,6 +1204,15 @@
     color: var(--color-brass-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  /* The name, top left, matches the site bar's serif name in navy on ivory. */
+  .resume-toolbar a.resume-toolbar__name {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: var(--color-navy);
+    text-decoration: none;
   }
 }
 
@@ -1263,7 +1286,7 @@
 /* ---------- No-JavaScript form result pages (build step 10) ---------- */
 @layer components {
   .result-page {
-    min-height: 100vh;
+    min-height: calc(100vh - 4rem);
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -32,3 +32,28 @@ test('the standalone resume page has no back link', async ({ page }) => {
   await expect(page.locator('a[href="/engineer-showcase/"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Save PDF' })).toBeVisible();
 });
+
+// Mel's rule, 2026-12-19: every secondary page carries her name top left, linking to the homepage in a new tab.
+for (const path of ['/engineer-showcase/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/not-sent/']) {
+  test(`${path} has the name top left, linking to the homepage in a new tab`, async ({ page }) => {
+    await page.goto(path);
+    const name = page.locator('[data-site-name]');
+    await expect(name).toHaveCount(1);
+    await expect(name).toHaveText('Melissa Usher');
+    await expect(name).toHaveAttribute('href', 'https://melissausher.com/');
+    await expect(name).toHaveAttribute('target', '_blank');
+    await expect(name).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(name).toBeVisible();
+    // Top left: in the top band of the page, flush with the left content edge of its bar.
+    const { top, left, barLeft } = await name.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const bar = el.parentElement!;
+      const br = bar.getBoundingClientRect();
+      return { top: r.top, left: r.left, barLeft: br.left + parseFloat(getComputedStyle(bar).paddingLeft) };
+    });
+    expect(top, 'name sits at the top').toBeLessThan(80);
+    const box = (await name.boundingBox())!;
+    expect(Math.min(box.width, box.height), 'name is a 44px tap target').toBeGreaterThanOrEqual(44);
+    expect(Math.abs(left - barLeft), 'name sits at the left of its bar').toBeLessThan(2);
+  });
+}

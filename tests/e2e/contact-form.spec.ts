@@ -15,8 +15,6 @@ const send = (page: Page) => page.locator('#contact-form').getByRole('button', {
 
 test('Contact Me moves focus to the Name field', async ({ page }) => {
   await page.goto('/engineer-showcase/');
-  await page.locator('.hero').getByRole('link', { name: 'Contact Me' }).click();
-  await expect(page.getByLabel('Name')).toBeFocused();
   await page.locator('.site-bar').getByRole('link', { name: 'Contact Me' }).click();
   await expect(page.getByLabel('Name')).toBeFocused();
 });

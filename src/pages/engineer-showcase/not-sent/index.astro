@@ -1,8 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import SiteName from '../../../components/SiteName.astro';
 ---
 
 <Base title="Message not sent, Melissa Usher" noindex bodyClass="ground-navy">
+  <header class="result-bar">
+    <div class="wrap site-bar__row">
+      <SiteName />
+    </div>
+  </header>
   <main id="main" tabindex="-1" class="wrap result-page">
     <h1 class="result-page__line">Your message didn't send. Please try again in a moment.</h1>
     <p><a class="result-page__back" href="/engineer-showcase/#contact">Back to the form</a></p>

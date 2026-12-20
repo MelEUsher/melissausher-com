@@ -60,8 +60,11 @@
 }
 
 /* ---------- Header: the banner, then the slim bar ---------- */
-.home-banner {
+/* .home-page prefix: the banner is an h1 on the creator portfolio page, and must
+   outrank the heading rule above to keep its handwritten face. */
+.home-page .home-banner {
   margin: 0;
+  letter-spacing: normal;
   padding: 1rem 1.25rem;
   font-family: var(--home-hand);
   font-weight: 600;

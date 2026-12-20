@@ -32,9 +32,9 @@ export const featuredWork = [
     href: '/engineer-showcase/',
   },
   {
-    title: 'Content Creation',
-    blurb: '[Placeholder: one line about the content creation portfolio.]',
-    href: '/content-creation/',
+    title: 'Creator Portfolio',
+    blurb: '[Placeholder: one line about the creator portfolio.]',
+    href: '/creator-portfolio/',
   },
 ];
 

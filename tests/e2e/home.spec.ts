@@ -102,7 +102,7 @@ test('Work & Projects: two equal cards for the two portfolios, each opening in a
   await open(page, 1280);
   const cards = page.locator('.home-card');
   await expect(cards).toHaveCount(2);
-  const expected = [['Engineer Showcase', '/engineer-showcase/'], ['Content Creation', '/content-creation/']] as const;
+  const expected = [['Engineer Showcase', '/engineer-showcase/'], ['Creator Portfolio', '/creator-portfolio/']] as const;
   const boxes = [];
   for (const [i, [title, href]] of expected.entries()) {
     const card = cards.nth(i);
@@ -119,7 +119,7 @@ test('Work & Projects: two equal cards for the two portfolios, each opening in a
 test('footer links to both portfolios in new tabs', async ({ page }) => {
   await open(page, 1280);
   const links = page.locator('.home-footer__links a');
-  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Engineer Showcase', 'Content Creation']);
+  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Engineer Showcase', 'Creator Portfolio']);
   for (const link of await links.all()) await expect(link).toHaveAttribute('target', '_blank');
 });
 
@@ -139,4 +139,27 @@ test('keyboard focus is visible on the homepage links', async ({ page }) => {
   await expect(focused).toHaveClass(/home-wordmark/);
   const outline = await focused.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).toBe('solid');
+});
+
+test('the creator portfolio page carries only the under-construction message', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/creator-portfolio/');
+  await page.evaluate(() => document.fonts.ready);
+  const banner = page.locator('main .home-banner');
+  await expect(banner).toHaveText('This page is under construction. Sorry for the temporary mess.');
+  expect((await banner.boundingBox())!.y).toBe(0);
+  // Same Caveat, rust-on-sage treatment as the homepage banner.
+  const style = await banner.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { font: s.fontFamily, color: s.color, bg: s.backgroundColor };
+  });
+  expect(style.font).toContain('Caveat');
+  expect(style.color).toBe('rgb(163, 63, 44)');
+  expect(style.bg).toBe('rgb(226, 233, 221)');
+  // Nothing else: no nav, header, footer or other links beyond the skip link.
+  await expect(page.locator('nav, header, footer')).toHaveCount(0);
+  await expect(page.locator('a:not(.skip-link)')).toHaveCount(0);
+  await expect(page.locator('main > *')).toHaveCount(1);
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
 });

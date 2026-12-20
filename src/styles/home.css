@@ -81,24 +81,13 @@
   border-bottom: 1px solid var(--home-line);
 }
 
+/* The section links sit on the right at every width, as in Mel's prompt.
+   The homepage has no wordmark: it would only link to this same page. */
 .home-bar__row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  column-gap: 1.5rem;
+  justify-content: flex-end;
   min-height: 3.5rem;
-}
-
-.home-wordmark {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--home-heading);
-  font-weight: 700;
-  font-size: 1.1875rem;
-  color: var(--home-ink);
-  text-decoration: none;
 }
 
 .home-nav {
@@ -471,18 +460,17 @@ a.home-row__title {
     grid-template-columns: 1fr auto;
     align-items: center;
   }
+
+  /* Name on the first row; social links bottom left, sign-off bottom right. */
+  .home-footer__name { grid-column: 1; grid-row: 1; }
+  .home-footer__social { grid-column: 1; grid-row: 2; }
+  .home-footer__signoff { grid-column: 2; grid-row: 2; }
 }
 
 .home-footer__name {
   font-family: var(--home-heading);
   font-weight: 700;
   font-size: 1.375rem;
-}
-
-.home-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
 }
 
 .home-footer a {

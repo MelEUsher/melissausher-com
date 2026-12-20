@@ -74,7 +74,6 @@ export const about = {
 };
 
 export const footer = {
-  portfolios: featuredWork.map(({ title, href }) => ({ title, href })),
   /** Social or contact links, once Mel provides them: { label, href }. */
   social: [] as Array<{ label: string; href: string }>,
   signoff: '[Placeholder: handwritten sign-off]',

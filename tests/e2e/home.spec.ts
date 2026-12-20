@@ -29,25 +29,23 @@ test('the under-construction banner is at the very top, in Mel\u2019s exact word
   expect(size, 'large letters on a phone').toBeGreaterThanOrEqual(28);
 });
 
-test('the wordmark scrolls to the top of this page in the same tab', async ({ page }) => {
-  await open(page, 1280);
-  const mark = page.locator('.home-wordmark');
-  await expect(mark).toHaveText('Melissa Usher');
-  await expect(mark).toHaveAttribute('href', '#top');
-  await expect(mark).not.toHaveAttribute('target', /.+/);
-  await page.locator('#about-heading').scrollIntoViewIfNeeded();
-  await mark.click();
-  await expect(page.locator('.home-banner')).toBeInViewport();
-});
-
-test('nav lists Work, Learning, Interests, About on the right of the wordmark', async ({ page }) => {
-  await open(page, 1280);
-  const labels = (await page.locator('.home-nav a').allTextContents()).map((t) => t.trim());
-  expect(labels).toEqual(SECTIONS.map(([label]) => label));
-  const mark = (await page.locator('.home-wordmark').boundingBox())!;
-  const nav = (await page.locator('.home-nav').boundingBox())!;
-  expect(nav.x).toBeGreaterThan(mark.x + mark.width);
-  expect(Math.abs(nav.y + nav.height / 2 - (mark.y + mark.height / 2))).toBeLessThan(4);
+test('the homepage bar has no wordmark, and the section links sit on the right', async ({ page }) => {
+  for (const width of [1280, 390, 375]) {
+    await open(page, width);
+    await expect(page.locator('.home-bar a')).toHaveCount(4);
+    await expect(page.locator('.home-bar').getByText('Melissa Usher')).toHaveCount(0);
+    await expect(page.locator('.home-bar a[href="#top"]')).toHaveCount(0);
+    const labels = (await page.locator('.home-nav a').allTextContents()).map((t) => t.trim());
+    expect(labels).toEqual(SECTIONS.map(([label]) => label));
+    // Right-aligned: the last link ends at the content edge of the bar.
+    const { linkRight, rowRight } = await page.evaluate(() => {
+      const links = document.querySelectorAll('.home-nav a');
+      const row = document.querySelector('.home-bar__row')!;
+      const text = links[links.length - 1]!.getBoundingClientRect().right - parseFloat(getComputedStyle(links[links.length - 1]!).paddingRight);
+      return { linkRight: text, rowRight: row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight) };
+    });
+    expect(Math.abs(linkRight - rowRight), `right-aligned at ${width}px`).toBeLessThan(2);
+  }
 });
 
 for (const width of WIDTHS) {
@@ -116,11 +114,15 @@ test('Work & Projects: two equal cards for the two portfolios, each opening in a
   expect(Math.round(boxes[0]!.height)).toBe(Math.round(boxes[1]!.height));
 });
 
-test('footer links to both portfolios in new tabs', async ({ page }) => {
+test('footer keeps her name, the social slot and the sign-off, with no portfolio links', async ({ page }) => {
   await open(page, 1280);
-  const links = page.locator('.home-footer__links a');
-  expect((await links.allTextContents()).map((t) => t.trim())).toEqual(['Engineer Showcase', 'Creator Portfolio']);
-  for (const link of await links.all()) await expect(link).toHaveAttribute('target', '_blank');
+  const footer = page.locator('.home-footer');
+  await expect(footer.locator('.home-footer__name')).toHaveText('Melissa Usher');
+  await expect(footer.locator('.home-footer__social')).toBeVisible();
+  await expect(footer.locator('.home-footer__signoff')).toBeVisible();
+  await expect(footer.locator('a[href="/engineer-showcase/"], a[href="/creator-portfolio/"]')).toHaveCount(0);
+  await expect(footer.getByText('Engineer Showcase')).toHaveCount(0);
+  await expect(footer.getByText('Creator Portfolio')).toHaveCount(0);
 });
 
 test('axe finds no WCAG A/AA violations on the homepage, desktop and mobile', async ({ page }) => {
@@ -134,9 +136,9 @@ test('axe finds no WCAG A/AA violations on the homepage, desktop and mobile', as
 test('keyboard focus is visible on the homepage links', async ({ page }) => {
   await open(page, 1280);
   await page.keyboard.press('Tab'); // skip link
-  await page.keyboard.press('Tab'); // wordmark
+  await page.keyboard.press('Tab'); // first section link
   const focused = page.locator(':focus');
-  await expect(focused).toHaveClass(/home-wordmark/);
+  await expect(focused).toHaveText('Work');
   const outline = await focused.evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).toBe('solid');
 });

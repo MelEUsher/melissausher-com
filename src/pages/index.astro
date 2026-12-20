@@ -22,11 +22,10 @@ const learningRows = [...learning].sort((a, b) => Number(Boolean(b.featured)) - 
 ---
 
 <Base title={site.name} description="Melissa Usher's personal website." bodyClass="home-page">
-  <header id="top" class="home-header">
+  <header class="home-header">
     <p class="home-banner">{site.banner}</p>
     <div class="home-bar">
       <div class="home-wrap home-bar__row">
-        <a class="home-wordmark" href="#top">{site.name}</a>
         <nav class="home-nav" aria-label="Sections">
           {nav.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
@@ -154,15 +153,6 @@ const learningRows = [...learning].sort((a, b) => Number(Boolean(b.featured)) - 
   <footer class="home-footer">
     <div class="home-wrap home-footer__grid">
       <p class="home-footer__name">{site.name}</p>
-      <nav class="home-footer__links" aria-label="Portfolios">
-        {
-          footer.portfolios.map((p) => (
-            <a href={p.href} {...newTab(p.href)}>
-              {p.title}
-            </a>
-          ))
-        }
-      </nav>
       <ul class="home-footer__social" aria-label="Social and contact links">
         {
           footer.social.length ? (

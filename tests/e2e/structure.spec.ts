@@ -16,11 +16,11 @@ test('heading outline: one H1, an H2 per section, an H3 per project card', async
   ]);
 
   const cards = page.locator('#projects article');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   for (const card of await cards.all()) {
     await expect(card.locator('h3')).toHaveCount(1);
   }
-  await expect(page.locator('h3')).toHaveCount(6);
+  await expect(page.locator('h3')).toHaveCount(7);
 
   // No heading level is skipped.
   const levels = await page.$$eval('h1, h2, h3, h4, h5, h6', (els) => els.map((e) => Number(e.tagName[1])));
@@ -32,6 +32,7 @@ test('project cards follow Jack\u2019s order and each ends in something to click
   const titles = await page.locator('#projects article h3').allTextContents();
   expect(titles).toEqual([
     'Kingdom Exchange Mission Network',
+    'The Free Range Dev',
     'Biohacking Optimizer',
     'BYOB, an Envelope Budgeting App (Elev8Tek)',
     'AI Operations System',

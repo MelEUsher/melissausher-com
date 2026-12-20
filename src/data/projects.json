@@ -16,7 +16,7 @@
   },
   {
     "id": "biohacking-optimizer",
-    "order": 2,
+    "order": 3,
     "title": "Biohacking Optimizer",
     "bullets": [
       "FastAPI backend with SQLAlchemy and Alembic migrations",
@@ -30,7 +30,7 @@
   },
   {
     "id": "byob",
-    "order": 3,
+    "order": 4,
     "title": "BYOB, an Envelope Budgeting App (Elev8Tek)",
     "bullets": [
       "One of two managing engineers, idea to production",
@@ -44,7 +44,7 @@
   },
   {
     "id": "ai-operations-system",
-    "order": 4,
+    "order": 5,
     "title": "AI Operations System",
     "bullets": [
       "17 agents with defined roles, delegation, escalation, and a verification step",
@@ -58,7 +58,7 @@
   },
   {
     "id": "secure-ai-api-integration-tutorial",
-    "order": 5,
+    "order": 6,
     "title": "Secure AI API Integration Tutorial",
     "bullets": [
       "Shows how to route AI model calls through a serverless backend so API keys stay off the client",
@@ -72,7 +72,7 @@
   },
   {
     "id": "personal-transport-api",
-    "order": 6,
+    "order": 7,
     "title": "Personal Transport API",
     "bullets": [
       "Extended an existing rental API for bicycle rentals",
@@ -82,6 +82,22 @@
     "builtWith": ["Python", "FastAPI", "SQLite", "JWT", "PyTest"],
     "links": {
       "github": "https://github.com/MelEUsher/PersonalTransportAPI"
+    }
+  },
+  {
+    "id": "the-free-range-dev",
+    "order": 2,
+    "title": "The Free Range Dev",
+    "bullets": [
+      "Articles written in Markdown, with a category registry, a Featured view, and an allowlist on article slugs",
+      "Contact form API route that validates input with Zod and sends mail through the Resend API, with per-IP rate limiting",
+      "Content-Security-Policy, HSTS, and other security headers on every response",
+      "Pull requests run a build and a Lighthouse audit in CI, alongside CodeQL code scanning"
+    ],
+    "builtWith": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zod", "Resend", "Netlify"],
+    "links": {
+      "live": { "label": "Live site", "url": "https://thefreerangedev.com" },
+      "github": "https://github.com/MelEUsher/Free-Range-Dev-Landing"
     }
   }
 ]

@@ -1,0 +1,174 @@
+---
+import '@fontsource-variable/bricolage-grotesque/index.css';
+import '@fontsource-variable/dm-sans/index.css';
+import '@fontsource/caveat/latin-600.css';
+import '../styles/home.css';
+
+import PhotoSlot from '../components/home/PhotoSlot.astro';
+import Base from '../layouts/Base.astro';
+import { about, featuredWork, footer, hero, interests, isOffPage, learning, otherWork, site } from '../data/home';
+
+// Mel's rule: a link to a different page opens in a new tab. Same-page scrolls do not.
+const newTab = (href: string) => (isOffPage(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
+const nav = [
+  { label: 'Work', href: '#work' },
+  { label: 'Learning', href: '#learning' },
+  { label: 'Interests', href: '#interests' },
+  { label: 'About', href: '#about' },
+];
+
+const learningRows = [...learning].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+---
+
+<Base title={site.name} description="Melissa Usher's personal website." bodyClass="home-page">
+  <header class="home-header">
+    <p class="home-banner">{site.banner}</p>
+    <div class="home-bar">
+      <div class="home-wrap home-bar__row">
+        <nav class="home-nav" aria-label="Sections">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="home-hero" aria-labelledby="home-name">
+      <div class="home-wrap home-hero__grid">
+        <div class="home-hero__text">
+          <h1 id="home-name" class="home-hero__name">{site.name}</h1>
+          <p class="home-hero__intro">{hero.intro}</p>
+          <a class="home-btn" href="#work">Browse my work</a>
+        </div>
+        <figure class="home-hero__portrait">
+          <PhotoSlot photo={hero.portrait} class="home-hero__photo" width={480} />
+          <figcaption class="hand home-hero__note">{hero.annotation}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="work" class="home-section" aria-labelledby="work-heading">
+      <div class="home-wrap">
+        <h2 id="work-heading" class="home-heading">Work &amp; Projects</h2>
+        <div class="home-cards">
+          {
+            featuredWork.map((card) => (
+              <a class="home-card" href={card.href} {...newTab(card.href)}>
+                <span class="home-card__title">{card.title}</span>
+                <span class="home-card__blurb">{card.blurb}</span>
+                <span class="home-card__cue" aria-hidden="true">
+                  Open <span class="home-arrow">↗</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+        <ul class="home-rows" aria-label="Other projects and income streams">
+          {
+            otherWork.map((row) => (
+              <li class="home-row">
+                {row.href ? (
+                  <a class="home-row__title" href={row.href} {...newTab(row.href)}>
+                    {row.title}
+                  </a>
+                ) : (
+                  <span class="home-row__title">{row.title}</span>
+                )}
+                <span class="home-row__note">{row.note}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="learning" class="home-section home-section--sage" aria-labelledby="learning-heading">
+      <div class="home-wrap">
+        <h2 id="learning-heading" class="home-heading">Learning</h2>
+        <ul class="home-learning">
+          {
+            learningRows.map((item) => (
+              <li class:list={['home-learning__row', { 'home-learning__row--featured': item.featured }]}>
+                {item.featured && <span class="home-learning__tag">My course</span>}
+                <span class="home-learning__title">
+                  {item.href ? (
+                    <a href={item.href} {...newTab(item.href)}>
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </span>
+                <span class="home-learning__provider">{item.provider}</span>
+                <span class="home-learning__takeaway">{item.takeaway}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="interests" class="home-section" aria-labelledby="interests-heading">
+      <div class="home-wrap">
+        <h2 id="interests-heading" class="home-heading">Interests</h2>
+        <ul class="home-interests">
+          {
+            interests.map((item) => (
+              <li class:list={['home-interest', item.photo && `home-interest--${item.photo.crop ?? 'square'}`]}>
+                {item.photo && (
+                  <figure class="home-interest__figure">
+                    <PhotoSlot photo={item.photo} />
+                    {item.caption && <figcaption class="hand home-interest__caption">{item.caption}</figcaption>}
+                  </figure>
+                )}
+                <h3 class="home-interest__title">
+                  {item.href ? (
+                    <a href={item.href} {...newTab(item.href)}>
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+                <p class="home-interest__note">{item.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="home-section home-section--sage" aria-labelledby="about-heading">
+      <div class="home-wrap home-about">
+        <div class="home-about__text">
+          <h2 id="about-heading" class="home-heading">About</h2>
+          {about.intro.map((p) => <p>{p}</p>)}
+        </div>
+        {about.photo && <PhotoSlot photo={about.photo} class="home-about__photo" width={400} />}
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__grid">
+      <p class="home-footer__name">{site.name}</p>
+      <ul class="home-footer__social" aria-label="Social and contact links">
+        {
+          footer.social.length ? (
+            footer.social.map((s) => (
+              <li>
+                <a href={s.href} {...newTab(s.href)}>
+                  {s.label}
+                </a>
+              </li>
+            ))
+          ) : (
+            <li class="home-footer__pending">[Placeholder: social and contact links]</li>
+          )
+        }
+      </ul>
+      <p class="hand home-footer__signoff">{footer.signoff}</p>
+    </div>
+  </footer>
+</Base>

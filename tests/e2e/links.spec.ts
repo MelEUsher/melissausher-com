@@ -20,6 +20,11 @@ test('every off-page link on the showcase opens in a new tab', async ({ page }) 
   await expectNewTab(page, 'body');
 });
 
+test('every off-page link on the homepage opens in a new tab', async ({ page }) => {
+  await page.goto('/');
+  await expectNewTab(page, 'body');
+});
+
 test('every off-page link inside the resume opens in a new tab', async ({ page }) => {
   await page.goto('/engineer-showcase/resume/');
   await expectNewTab(page, '#resume');

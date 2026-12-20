@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "linkcheck": "linkinator engineer-showcase/index.html --server-root dist --recurse --skip \"^https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1|\\\\[::1\\\\]))\" --verbosity error",
+    "linkcheck": "linkinator index.html engineer-showcase/index.html --server-root dist --recurse --skip \"^https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1|\\\\[::1\\\\]))\" --verbosity error",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -168,18 +168,20 @@ test('illustrations are hidden from assistive technology', async ({ page }) => {
   await expect(page.locator('main svg:not([aria-hidden="true"])')).toHaveCount(0);
 });
 
-test('footer: Contact opens the existing form; Instagram and Facebook are never dead links', async ({ page }) => {
+test('footer: Contact opens the existing form, then Instagram and Facebook, each in a new tab', async ({ page }) => {
   await open(page, 1280);
   const footer = page.locator('.home-footer');
-  const contact = footer.getByRole('link', { name: /^Contact/ });
-  await expect(contact).toHaveAttribute('href', '/engineer-showcase/#contact');
-  await expect(contact).toHaveAttribute('target', '_blank');
-  for (const [label, host] of [['Instagram', 'instagram.com'], ['Facebook', 'facebook.com']] as const) {
-    await expect(footer.getByText(label)).toBeVisible();
-    // Plain text until Mel supplies the address in src/data/home.ts; then a real link to that site.
-    for (const link of await footer.getByRole('link', { name: new RegExp(`^${label}`) }).all()) {
-      expect(new URL((await link.getAttribute('href'))!).hostname).toMatch(new RegExp(`(^|\\.)${host.replace('.', '\\.')}$`));
-    }
+  const expected = [
+    ['Contact', '/engineer-showcase/#contact'],
+    ['Instagram', 'https://www.instagram.com/meleusher/'],
+    ['Facebook', 'https://www.facebook.com/share/1CYy2Z5FAw/'],
+  ] as const;
+  const links = footer.locator('a');
+  expect(tidy(await links.allTextContents())).toEqual(expected.map(([label]) => `${label}${NEW_TAB}`));
+  for (const [i, [, href]] of expected.entries()) {
+    await expect(links.nth(i)).toHaveAttribute('href', href);
+    await expect(links.nth(i)).toHaveAttribute('target', '_blank');
+    await expect(links.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');
   }
   await expect(footer.getByText(/linkedin|github/i)).toHaveCount(0);
   await page.goto('/engineer-showcase/#contact');
@@ -197,7 +199,7 @@ test('axe finds no WCAG A/AA violations on the homepage at any width', async ({ 
 test('keyboard: every link is reached in order with a visible focus ring', async ({ page }) => {
   await open(page, 1280);
   const seen: string[] = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab');
     const { text, ring } = await page.locator(':focus').evaluate((el) => {
       const own = getComputedStyle(el);
@@ -213,6 +215,7 @@ test('keyboard: every link is reached in order with a visible focus ring', async
   expect(seen).toEqual([
     'Skip to content', `Code${NEW_TAB}`, 'Create', 'Learn', 'Grow', 'Explore', 'About',
     'Explore what I’m into', `Code${NEW_TAB}`, `Contact${NEW_TAB}`,
+    `Instagram${NEW_TAB}`, `Facebook${NEW_TAB}`,
   ]);
 });
 

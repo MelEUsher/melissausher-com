@@ -150,14 +150,10 @@ const shareUrl = new URL(share.src, Astro.site).href;
         {
           footerLinks.map(({ label, href }) => (
             <li>
-              {href ? (
-                <a href={href} {...newTab(href)}>
-                  {label}
-                  {isOffPage(href) && <span class="sr-only"> (opens in a new tab)</span>}
-                </a>
-              ) : (
-                <span>{label}</span>
-              )}
+              <a href={href} {...newTab(href)}>
+                {label}
+                {isOffPage(href) && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
             </li>
           ))
         }

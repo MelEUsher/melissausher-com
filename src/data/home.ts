@@ -18,10 +18,9 @@ export const site = {
   banner: 'This page is under construction. Sorry for the temporary mess.',
 };
 
-/** ---- FOR MEL: paste each full https:// address between the quotes. ----
- *  While a value is empty, the footer shows the label as plain text, not a link. */
-export const INSTAGRAM_URL = '';
-export const FACEBOOK_URL = '';
+/** Mel's personal profiles, linked in the footer. */
+export const INSTAGRAM_URL = 'https://www.instagram.com/meleusher/';
+export const FACEBOOK_URL = 'https://www.facebook.com/share/1CYy2Z5FAw/';
 
 export const hero = {
   intro: 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',
@@ -78,8 +77,8 @@ export const about = {
 /** Two phrases, so a narrow screen breaks the line between the sentences. */
 export const signoff = ['Thanks for stopping by.', 'Stay curious. — Mel'];
 
-/** Contact goes to the existing form. An empty href shows the label as plain text. */
-export const footerLinks: Array<{ label: string; href: string }> = [
+/** Contact goes to the existing form. */
+export const footerLinks = [
   { label: 'Contact', href: '/engineer-showcase/#contact' },
   { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'Facebook', href: FACEBOOK_URL },

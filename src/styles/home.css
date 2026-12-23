@@ -712,14 +712,10 @@
   list-style: none;
 }
 
-.home-footer__links a,
-.home-footer__links li > span {
+.home-footer__links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-.home-footer__links a {
   color: var(--home-paper);
   text-decoration: underline;
   text-underline-offset: 3px;

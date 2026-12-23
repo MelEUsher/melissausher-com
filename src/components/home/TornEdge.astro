@@ -1,0 +1,22 @@
+---
+// A torn paper edge between two sections. Decorative. Drawn at a fixed scale
+// and cropped to the page width, so it never stretches.
+interface Props {
+  class: string;
+}
+
+const W = 2400;
+const STEP = 12;
+const points: string[] = [];
+for (let x = 0, i = 0; x <= W; x += STEP, i++) {
+  // Three slow waves plus a small per-step jitter: irregular, but the same on every build.
+  const jitter = ((i * 7919) % 13) / 13;
+  const y = 11 + 4 * Math.sin(i / 9) + 2.5 * Math.sin(i / 3.7) + 1.5 * Math.sin(i / 1.9) + 3 * jitter;
+  points.push(`${x} ${y.toFixed(1)}`);
+}
+const d = `M0 24 L${points.join(' L')} L${W} 24 Z`;
+---
+
+<svg class:list={['torn', Astro.props.class]} viewBox={`0 0 ${W} 24`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path d={d}></path>
+</svg>

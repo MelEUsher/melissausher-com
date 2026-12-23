@@ -44,6 +44,12 @@ describe('long dash detection', () => {
   it.each(['a \u2014 b', 'a&mdash;b', 'a&#8212;b', 'a&#x2014;b', '2024\u20132025', 'a&ndash;b'])('finds %s', (t) =>
     expect(findLongDashes(t)).toHaveLength(1),
   );
+  it('skips only the exact approved passage', () => {
+    const approved = ['Stay curious. \u2014 Mel'];
+    expect(findLongDashes('<p>Stay curious. &mdash; Mel</p>', approved)).toEqual([]);
+    expect(findLongDashes('Stay curious. \u2014 Mel and one more \u2014 here', approved)).toHaveLength(1);
+    expect(findLongDashes('Stay here. \u2014 Mel', approved)).toHaveLength(1);
+  });
   it('ignores hyphens', () => expect(findLongDashes('full-stack, 17-agent')).toEqual([]));
 });
 

@@ -1,16 +1,23 @@
-/* melissausher.com homepage. A personal field journal with a clean directory
-   (Mel's design direction, 2026-12-19). Scoped to body.home-page so the
-   engineer showcase keeps its own look. Unlayered, so it wins over the
-   shared base and component layers in global.css. */
+/* melissausher.com homepage. A personal scrapbook (Mel's design direction,
+   2026-12-23): layered paper, tape and tilted prints over a plain grid.
+   Scoped to body.home-page so the engineer showcase keeps its own look.
+   Unlayered, so it wins over the shared base and component layers in
+   global.css. The creator portfolio page uses the tokens and .home-banner. */
 
 .home-page {
   --home-paper: #F7F3E8;
+  --home-cream: #FFFDF6;
+  --home-sage: #E2E9DD;
+  --home-kraft: #DEC7A2;
   --home-ink: #25241F;
   --home-green: #244A3D;
+  --home-moss: #6B7A45;
   --home-rust: #A33F2C;
-  --home-sage: #E2E9DD;
-  --home-cream: #FFFDF6;
+  --home-clay: #C4785A;
+  --home-brown: #5B4032;
+  --home-ochre: #D3A254;
   --home-line: rgb(37 36 31 / 0.14);
+  --home-shadow: 0 1px 2px rgb(59 42 30 / 0.16), 0 12px 24px -12px rgb(59 42 30 / 0.38);
   --home-heading: "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
   --home-body: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --home-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
@@ -52,6 +59,13 @@
   }
 }
 
+/* Tilted paper may overhang the page edge on small screens. Trim it there
+   instead of letting the page scroll sideways. */
+.home-main {
+  overflow-x: clip;
+}
+
+/* Handwriting: notes, captions and the sign-off only. */
 .hand {
   font-family: var(--home-hand);
   font-weight: 600;
@@ -59,9 +73,9 @@
   line-height: 1.2;
 }
 
-/* ---------- Header: the banner, then the slim bar ---------- */
-/* .home-page prefix: the banner is an h1 on the creator portfolio page, and must
-   outrank the heading rule above to keep its handwritten face. */
+/* ---------- Banner: creator portfolio page only ---------- */
+/* .home-page prefix: the banner is an h1 there, and must outrank the heading
+   rule above to keep its handwritten face. */
 .home-page .home-banner {
   margin: 0;
   letter-spacing: normal;
@@ -77,12 +91,12 @@
   text-wrap: balance;
 }
 
+/* ---------- Navigation ---------- */
+/* The homepage has no wordmark: it would only link to this same page. */
 .home-bar {
   border-bottom: 1px solid var(--home-line);
 }
 
-/* The section links sit on the right at every width, as in Mel's prompt.
-   The homepage has no wordmark: it would only link to this same page. */
 .home-bar__row {
   display: flex;
   align-items: center;
@@ -92,15 +106,18 @@
 
 .home-nav {
   display: flex;
-  gap: 0.25rem;
-  margin-inline-end: -0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-inline-end: -0.375rem;
 }
 
 .home-nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
-  padding-inline: 0.5rem;
+  padding-inline: 0.375rem;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--home-green);
@@ -112,45 +129,153 @@
   text-underline-offset: 4px;
 }
 
+@media (min-width: 640px) {
+  .home-nav {
+    gap: 0.75rem;
+    margin-inline-end: -0.5rem;
+  }
+
+  .home-nav a {
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Scrapbook materials ---------- */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 6rem;
+  height: 1.625rem;
+  background:
+    linear-gradient(90deg, rgb(255 253 246 / 0.35), transparent 20% 80%, rgb(255 253 246 / 0.35)),
+    rgb(205 176 130 / 0.72);
+  clip-path: polygon(0 0, 100% 0, 98% 20%, 100% 40%, 98% 60%, 100% 80%, 98% 100%, 0 100%, 2% 80%, 0 60%, 2% 40%, 0 20%);
+  pointer-events: none;
+}
+
+.print {
+  background: var(--home-cream);
+  padding: 0.75rem 0.75rem 2.75rem;
+  box-shadow: var(--home-shadow);
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--home-kraft);
+}
+
+.torn {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 24px;
+  fill: var(--home-sage);
+  pointer-events: none;
+}
+
+.torn--top { bottom: calc(100% - 1px); }
+
+.torn--bottom {
+  top: calc(100% - 1px);
+  transform: scaleY(-1);
+}
+
+/* Cut-paper illustration fills and pen lines (Sketch.astro). */
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.f-cream { fill: var(--home-cream); }
+.f-sage { fill: #C8D3BC; }
+.f-kraft { fill: var(--home-kraft); }
+.f-green { fill: var(--home-green); }
+.f-moss { fill: var(--home-moss); }
+.f-rust { fill: var(--home-rust); }
+.f-clay { fill: var(--home-clay); }
+.f-clay-deep { fill: #A95F44; }
+.f-brown { fill: var(--home-brown); }
+.f-ochre { fill: var(--home-ochre); }
+.f-ink { fill: #3A342E; }
+
+.l-cream { stroke: var(--home-cream); stroke-width: 2.5; }
+.l-cream-thin { stroke: rgb(255 253 246 / 0.7); stroke-width: 1.75; }
+.l-kraft { stroke: var(--home-kraft); stroke-width: 2.5; }
+.l-sage { stroke: #C8D3BC; stroke-width: 1.75; }
+.l-green { stroke: var(--home-green); stroke-width: 3; }
+.l-moss { stroke: var(--home-moss); stroke-width: 2.5; }
+.l-moss-thick { stroke: var(--home-moss); stroke-width: 5; }
+.l-rust { stroke: var(--home-rust); stroke-width: 3; }
+.l-dash { stroke-dasharray: 1 8; stroke-width: 3.5; }
+.l-ochre { stroke: var(--home-ochre); stroke-width: 3; }
+.l-brown { stroke: var(--home-brown); stroke-width: 3; }
+.l-brown-thin { stroke: var(--home-brown); stroke-width: 1.75; }
+.l-brown-thick { stroke: var(--home-brown); stroke-width: 6; }
+.l-faint { stroke: rgb(91 64 50 / 0.4); stroke-width: 1.75; }
+.l-ink { stroke: #3A342E; stroke-width: 2.5; }
+
 /* ---------- Hero ---------- */
 .home-hero {
-  padding-block: 3rem 4rem;
+  padding-block: 3rem 3.5rem;
 }
 
 .home-hero__grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .home-hero {
-    padding-block: 5rem 5.5rem;
+    padding-block: 4.5rem 5rem;
   }
 
   .home-hero__grid {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: center;
-    gap: 4rem;
+    gap: 3rem;
   }
 }
 
 .home-hero__name {
-  font-size: clamp(2.75rem, 5vw + 1rem, 4.75rem);
+  font-size: clamp(2.75rem, 5vw + 1rem, 5rem);
   line-height: 1.02;
   color: var(--home-green);
+}
+
+.home-page .home-hero__flourish {
+  width: min(14rem, 60%);
+  margin-top: 0.75rem;
 }
 
 .home-hero__intro {
   max-width: 34ch;
   margin-top: 1.25rem;
-  font-size: 1.25rem;
+  font-size: clamp(1.1875rem, 0.5vw + 1.0625rem, 1.375rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.home-hero__action {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 .home-btn {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  margin-top: 2rem;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   background: var(--home-green);
@@ -164,63 +289,56 @@
   background: #1A382E;
 }
 
+.home-page .home-hero__arrow {
+  flex: none;
+  width: 2.75rem;
+  margin-bottom: -1rem;
+}
+
 .home-hero__portrait {
-  margin: 0;
+  position: relative;
   justify-self: center;
-  width: min(100%, 22rem);
+  width: min(86%, 23.75rem);
+  transform: rotate(-2.5deg);
 }
 
-.home-hero__photo {
-  border: 10px solid var(--home-cream);
-  box-shadow: 0 1px 0 var(--home-line), 0 10px 24px -14px rgb(37 36 31 / 0.45);
-  transform: rotate(-1.5deg);
+/* A kraft sheet tucked behind the print. */
+.home-hero__portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem -1rem -0.75rem 1rem;
+  z-index: -1;
+  background: var(--home-kraft);
+  box-shadow: var(--home-shadow);
+  transform: rotate(5.5deg);
 }
 
-.home-hero__note {
-  margin-top: 0.75rem;
-  font-size: 1.5rem;
-  text-align: right;
-  transform: rotate(-2deg);
+.tape--top {
+  top: -0.75rem;
+  left: 50%;
+  translate: -50% 0;
+  rotate: 2deg;
 }
 
-/* ---------- Photos and placeholders ---------- */
-.photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.photo--square { aspect-ratio: 1 / 1; }
-.photo--portrait { aspect-ratio: 4 / 5; }
-.photo--landscape { aspect-ratio: 4 / 3; }
-.photo--wide { aspect-ratio: 16 / 9; }
-
-.photo--placeholder {
-  display: grid;
-  place-items: center;
-  background:
-    repeating-linear-gradient(135deg, rgb(36 74 61 / 0.06) 0 12px, transparent 12px 24px),
-    var(--home-sage);
-  color: var(--home-green);
-  font-size: 0.875rem;
-  font-weight: 500;
+.home-page .home-hero__sprig {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1.25rem;
+  width: 5rem;
+  transform: rotate(24deg);
+  filter: drop-shadow(0 2px 2px rgb(59 42 30 / 0.3));
 }
 
 /* ---------- Sections ---------- */
 .home-section {
-  padding-block: 4rem;
-  border-top: 1px solid var(--home-line);
+  position: relative;
+  padding-block: 3.5rem;
 }
 
 @media (min-width: 768px) {
   .home-section {
-    padding-block: 5.5rem;
+    padding-block: 5rem;
   }
-}
-
-.home-section--sage {
-  background: var(--home-sage);
 }
 
 .home-heading {
@@ -230,282 +348,395 @@
   margin-bottom: 2rem;
 }
 
-/* Work & Projects: two equal cards, then smaller rows */
-.home-cards {
+/* ---------- The five scrapbook pieces ---------- */
+.pieces {
   display: grid;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .home-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.home-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-height: 12rem;
-  padding: 2rem;
-  background: var(--home-cream);
-  border: 1px solid var(--home-line);
-  border-radius: 6px;
-  color: var(--home-ink);
-  text-decoration: none;
-  transition: border-color 150ms ease-out, transform 150ms ease-out;
-}
-
-.home-card:hover {
-  border-color: var(--home-green);
-  transform: translateY(-2px);
-}
-
-.home-card__title {
-  font-family: var(--home-heading);
-  font-weight: 600;
-  font-size: 1.75rem;
-  line-height: 1.15;
-  color: var(--home-green);
-}
-
-.home-card__cue {
-  margin-top: auto;
-  font-weight: 600;
-  color: var(--home-rust);
-}
-
-.home-arrow {
-  display: inline-block;
-  margin-left: 0.25em;
-}
-
-.home-rows {
-  margin-top: 2.5rem;
-  list-style: none;
-  padding: 0;
-}
-
-.home-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1.5rem;
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--home-line);
-}
-
-.home-row__title {
-  font-weight: 600;
-  color: var(--home-ink);
-}
-
-a.home-row__title {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--home-green);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.home-row__note {
-  color: rgb(37 36 31 / 0.8);
-}
-
-/* Learning: a simple list with a takeaway, featured rows on top */
-.home-learning {
-  list-style: none;
-  padding: 0;
-}
-
-.home-learning__row {
-  display: grid;
-  gap: 0.25rem;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid rgb(37 36 31 / 0.18);
-}
-
-@media (min-width: 768px) {
-  .home-learning__row {
-    grid-template-columns: 2fr 1fr 3fr;
-    column-gap: 2rem;
-    align-items: baseline;
-  }
-}
-
-.home-learning__row--featured {
-  padding-inline: 1.25rem;
-  border: 1px solid var(--home-rust);
-  border-radius: 6px;
-  background: var(--home-paper);
-  margin-bottom: 1rem;
-}
-
-.home-learning__tag {
-  grid-column: 1 / -1;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--home-rust);
-}
-
-.home-learning__title {
-  font-weight: 600;
-}
-
-.home-learning__title a {
-  color: var(--home-green);
-}
-
-.home-learning__provider {
-  color: rgb(37 36 31 / 0.8);
-}
-
-/* Interests: a relaxed grid with varied crops */
-.home-interests {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 2rem 1.5rem;
-  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 1.75rem;
 }
 
 @media (min-width: 640px) {
-  .home-interests {
+  .pieces {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .piece--code {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 1000px) {
-  .home-interests {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .pieces {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem 2rem;
   }
 
-  .home-interest--wide {
-    grid-column: span 2;
+  .piece--code { grid-column: span 7; }
+  .piece--create { grid-column: span 5; }
+
+  .piece--learn,
+  .piece--grow,
+  .piece--explore {
+    grid-column: span 4;
   }
 }
 
-.home-interest__figure {
-  margin: 0 0 0.75rem;
+.piece {
+  position: relative;
+  display: flex;
 }
 
-.home-interest__caption {
-  margin-top: 0.375rem;
-  font-size: 1.375rem;
+.piece__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: var(--home-shadow);
 }
 
-.home-interest:nth-child(odd) .home-interest__caption {
-  transform: rotate(-1.5deg);
-}
+.piece--code .piece__paper { rotate: -0.6deg; }
+.piece--create .piece__paper { rotate: 1.4deg; }
+.piece--learn .piece__paper { rotate: -1.1deg; }
+.piece--grow .piece__paper { rotate: 0.8deg; }
+.piece--explore .piece__paper { rotate: -0.7deg; }
 
-.home-interest__title {
-  font-size: 1.25rem;
-  line-height: 1.3;
+.home-page .piece__title {
+  font-size: 1.875rem;
+  line-height: 1.1;
   color: var(--home-green);
 }
 
-.home-interest__title a {
+.piece__line {
+  margin-top: 0.5rem;
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+
+.piece__text {
+  margin-top: 1.25rem;
+}
+
+/* The handwritten slip, stuck over the corner of an unfinished piece. */
+.piece__note {
+  position: absolute;
+  top: -0.875rem;
+  right: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.875rem 0.375rem;
+  font-size: 1.375rem;
+  background: var(--home-cream);
+  box-shadow: 0 1px 1px rgb(59 42 30 / 0.2), 0 5px 10px -5px rgb(59 42 30 / 0.45);
+  rotate: 3deg;
+}
+
+.piece--learn .piece__note { rotate: -2.5deg; }
+.piece--explore .piece__note { rotate: 2deg; }
+
+/* Reached from the navigation: a pencil ring shows which piece was meant. */
+.piece:target .piece__paper {
+  outline: 2px dashed var(--home-rust);
+  outline-offset: 7px;
+}
+
+/* 1. Code: dark graph paper, the one piece that is a link. */
+.piece--code .piece__paper {
+  justify-content: space-between;
+  padding: 2rem;
+  color: var(--home-cream);
+  background:
+    linear-gradient(rgb(255 253 246 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgb(255 253 246 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--home-green);
+  transition: rotate 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.home-page .piece--code .piece__title {
+  font-size: clamp(2.25rem, 2vw + 1.25rem, 2.875rem);
+  color: var(--home-cream);
+}
+
+.piece--code .piece__line {
+  max-width: none;
+  font-size: 1.1875rem;
+}
+
+.piece__link {
   color: inherit;
+  text-decoration: none;
 }
 
-.home-interest__note {
-  margin-top: 0.25rem;
+/* The link covers the whole piece, and so does its focus ring. */
+.piece__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-/* About */
-.home-about {
-  display: grid;
-  gap: 2rem;
+.home-page .piece__link:focus-visible {
+  outline: none;
 }
 
-@media (min-width: 900px) {
-  .home-about {
-    grid-template-columns: 3fr 2fr;
-    align-items: start;
-    gap: 4rem;
-  }
+.piece__link:focus-visible::after {
+  outline: 3px solid var(--home-rust);
+  outline-offset: 4px;
 }
 
-.home-about__text p + p {
+.piece__cue {
   margin-top: 1rem;
+  font-weight: 600;
 }
 
-.home-about__text p {
-  max-width: 60ch;
+.piece__arrow {
+  display: inline-block;
+  transition: translate 200ms ease-out;
 }
 
-.home-about__photo {
-  max-width: 20rem;
-  border: 8px solid var(--home-cream);
-  transform: rotate(1.5deg);
+.piece--code:hover .piece__paper {
+  rotate: 0deg;
+  box-shadow: 0 2px 3px rgb(59 42 30 / 0.18), 0 20px 32px -14px rgb(59 42 30 / 0.5);
 }
 
-/* ---------- Footer ---------- */
-.home-footer {
-  background: var(--home-green);
-  color: var(--home-paper);
-  padding-block: 3rem;
+.piece--code:hover .piece__title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-.home-footer__grid {
+.piece--code:hover .piece__arrow {
+  translate: 3px -3px;
+}
+
+/* 2. Create: an instant photo. */
+.piece--create .piece__paper {
+  padding: 1rem 1rem 1.5rem;
+  background: var(--home-cream);
+}
+
+.piece--create .piece__art {
+  background: #E6B79C;
+}
+
+.piece--create .piece__text {
+  padding-inline: 0.5rem;
+}
+
+/* 3. Learn: a ruled notebook page with a margin and punched holes. */
+.piece--learn .piece__paper {
+  padding-inline-start: 3.75rem;
+  background:
+    radial-gradient(circle at 1.25rem 50%, var(--home-paper) 0 0.375rem, rgb(59 42 30 / 0.28) 0.375rem 0.4375rem, transparent 0.46rem) 0 0 / 100% 33.333%,
+    linear-gradient(90deg, transparent 2.75rem, rgb(163 63 44 / 0.45) 2.75rem calc(2.75rem + 1px), transparent calc(2.75rem + 1px)),
+    repeating-linear-gradient(transparent 0 27px, rgb(36 74 61 / 0.12) 27px 28px),
+    var(--home-cream);
+}
+
+/* 4. Grow: a kraft seed packet with a folded flap. */
+.piece--grow .piece__paper {
+  padding-top: 2.75rem;
+  background:
+    linear-gradient(rgb(91 64 50 / 0.14), rgb(91 64 50 / 0.02)) 0 0 / 100% 1.5rem no-repeat,
+    linear-gradient(rgb(91 64 50 / 0.45), rgb(91 64 50 / 0.45)) 0 1.5rem / 100% 1px no-repeat,
+    var(--home-kraft);
+}
+
+.piece--grow .piece__art {
+  background: #EFE3C8;
+}
+
+/* 5. Explore: a postcard with a striped edge. */
+.piece--explore .piece__paper {
+  border: 0.625rem solid var(--home-clay);
+  border-image: repeating-linear-gradient(-45deg, var(--home-rust) 0 12px, var(--home-cream) 12px 20px, var(--home-green) 20px 32px, var(--home-cream) 32px 40px) 10;
+  background: var(--home-sage);
+  background-clip: padding-box;
+}
+
+/* ---------- A few things I love ---------- */
+.home-loves {
+  margin-block: 1.5rem;
+  background: var(--home-sage);
+}
+
+.loves {
   display: grid;
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 768px) {
-  .home-footer__grid {
-    grid-template-columns: 1fr auto;
-    align-items: center;
+  .loves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 2.25rem;
+  }
+}
+
+.love {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem 0.625rem 0.75rem;
+  background: var(--home-cream);
+  box-shadow: var(--home-shadow);
+}
+
+.love__art {
+  background: var(--love-ground);
+}
+
+.love__label {
+  margin-block: auto;
+  padding-top: 0.5rem;
+  font-size: clamp(1.375rem, 1vw + 1.125rem, 1.875rem);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--home-brown);
+}
+
+.love .tape {
+  top: -0.75rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.375rem;
+  translate: -50% 0;
+}
+
+.love:nth-child(3n + 1) { rotate: -1.5deg; }
+.love:nth-child(3n + 2) { rotate: 0.9deg; }
+.love:nth-child(3n) { rotate: -0.7deg; }
+.love:nth-child(even) .tape { rotate: -4deg; }
+.love:nth-child(odd) .tape { rotate: 3deg; }
+
+.love--house { --love-ground: #F0D9BC; }
+.love--books { --love-ground: #C8D3BC; }
+.love--tomatoes { --love-ground: #EFE3C8; }
+.love--van { --love-ground: #E9C3AA; }
+.love--birdhouse { --love-ground: #DCE3D2; }
+.love--solar { --love-ground: #F1E2C0; }
+
+/* ---------- About ---------- */
+.home-about {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.home-about__photo {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: min(80%, 21.875rem);
+  rotate: 2.2deg;
+}
+
+.tape--corner {
+  top: -0.25rem;
+  left: -1.75rem;
+  rotate: -38deg;
+}
+
+.home-about__page {
+  padding: 2rem 1.5rem;
+  background: var(--home-cream);
+  box-shadow: var(--home-shadow);
+}
+
+.home-about__page p {
+  max-width: 60ch;
+}
+
+.home-about__page p + p {
+  margin-top: 1.125rem;
+}
+
+.home-about__page .home-heading {
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .home-about {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0;
   }
 
-  /* Name on the first row; social links bottom left, sign-off bottom right. */
-  .home-footer__name { grid-column: 1; grid-row: 1; }
-  .home-footer__social { grid-column: 1; grid-row: 2; }
-  .home-footer__signoff { grid-column: 2; grid-row: 2; }
+  /* The photo overlaps the edge of the page it is stuck to. */
+  .home-about__photo {
+    justify-self: end;
+    width: min(100%, 21.875rem);
+    margin-inline-end: -2rem;
+  }
+
+  .home-about__page {
+    padding: 3rem 2.5rem 3rem 4.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* ---------- Sign-off and footer ---------- */
+.home-signoff {
+  padding-block: 1.5rem 4.5rem;
+  font-size: clamp(1.875rem, 2.5vw + 1.125rem, 2.75rem);
+  text-align: center;
+}
+
+.home-signoff span {
+  display: inline-block;
+}
+
+.home-footer {
+  background: var(--home-green);
+  color: var(--home-paper);
+  padding-block: 1.75rem;
+}
+
+.home-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
 }
 
 .home-footer__name {
   font-family: var(--home-heading);
   font-weight: 700;
-  font-size: 1.375rem;
+  font-size: 1.25rem;
 }
 
-.home-footer a {
+.home-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-footer__links a,
+.home-footer__links li > span {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+.home-footer__links a {
   color: var(--home-paper);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.home-footer__social {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-}
-
-.home-footer__pending {
-  opacity: 0.85;
-}
-
-.home-footer .hand.home-footer__signoff {
-  color: var(--home-paper);
-  font-size: 1.75rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .home-card,
-  .home-btn {
+  .home-btn,
+  .piece--code .piece__paper,
+  .piece__arrow {
     transition: none;
   }
 
-  .home-card:hover {
-    transform: none;
+  .piece--code:hover .piece__paper {
+    rotate: -0.6deg;
+  }
+
+  .piece--code:hover .piece__arrow {
+    translate: none;
   }
 }

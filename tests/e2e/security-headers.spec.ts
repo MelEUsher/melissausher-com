@@ -72,7 +72,7 @@ test('no CSP violations or console errors across the page and its features', asy
   expect(problems).toEqual([]);
 });
 
-for (const path of ['/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/not-sent/']) {
+for (const path of ['/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/not-sent/']) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     await installViolationRecorder(page);
     const problems = watch(page);

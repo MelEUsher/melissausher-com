@@ -1,0 +1,16 @@
+---
+import '@fontsource/caveat/latin-600.css';
+import '../../styles/home.css';
+
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/home';
+
+// Mel's ruling, 2026-12-19: until the creator portfolio is built, this page
+// carries only the under-construction message, in the homepage banner's style.
+---
+
+<Base title="Creator Portfolio, Melissa Usher" bodyClass="home-page">
+  <main id="main" tabindex="-1">
+    <h1 class="home-banner">{site.banner}</h1>
+  </main>
+</Base>

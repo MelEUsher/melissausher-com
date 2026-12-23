@@ -12,12 +12,15 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "linkcheck": "linkinator engineer-showcase/index.html --server-root dist --recurse --skip \"^https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1|\\\\[::1\\\\]))\" --verbosity error",
+    "linkcheck": "linkinator index.html engineer-showcase/index.html --server-root dist --recurse --skip \"^https?://(?!(localhost|127\\\\.0\\\\.0\\\\.1|\\\\[::1\\\\]))\" --verbosity error",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/netlify": "8.2.15",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
     "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.2",
     "@fontsource/ibm-plex-sans": "5.3.1",
     "@tailwindcss/vite": "4.3.5",

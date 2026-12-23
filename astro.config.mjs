@@ -2,10 +2,21 @@
 import { defineConfig, envField } from 'astro/config';
 import netlify from '@astrojs/netlify';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://melissausher.com',
   trailingSlash: 'always',
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        ![
+          '/engineer-showcase/resume/',
+          '/engineer-showcase/sent/',
+          '/engineer-showcase/not-sent/',
+        ].includes(new URL(page).pathname),
+    }),
+  ],
   // Static by default. Only src/pages/api/contact.ts opts out of prerendering.
   // imageCDN off: the portrait derivatives are generated at build time with sharp,
   // so the page has no runtime image dependency.

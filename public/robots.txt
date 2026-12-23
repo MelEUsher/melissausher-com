@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melissausher.com/sitemap-index.xml

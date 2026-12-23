@@ -49,6 +49,7 @@ describe('long dash detection', () => {
     expect(findLongDashes('<p>Stay curious. &mdash; Mel</p>', approved)).toEqual([]);
     expect(findLongDashes('Stay curious. \u2014 Mel and one more \u2014 here', approved)).toHaveLength(1);
     expect(findLongDashes('Stay here. \u2014 Mel', approved)).toHaveLength(1);
+    expect(findLongDashes('alongside my boys\u2014especially when. Stay curious. \u2014 Mel', approved)).toHaveLength(1);
   });
   it('ignores hyphens', () => expect(findLongDashes('full-stack, 17-agent')).toEqual([]));
 });

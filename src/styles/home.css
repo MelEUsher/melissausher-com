@@ -281,6 +281,7 @@
   background: var(--home-green);
   color: var(--home-paper);
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
   transition: background-color 150ms ease-out;
 }
@@ -293,6 +294,23 @@
   flex: none;
   width: 2.75rem;
   margin-bottom: -1rem;
+}
+
+/* The button label is long: two even lines beside the arrow on a phone, one
+   line from there up, where the arrow may reach into the column gap. */
+.home-hero__action .home-btn {
+  max-width: 14.5rem;
+}
+
+@media (min-width: 30em) {
+  .home-hero__action .home-btn {
+    flex: none;
+    max-width: none;
+  }
+
+  .home-page .home-hero__arrow {
+    margin-inline-end: -1.5rem;
+  }
 }
 
 .home-hero__portrait {
@@ -342,10 +360,16 @@
 }
 
 .home-heading {
-  font-size: clamp(2rem, 2.5vw + 1rem, 3rem);
+  font-size: clamp(1.75rem, 8vw, 2rem);
   line-height: 1.1;
   color: var(--home-green);
   margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .home-heading {
+    font-size: clamp(2rem, 2.5vw + 1rem, 3rem);
+  }
 }
 
 /* ---------- The five scrapbook pieces ---------- */
@@ -551,7 +575,7 @@
   background-clip: padding-box;
 }
 
-/* ---------- A few things I love ---------- */
+/* ---------- What makes the journey meaningful ---------- */
 .home-loves {
   margin-block: 1.5rem;
   background: var(--home-sage);

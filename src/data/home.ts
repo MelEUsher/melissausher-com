@@ -24,10 +24,10 @@ export const FACEBOOK_URL = 'https://www.facebook.com/MelEUsher';
 
 export const hero = {
   intro: 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',
-  button: 'Explore what I’m into',
+  button: 'Explore the paths shaping my journey',
   portrait: {
     src: homePortrait,
-    alt: 'Mel, with long wavy auburn hair, giving the camera a small smile.',
+    alt: 'Mel, with long wavy auburn hair, giving the camera a small smile',
   } satisfies Photo,
 };
 
@@ -35,16 +35,16 @@ export interface Piece {
   id: 'code' | 'create' | 'learn' | 'grow' | 'explore';
   label: string;
   line: string;
-  /** Set this once the page exists. Without it the piece is not a link and carries the "coming together" note. */
+  /** Set this once the page exists. Without it the piece is not a link and carries the "Under Construction" tag. */
   href?: string;
 }
 
 export const pieces: Piece[] = [
-  { id: 'code', label: 'Code', line: 'Where complex ideas become useful systems.', href: '/engineer-showcase/' },
-  { id: 'create', label: 'Create', line: 'Where curiosity gets a camera and a caption.' },
-  { id: 'learn', label: 'Learn', line: 'Where learning becomes an adventure we explore together.' },
-  { id: 'grow', label: 'Grow', line: 'Where we get our hands dirty and ideas take root.' },
-  { id: 'explore', label: 'Explore', line: 'Where curiosity takes the wheel.' },
+  { id: 'code', label: 'Code', line: 'Where complex ideas become useful systems', href: '/engineer-showcase/' },
+  { id: 'create', label: 'Create', line: 'Where curiosity gets a camera and a caption' },
+  { id: 'learn', label: 'Learn', line: 'Where learning becomes an adventure we explore together' },
+  { id: 'grow', label: 'Grow', line: 'Where we get our hands dirty and ideas take root' },
+  { id: 'explore', label: 'Explore', line: 'Where curiosity takes the wheel' },
 ];
 
 /** Main navigation: finished pages open in a new tab, the rest scroll to their piece. */
@@ -65,12 +65,12 @@ export const loves = [
 
 export const about = {
   paragraphs: [
-    'Family is at the center of my life. I’m a wife, a mom, and a homeschooler who loves learning alongside my boys—especially when it involves getting our hands dirty, trying something unfamiliar, or seeing where a good question leads.',
+    'Family is at the center of my life. I’m a wife, a mom, and a homeschooler who loves learning alongside my boys. I especially love when it involves getting our hands dirty, trying something unfamiliar, or seeing where a good question leads.',
     'I’m also a software engineer, creator, gardener, traveler, and enthusiastic collector of useful skills. This site is where all those pieces get to live together.',
   ],
   photo: {
     src: aboutPlayful,
-    alt: 'Mel sticking out her tongue at the camera while lifting her sunglasses onto her head.',
+    alt: 'Mel sticking out her tongue at the camera while lifting her sunglasses onto her head',
   } satisfies Photo,
 };
 

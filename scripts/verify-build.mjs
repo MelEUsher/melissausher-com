@@ -3,7 +3,7 @@
 //  2. any phone number appears in any built file (HTML, JS, CSS, PDF, ...);
 //  3. the email address appears anywhere except the resume page and the PDF;
 //  4. a long dash (em dash, en dash, horizontal bar) appears in a built page,
-//     except the exact passages in APPROVED_DASH_COPY, on the homepage only;
+//     except the exact passage in APPROVED_DASH_COPY, on the homepage only;
 //  5. a built page contains an inline script, inline style or style attribute,
 //     which the Content-Security-Policy in public/_headers would block.
 // Optional: FORBIDDEN_PHONE_NUMBERS="digits,digits" (set in Netlify, never committed)
@@ -28,10 +28,10 @@ const [resume] = JSON.parse(readFileSync(resolve('src/data/resume.json'), 'utf8'
 const ADDRESS = resume.email;
 const SPECIFIC = (process.env.FORBIDDEN_PHONE_NUMBERS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
-// Mel's own homepage copy (brief of 2026-12-23), to be published exactly as she
-// wrote it. Keyed by page: these passages are still caught anywhere else.
+// Mel's sign-off is the one place she wants a long dash. Keyed by page: the same
+// passage is still caught anywhere else, and so is any other dash on the homepage.
 const APPROVED_DASH_COPY = {
-  [join(DIST, 'index.html')]: ['learning alongside my boys\u2014especially when it involves', 'Stay curious. \u2014 Mel'],
+  [join(DIST, 'index.html')]: ['Stay curious. \u2014 Mel'],
 };
 
 const failures = [];

@@ -4,18 +4,18 @@ import { expect, test, type Page } from '@playwright/test';
 // The melissausher.com homepage: a personal scrapbook (Mel's brief, 2026-12-23).
 test.use({ reducedMotion: 'reduce' });
 
-// Mel's copy, verbatim, em dashes included.
+// Mel's copy, verbatim.
 const INTRO = 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.';
 const PIECES = [
-  ['Code', 'code', 'Where complex ideas become useful systems.'],
-  ['Create', 'create', 'Where curiosity gets a camera and a caption.'],
-  ['Learn', 'learn', 'Where learning becomes an adventure we explore together.'],
-  ['Grow', 'grow', 'Where we get our hands dirty and ideas take root.'],
-  ['Explore', 'explore', 'Where curiosity takes the wheel.'],
+  ['Code', 'code', 'Where complex ideas become useful systems'],
+  ['Create', 'create', 'Where curiosity gets a camera and a caption'],
+  ['Learn', 'learn', 'Where learning becomes an adventure we explore together'],
+  ['Grow', 'grow', 'Where we get our hands dirty and ideas take root'],
+  ['Explore', 'explore', 'Where curiosity takes the wheel'],
 ] as const;
 const UNFINISHED = PIECES.slice(1);
 const ABOUT = [
-  'Family is at the center of my life. I’m a wife, a mom, and a homeschooler who loves learning alongside my boys—especially when it involves getting our hands dirty, trying something unfamiliar, or seeing where a good question leads.',
+  'Family is at the center of my life. I’m a wife, a mom, and a homeschooler who loves learning alongside my boys. I especially love when it involves getting our hands dirty, trying something unfamiliar, or seeing where a good question leads.',
   'I’m also a software engineer, creator, gardener, traveler, and enthusiastic collector of useful skills. This site is where all those pieces get to live together.',
 ];
 const SIGNOFF = 'Thanks for stopping by. Stay curious. — Mel';
@@ -37,7 +37,8 @@ test('no construction notice, placeholder text or email address remains', async 
   await open(page, 1280);
   await expect(page.locator('.home-banner')).toHaveCount(0);
   const html = await page.content();
-  expect(html).not.toMatch(/under construction|temporary mess|placeholder/i);
+  // The tags on unfinished pieces say "Under Construction"; the old page-wide notice must stay gone.
+  expect(html).not.toMatch(/page is under construction|temporary mess|placeholder/i);
   expect(html).not.toMatch(/mailto:|[\w.]+@[\w-]+\.\w+/);
 });
 
@@ -54,10 +55,21 @@ test('Mel’s copy is on the page exactly as she wrote it', async ({ page }) => 
   }
 });
 
+test('the sign-off holds the only long dash on the page, and short fragments carry no closing period', async ({ page }) => {
+  await open(page, 1280);
+  expect((await page.content()).match(/[\u2013\u2014\u2015]|&[mn]dash;/g)).toEqual(['—']);
+  await expect(page.locator('.home-signoff')).toContainText('—');
+  const fragments = [
+    ...(await page.locator('.piece__line, .piece__note, .love__label, h1, h2, h3, main a').allTextContents()),
+    ...(await page.locator('img').evaluateAll((els) => els.map((e) => e.getAttribute('alt')!))),
+  ];
+  expect(tidy(fragments).filter((t) => t.endsWith('.'))).toEqual([]);
+});
+
 test('heading outline: one H1, then sections, with no level skipped', async ({ page }) => {
   await open(page, 1280);
   await expect(page.locator('h1')).toHaveCount(1);
-  expect(tidy(await page.locator('h2').allTextContents())).toEqual(['What I’m into', 'A few things I love', 'About']);
+  expect(tidy(await page.locator('h2').allTextContents())).toEqual(['The paths I’m exploring', 'What makes the journey meaningful', 'About']);
   await expect(page.locator('h3')).toHaveCount(5);
   const levels = await page.$$eval('h1, h2, h3, h4, h5, h6', (els) => els.map((e) => Number(e.tagName[1])));
   for (let i = 1; i < levels.length; i++) expect(levels[i]! - levels[i - 1]!).toBeLessThanOrEqual(1);
@@ -86,12 +98,12 @@ test('the Code piece opens the showcase in a new tab from anywhere on the card',
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('unfinished pieces carry the "coming together" note and are not links', async ({ page }) => {
+test('unfinished pieces carry the "Under Construction" tag and are not links', async ({ page }) => {
   await open(page, 1280);
   await expect(page.locator('#code .piece__note')).toHaveCount(0);
   for (const [, id] of UNFINISHED) {
     const piece = page.locator(`#${id}`);
-    await expect(piece.locator('.piece__note')).toHaveText('coming together');
+    await expect(piece.locator('.piece__note')).toHaveText('Under Construction');
     await expect(piece.locator('a, button, [role="link"], [role="button"], [tabindex]')).toHaveCount(0);
     expect(await piece.locator('.piece__paper').evaluate((el) => getComputedStyle(el).cursor)).toBe('auto');
   }
@@ -106,7 +118,7 @@ for (const width of WIDTHS) {
       await expect(page.locator(`#${id}-heading`)).toBeInViewport({ ratio: 0.99 });
     }
     await open(page, width);
-    const btn = page.getByRole('link', { name: 'Explore what I’m into' });
+    const btn = page.getByRole('link', { name: 'Explore the paths shaping my journey' });
     await expect(btn).not.toHaveAttribute('target', /.+/);
     await btn.click();
     await expect(page).toHaveURL(/\/#into$/);
@@ -214,7 +226,7 @@ test('keyboard: every link is reached in order with a visible focus ring', async
   }
   expect(seen).toEqual([
     'Skip to content', `Code${NEW_TAB}`, 'Create', 'Learn', 'Grow', 'Explore', 'About',
-    'Explore what I’m into', `Code${NEW_TAB}`, `Contact${NEW_TAB}`,
+    'Explore the paths shaping my journey', `Code${NEW_TAB}`, `Contact${NEW_TAB}`,
     `Instagram${NEW_TAB}`, `Facebook${NEW_TAB}`,
   ]);
 });

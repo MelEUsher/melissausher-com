@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(process.argv[3] ?? 'dist');
 const PORT = Number(process.argv[2] ?? 4400);
@@ -75,7 +76,7 @@ export const startServer = (port = PORT, root = ROOT) =>
     server.listen(port, '127.0.0.1', () => resolveStart(server));
   });
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await startServer();
   console.log(`Serving ${ROOT} on http://127.0.0.1:${PORT}`);
 }

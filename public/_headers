@@ -1,8 +1,3 @@
-# Pre-launch: keep every path out of search results while the site is reviewed
-# on its netlify.app address. Remove this line in its own pull request at launch.
-/*
-  X-Robots-Tag: noindex
-
 # Security headers for every static path. The pages are fully static and the
 # build emits no inline scripts, inline styles or style attributes (the build
 # check fails if one appears), so the policy needs no 'unsafe-inline', no

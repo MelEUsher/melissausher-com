@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
 
 // Mel's copy, verbatim.
+const WELCOME = 'Welcome to my free-range world!';
 const INTRO = 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.';
 const PIECES = [
   ['Code', 'code', 'Where complex ideas become useful systems'],
@@ -45,6 +46,7 @@ test('no construction notice, placeholder text or email address remains', async 
 test('Mel’s copy is on the page exactly as she wrote it', async ({ page }) => {
   await open(page, 1280);
   await expect(page.locator('h1')).toHaveText('Melissa Usher');
+  await expect(page.locator('.home-hero__welcome')).toHaveText(WELCOME);
   await expect(page.locator('.home-hero__intro')).toHaveText(INTRO);
   await expect(page.locator('.home-about__page p')).toHaveText(ABOUT);
   await expect(page.locator('.home-signoff')).toHaveText(SIGNOFF);
@@ -146,6 +148,23 @@ for (const width of WIDTHS) {
     );
     for (const b of boxes) expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(44);
     if (width >= 375) expect(new Set(boxes.slice(0, 6).map((b) => b.top)).size, 'nav on one row').toBe(1);
+  });
+}
+
+for (const width of WIDTHS) {
+  test(`at ${width}px the handwritten welcome shows on one line of its own, directly above the intro`, async ({ page }) => {
+    await open(page, width);
+    const welcome = page.locator('.home-hero__welcome');
+    await expect(welcome).toBeVisible();
+    await expect(welcome).toBeInViewport({ ratio: 0.99 });
+    expect(await welcome.evaluate((el) => el.tagName)).toBe('P');
+    expect(await welcome.evaluate((el) => getComputedStyle(el).fontFamily)).toContain('Caveat');
+    await expect(page.locator('.home-hero__welcome + .home-hero__intro')).toHaveCount(1);
+    const { height, line } = await welcome.evaluate((el) => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) }));
+    expect(height, 'stays on one line').toBeLessThan(line * 1.5);
+    const box = (await welcome.boundingBox())!;
+    const intro = (await page.locator('.home-hero__intro').boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(intro.y);
   });
 }
 

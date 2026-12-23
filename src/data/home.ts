@@ -23,7 +23,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/meleusher/';
 export const FACEBOOK_URL = 'https://www.facebook.com/MelEUsher';
 
 export const hero = {
-  intro: 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',
+  intro: 'Welcome to my free-range world! I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',
   button: 'Explore the paths shaping my journey',
   portrait: {
     src: homePortrait,

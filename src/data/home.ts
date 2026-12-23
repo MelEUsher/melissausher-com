@@ -20,7 +20,7 @@ export const site = {
 
 /** Mel's personal profiles, linked in the footer. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/meleusher/';
-export const FACEBOOK_URL = 'https://www.facebook.com/share/1CYy2Z5FAw/';
+export const FACEBOOK_URL = 'https://www.facebook.com/MelEUsher';
 
 export const hero = {
   intro: 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',

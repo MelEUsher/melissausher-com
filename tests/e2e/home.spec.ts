@@ -174,7 +174,7 @@ test('footer: Contact opens the existing form, then Instagram and Facebook, each
   const expected = [
     ['Contact', '/engineer-showcase/#contact'],
     ['Instagram', 'https://www.instagram.com/meleusher/'],
-    ['Facebook', 'https://www.facebook.com/share/1CYy2Z5FAw/'],
+    ['Facebook', 'https://www.facebook.com/MelEUsher'],
   ] as const;
   const links = footer.locator('a');
   expect(tidy(await links.allTextContents())).toEqual(expected.map(([label]) => `${label}${NEW_TAB}`));

@@ -35,7 +35,7 @@ test('security headers are served on every page', async ({ request }) => {
     expect(h['x-frame-options'], path).toBe('SAMEORIGIN');
     expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
     expect(h['permissions-policy'], path).toBeTruthy();
-    expect(h['x-robots-tag'], path).toBe('noindex');
+    expect(h['x-robots-tag'] ?? '', path).not.toMatch(/\bnoindex\b/i);
   }
 });
 

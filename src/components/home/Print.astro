@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+
+import type { Photo } from '../../data/home';
+
+// A photo as a white-bordered scrapbook print. WebP and a JPEG fallback
+// are generated at build time from the web-sized masters in src/assets. No AVIF:
+// at this quality it came out larger than WebP for these two photos.
+interface Props {
+  photo: Photo;
+  sizes: string;
+  /** The first photo on the page loads eagerly, as the likely LCP element. */
+  priority?: boolean;
+}
+
+const { photo, sizes, priority = false } = Astro.props;
+---
+
+<div class="print">
+  <Picture
+    src={photo.src}
+    alt={photo.alt}
+    formats={['webp']}
+    fallbackFormat="jpg"
+    width={480}
+    widths={[320, 480, 720, 960]}
+    sizes={sizes}
+    quality={70}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+</div>

@@ -1,0 +1,217 @@
+---
+// Original cut-paper illustrations for the homepage. All are decorative: the
+// text beside each one carries the meaning, so they are hidden from assistive
+// technology. Fill (f-) and line (l-) classes are defined in src/styles/home.css.
+interface Props {
+  name:
+    | 'code' | 'create' | 'learn' | 'grow' | 'explore'
+    | 'house' | 'books' | 'tomatoes' | 'van' | 'birdhouse' | 'solar'
+    | 'sprig' | 'flourish' | 'arrow';
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const BOX: Partial<Record<Props['name'], string>> = {
+  code: '0 0 360 130',
+  sprig: '0 0 90 150',
+  flourish: '0 0 260 18',
+  arrow: '0 0 60 60',
+};
+---
+
+<svg class:list={['sketch', className]} viewBox={BOX[name] ?? '0 0 240 180'} aria-hidden="true" focusable="false">
+  {
+    name === 'code' && (
+      <g class="l-cream">
+        {/* A tangle on the left becomes an orderly system on the right. */}
+        <path d="M10 74c14-40 58-52 72-24s-34 62-52 40 22-66 54-56 40 52 12 62-54-22-34-46 58-16 60 14-8 12 34 10" />
+        <path d="M156 74h28M240 74h20M260 74V28h22M260 74h22M260 74v42h22" />
+        <rect x="184" y="52" width="56" height="44" rx="5" class="f-clay" />
+        <path d="M200 67l-7 7 7 7M224 67l7 7-7 7M216 64l-8 20" />
+        <rect x="282" y="14" width="64" height="28" rx="5" class="f-moss" />
+        <rect x="282" y="60" width="64" height="28" rx="5" class="f-moss" />
+        <rect x="282" y="102" width="64" height="26" rx="5" class="f-moss" />
+        <path d="M294 28l5 6 10-12M294 74l5 6 10-12M294 115l5 6 10-12M320 28h14M320 74h14M320 115h14" />
+      </g>
+    )
+  }
+  {
+    name === 'create' && (
+      <g>
+        <circle cx="186" cy="48" r="26" class="f-ochre" />
+        <path d="M0 146c44-26 92-26 132-12s74 10 108-6v52H0z" class="f-clay-deep" />
+        <rect x="52" y="62" width="136" height="88" rx="12" class="f-green" />
+        <path d="M94 62l10-18h34l10 18z" class="f-green" />
+        <rect x="52" y="80" width="136" height="14" class="f-brown" />
+        <circle cx="120" cy="108" r="33" class="f-cream" />
+        <circle cx="120" cy="108" r="25" class="f-brown" />
+        <circle cx="120" cy="108" r="14" class="f-green" />
+        <circle cx="112" cy="100" r="5" class="f-cream" />
+        <rect x="62" y="54" width="20" height="8" rx="3" class="f-rust" />
+        <circle cx="172" cy="72" r="4" class="f-ochre" />
+      </g>
+    )
+  }
+  {
+    name === 'learn' && (
+      <g>
+        <circle cx="172" cy="42" r="17" class="f-ochre" />
+        <path d="M46 116l48-74 34 50 18-24 48 48z" class="f-moss" />
+        <path d="M94 42l-17 26 10-3 8 7 7-8 9 3z" class="f-cream l-moss" />
+        <path d="M146 68v-30" class="l-brown" />
+        <path d="M147 38l20 7-20 8z" class="f-rust" />
+        <path d="M120 122c-26-16-62-18-98-10v48c36-8 72-6 98 10 26-16 62-18 98-10v-48c-36-8-72-6-98 10z" class="f-green" />
+        <path d="M120 116c-26-14-58-16-90-9v44c32-7 64-5 90 9 26-14 58-16 90-9v-44c-32-7-64-5-90 9z" class="f-cream" />
+        <path d="M120 116v44" class="l-brown" />
+        <path d="M46 121c20-3 40-1 58 6M46 133c20-3 40-1 58 6" class="l-faint" />
+        <path d="M136 147c6-12 18-4 24-12s16-6 24-15" class="l-rust l-dash" />
+      </g>
+    )
+  }
+  {
+    name === 'grow' && (
+      <g>
+        <path d="M0 120c36-16 80-14 120-8s84 4 120-8v76H0z" class="f-brown" />
+        <path d="M120 112c0 18-14 22-18 40M120 122c2 16 14 18 20 30M120 128c-2 14 2 20 0 34M112 136c-12 2-18 6-24 14M128 136c12 0 20 4 28 10" class="l-kraft" />
+        <path d="M120 114c0-28-2-48 2-76" class="l-moss-thick" />
+        <path d="M121 84c-14-26-44-32-64-24 8 22 38 36 64 24z" class="f-moss" />
+        <path d="M121 68c10-28 38-40 62-34-4 24-32 42-62 34z" class="f-green" />
+        <path d="M122 42c-10-12-8-24 2-32 10 10 10 22-2 32z" class="f-moss" />
+        <path d="M121 84c-20-12-36-18-52-20M121 68c16-14 30-22 48-28" class="l-cream-thin" />
+        <circle cx="52" cy="146" r="4" class="f-kraft" />
+        <circle cx="188" cy="152" r="5" class="f-kraft" />
+        <circle cx="176" cy="132" r="3" class="f-kraft" />
+      </g>
+    )
+  }
+  {
+    name === 'explore' && (
+      <g>
+        <path d="M14 32l54-14 52 14 52-14 54 14v130l-54-14-52 14-52-14-54 14z" class="f-cream" />
+        <path d="M14 104c20-12 36 2 54-8v52l-54 14zM172 18l54 14v44c-20 8-36-6-54 2z" class="f-sage" />
+        <path d="M68 60c18 6 34-8 52 2s34 18 52 8v18c-18 10-34 0-52-8s-34 4-52-2z" class="f-moss" />
+        <path d="M68 18v130M120 32v130M172 18v130" class="l-faint" />
+        <path d="M36 134c12-22 32-8 46-22s18-34 44-30 26 30 50 22" class="l-rust l-dash" />
+        <path d="M186 92l18 18M204 92l-18 18" class="l-rust" />
+        <circle cx="36" cy="136" r="6" class="f-rust" />
+        <circle cx="94" cy="42" r="15" class="f-kraft" />
+        <path d="M94 30l5 12h-10z" class="f-rust" />
+        <path d="M94 54l5-12h-10z" class="f-brown" />
+      </g>
+    )
+  }
+  {
+    name === 'house' && (
+      <g>
+        <path d="M0 142c60-22 180-22 240 0v38H0z" class="f-moss" />
+        <path d="M150 78V26h18v52z" class="f-brown" />
+        <path d="M159 16c-7-8-16-3-11 4l11 10 11-10c5-7-4-12-11-4z" class="f-rust" />
+        <path d="M66 84h108v70H66z" class="f-cream" />
+        <path d="M52 88l68-54 68 54z" class="f-rust" />
+        <path d="M108 154v-36a12 12 0 0124 0v36z" class="f-green" />
+        <circle cx="126" cy="136" r="2" class="f-ochre" />
+        <rect x="76" y="100" width="22" height="22" class="f-ochre" />
+        <rect x="142" y="100" width="22" height="22" class="f-ochre" />
+        <path d="M87 100v22M76 111h22M153 100v22M142 111h22" class="l-brown-thin" />
+        <path d="M34 154v-24M206 154v-30" class="l-brown" />
+        <circle cx="34" cy="116" r="17" class="f-green" />
+        <circle cx="206" cy="106" r="21" class="f-green" />
+      </g>
+    )
+  }
+  {
+    name === 'books' && (
+      <g>
+        <rect x="24" y="152" width="192" height="8" rx="3" class="f-brown" />
+        <rect x="44" y="124" width="146" height="28" rx="4" class="f-green" />
+        <rect x="58" y="98" width="128" height="26" rx="4" class="f-clay" />
+        <rect x="50" y="74" width="124" height="24" rx="4" class="f-ochre" />
+        <path d="M60 124v28M174 124v28M74 98v26M170 98v26M66 74v24M158 74v24" class="l-cream-thin" />
+        <path d="M112 72c-14-10-34-12-54-8V28c20-4 40-2 54 8 14-10 34-12 54-8v36c-20-4-40-2-54 8z" class="f-cream" />
+        <path d="M112 36v36M70 40c10-1 20 0 30 5M70 51c10-1 20 0 30 5M154 40c-10-1-20 0-30 5M154 51c-10-1-20 0-30 5" class="l-faint" />
+      </g>
+    )
+  }
+  {
+    name === 'tomatoes' && (
+      <g>
+        <path d="M120 112C118 78 122 48 118 18" class="l-moss-thick" />
+        <path d="M119 86c-16-22-42-24-58-14 10 20 36 28 58 14zM120 66c14-24 42-28 60-18-10 22-38 32-60 18zM119 42c-12-18-32-20-46-12 8 16 28 24 46 12zM119 30c6-16 22-22 36-18-4 16-20 26-36 18z" class="f-green" />
+        <circle cx="86" cy="94" r="15" class="f-rust" />
+        <circle cx="154" cy="86" r="17" class="f-rust" />
+        <circle cx="140" cy="54" r="10" class="f-clay" />
+        <path d="M80 82l6 4 6-5M147 72l7 5 8-5" class="l-moss" />
+        <path d="M76 112h88l-10 54H86z" class="f-clay" />
+        <rect x="70" y="104" width="100" height="16" rx="3" class="f-clay-deep" />
+        <path d="M30 166h180" class="l-brown" />
+      </g>
+    )
+  }
+  {
+    name === 'van' && (
+      <g>
+        <circle cx="54" cy="44" r="20" class="f-ochre" />
+        <path d="M0 126l58-58 38 36 42-56 102 84v48H0z" class="f-moss" />
+        <path d="M0 146c70-14 160-14 240 0v34H0z" class="f-brown" />
+        <path d="M14 168h36M74 168h36M134 168h36M194 168h36" class="l-kraft" />
+        <path d="M60 90a12 12 0 0112-12h84c14 0 22 10 28 26l10 6v32H60z" class="f-cream" />
+        <path d="M60 114h134v28H60z" class="f-rust" />
+        <rect x="72" y="88" width="26" height="19" rx="3" class="f-green" />
+        <rect x="106" y="88" width="26" height="19" rx="3" class="f-green" />
+        <path d="M142 88h14c9 0 14 8 18 19h-32z" class="f-green" />
+        <rect x="80" y="68" width="60" height="10" rx="3" class="f-kraft" />
+        <circle cx="90" cy="144" r="14" class="f-ink" />
+        <circle cx="90" cy="144" r="6" class="f-kraft" />
+        <circle cx="164" cy="144" r="14" class="f-ink" />
+        <circle cx="164" cy="144" r="6" class="f-kraft" />
+      </g>
+    )
+  }
+  {
+    name === 'birdhouse' && (
+      <g>
+        <rect x="22" y="152" width="196" height="12" rx="3" class="f-brown" />
+        <path d="M58 152V78l36-38 36 38v74z" class="f-kraft" />
+        <path d="M44 78l50-48 50 48-9 9-41-39-41 39z" class="f-green" />
+        <circle cx="94" cy="98" r="14" class="f-brown" />
+        <path d="M94 124v10" class="l-brown-thick" />
+        <path d="M58 142h72" class="l-faint" />
+        <path d="M168 78h12v74h-12z" class="f-clay" />
+        <path d="M152 58h36c8 0 14 4 18 12-8-2-14 0-18 8h-36z" class="f-ink" />
+        <path d="M200 152v-12M210 152v-9M196 140h8M206 143h8" class="l-ink" />
+      </g>
+    )
+  }
+  {
+    name === 'solar' && (
+      <g>
+        <circle cx="180" cy="48" r="22" class="f-ochre" />
+        <path d="M180 14v-8M180 90v-8M214 48h8M138 48h8M204 24l6-6M150 78l6-6M204 72l6 6M150 18l6 6" class="l-ochre" />
+        <path d="M0 144c70-20 170-20 240 0v36H0z" class="f-moss" />
+        <path d="M102 128v28M74 156h56" class="l-brown-thick" />
+        <path d="M58 66h92l-16 66H36z" class="f-green" />
+        <path d="M89 66l-20 66M120 66l-18 66M52 88h92M45 110h94" class="l-sage" />
+        <path d="M188 156c0-16 0-26 2-38" class="l-green" />
+        <path d="M190 134c-10-14-24-16-34-10 6 12 20 18 34 10zM190 122c4-16 18-22 32-18-4 14-18 24-32 18z" class="f-green" />
+      </g>
+    )
+  }
+  {
+    name === 'sprig' && (
+      <g>
+        <path d="M46 146C40 104 44 60 58 14" class="l-moss" />
+        <path d="M58 16c-8-4-8-10-4-16 8 2 10 10 4 16zM53 38c-14 0-20-8-20-16 12 0 20 6 20 16zM52 44c4-12 14-16 22-14 0 12-10 18-22 14zM47 68c-16 0-24-8-26-18 14 0 24 6 26 18zM46 76c6-14 18-18 28-14-2 12-14 20-28 14zM43 100c-16-2-24-10-26-20 14 0 26 8 26 20zM43 108c6-14 20-18 30-12-4 12-16 18-30 12z" class="f-moss" />
+      </g>
+    )
+  }
+  {name === 'flourish' && <path d="M4 11c42-8 84-8 126-5s84 2 126-3c-40 6-78 8-112 12" class="l-rust" />}
+  {
+    name === 'arrow' && (
+      <g class="l-rust">
+        <path d="M6 10c22-6 40 6 36 40" />
+        <path d="M31 40l11 11 10-13" />
+      </g>
+    )
+  }
+</svg>

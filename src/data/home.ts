@@ -1,82 +1,85 @@
 /**
- * Homepage content. Every string marked [Placeholder] is waiting for Mel's copy.
- * Edit text, links and photos here; the layout in src/pages/index.astro reads from this file.
+ * Homepage content. Edit text, links and photos here; the layout in
+ * src/pages/index.astro reads from this file.
  *
  * Links: an href starting with "/" or "http" is another page and opens in a new tab.
- * A photo is a placeholder until `src` is set to an imported image.
  */
+import aboutPlayful from '../assets/about-playful.jpg';
+import homePortrait from '../assets/home-portrait.jpg';
 
 export interface Photo {
-  /** Set to an imported image (import x from '../assets/...') to replace the placeholder. */
-  src?: ImageMetadata;
+  src: ImageMetadata;
   alt: string;
-  /** Crop shape. Varying these keeps the Interests grid relaxed. */
-  crop?: 'square' | 'portrait' | 'landscape' | 'wide';
 }
 
 export const site = {
   name: 'Melissa Usher',
+  /** Shown on the creator portfolio page only, until that page is built. */
   banner: 'This page is under construction. Sorry for the temporary mess.',
 };
 
+/** Mel's personal profiles, linked in the footer. */
+export const INSTAGRAM_URL = 'https://www.instagram.com/meleusher/';
+export const FACEBOOK_URL = 'https://www.facebook.com/MelEUsher';
+
 export const hero = {
-  intro: '[Placeholder: a short introduction, one or two sentences.]',
-  portrait: { alt: '[Placeholder: describe the candid portrait]', crop: 'portrait' } as Photo,
-  annotation: '[Placeholder: handwritten note]',
+  intro: 'I’m Mel, and I’m building a life with room for family, curiosity, meaningful work, and a little bit of chaos.',
+  button: 'Explore the paths shaping my journey',
+  portrait: {
+    src: homePortrait,
+    alt: 'Mel, with long wavy auburn hair, giving the camera a small smile',
+  } satisfies Photo,
 };
 
-export const featuredWork = [
-  {
-    title: 'Engineer Showcase',
-    blurb: '[Placeholder: one line about the engineering portfolio.]',
-    href: '/engineer-showcase/',
-  },
-  {
-    title: 'Creator Portfolio',
-    blurb: '[Placeholder: one line about the creator portfolio.]',
-    href: '/creator-portfolio/',
-  },
+export interface Piece {
+  id: 'code' | 'create' | 'learn' | 'grow' | 'explore';
+  label: string;
+  line: string;
+  /** Set this once the page exists. Without it the piece is not a link and carries the "Under Construction" tag. */
+  href?: string;
+}
+
+export const pieces: Piece[] = [
+  { id: 'code', label: 'Code', line: 'Where complex ideas become useful systems', href: '/engineer-showcase/' },
+  { id: 'create', label: 'Create', line: 'Where curiosity gets a camera and a caption' },
+  { id: 'learn', label: 'Learn', line: 'Where learning becomes an adventure we explore together' },
+  { id: 'grow', label: 'Grow', line: 'Where we get our hands dirty and ideas take root' },
+  { id: 'explore', label: 'Explore', line: 'Where curiosity takes the wheel' },
 ];
 
-/** Smaller linked rows under the two cards: other projects and income streams. */
-export const otherWork: Array<{ title: string; note: string; href?: string }> = [
-  { title: '[Placeholder: project or income stream]', note: '[Placeholder: one line]' },
-  { title: '[Placeholder: project or income stream]', note: '[Placeholder: one line]' },
-  { title: '[Placeholder: project or income stream]', note: '[Placeholder: one line]' },
+/** Main navigation: finished pages open in a new tab, the rest scroll to their piece. */
+export const nav = [
+  ...pieces.map(({ id, label, href }) => ({ label, href: href ?? `#${id}` })),
+  { label: 'About', href: '#about' },
 ];
 
-/**
- * Courses and workshops. Set `featured: true` on Mel's own courses and workshops;
- * featured rows sort to the top of the list and get their own treatment.
- */
-export const learning: Array<{ title: string; provider: string; takeaway: string; href?: string; featured?: boolean }> = [
-  { title: '[Placeholder: course or workshop]', provider: '[Placeholder: who ran it]', takeaway: '[Placeholder: short takeaway]' },
-  { title: '[Placeholder: course or workshop]', provider: '[Placeholder: who ran it]', takeaway: '[Placeholder: short takeaway]' },
-  { title: '[Placeholder: course or workshop]', provider: '[Placeholder: who ran it]', takeaway: '[Placeholder: short takeaway]' },
-];
-
-export const interests: Array<{ title: string; note: string; photo?: Photo; caption?: string; href?: string }> = [
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]', photo: { alt: '[Placeholder: photo description]', crop: 'portrait' }, caption: '[Placeholder: handwritten caption]' },
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]', photo: { alt: '[Placeholder: photo description]', crop: 'landscape' } },
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]' },
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]', photo: { alt: '[Placeholder: photo description]', crop: 'square' } },
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]', photo: { alt: '[Placeholder: photo description]', crop: 'wide' }, caption: '[Placeholder: handwritten caption]' },
-  { title: '[Placeholder: interest]', note: '[Placeholder: brief note]' },
-];
+/** Illustrated for now. The drawings live in src/components/home/Sketch.astro. */
+export const loves = [
+  { label: 'Family', sketch: 'house' },
+  { label: 'Learning', sketch: 'books' },
+  { label: 'Gardening', sketch: 'tomatoes' },
+  { label: 'Travel', sketch: 'van' },
+  { label: 'Building useful things', sketch: 'birdhouse' },
+  { label: 'Sustainable living', sketch: 'solar' },
+] as const;
 
 export const about = {
-  intro: [
-    '[Placeholder: short personal introduction, first paragraph.]',
-    '[Placeholder: optional second paragraph.]',
+  paragraphs: [
+    'Family is at the center of my life. I’m a wife, a mom, and a homeschooler who loves learning alongside my boys. I especially love when it involves getting our hands dirty, trying something unfamiliar, or seeing where a good question leads.',
+    'I’m also a software engineer, creator, gardener, traveler, and enthusiastic collector of useful skills. This site is where all those pieces get to live together.',
   ],
-  /** Optional second, more informal photo. Remove to hide it. */
-  photo: { alt: '[Placeholder: describe the informal photo]', crop: 'square' } as Photo | undefined,
+  photo: {
+    src: aboutPlayful,
+    alt: 'Mel sticking out her tongue at the camera while lifting her sunglasses onto her head',
+  } satisfies Photo,
 };
 
-export const footer = {
-  /** Social or contact links, once Mel provides them: { label, href }. */
-  social: [] as Array<{ label: string; href: string }>,
-  signoff: '[Placeholder: handwritten sign-off]',
-};
+/** Two phrases, so a narrow screen breaks the line between the sentences. */
+export const signoff = ['Thanks for stopping by.', 'Stay curious. — Mel'];
+
+export const footerLinks = [
+  { label: 'Instagram', href: INSTAGRAM_URL },
+  { label: 'Facebook', href: FACEBOOK_URL },
+];
 
 export const isOffPage = (href: string) => href.startsWith('/') || href.startsWith('http');

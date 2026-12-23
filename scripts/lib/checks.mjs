@@ -37,8 +37,12 @@ export const containsAddress = (text, address) =>
 /** Em dashes, horizontal bars and en dashes (the house rule bans long dashes in public copy). */
 export const LONG_DASH = /[\u2013\u2014\u2015]/g;
 
-export const findLongDashes = (text) => {
-  const decoded = decodeEntities(text);
+/**
+ * `approved` lists exact passages that may keep their dash (Mel's own supplied
+ * copy). Only those passages are skipped; any other long dash is still found.
+ */
+export const findLongDashes = (text, approved = []) => {
+  const decoded = approved.reduce((t, passage) => t.replaceAll(passage, ''), decodeEntities(text));
   const hits = [];
   for (const m of decoded.matchAll(LONG_DASH)) {
     hits.push(decoded.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' '));

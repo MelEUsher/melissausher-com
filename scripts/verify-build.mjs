@@ -2,7 +2,8 @@
 //  1. the Save PDF and the resume page say different things;
 //  2. any phone number appears in any built file (HTML, JS, CSS, PDF, ...);
 //  3. the email address appears anywhere except the resume page and the PDF;
-//  4. a long dash (em dash, en dash, horizontal bar) appears in a built page;
+//  4. a long dash (em dash, en dash, horizontal bar) appears in a built page,
+//     except the exact passage in APPROVED_DASH_COPY, on the homepage only;
 //  5. a built page contains an inline script, inline style or style attribute,
 //     which the Content-Security-Policy in public/_headers would block.
 // Optional: FORBIDDEN_PHONE_NUMBERS="digits,digits" (set in Netlify, never committed)
@@ -26,6 +27,12 @@ const PORT = 4611;
 const [resume] = JSON.parse(readFileSync(resolve('src/data/resume.json'), 'utf8'));
 const ADDRESS = resume.email;
 const SPECIFIC = (process.env.FORBIDDEN_PHONE_NUMBERS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+
+// Mel's sign-off is the one place she wants a long dash. Keyed by page: the same
+// passage is still caught anywhere else, and so is any other dash on the homepage.
+const APPROVED_DASH_COPY = {
+  [join(DIST, 'index.html')]: ['Stay curious. \u2014 Mel'],
+};
 
 const failures = [];
 const fail = (msg) => failures.push(msg);
@@ -100,7 +107,7 @@ for (const { name, file, text } of sources) {
   if (file.endsWith('.html') || file === RESUME_PDF) {
     // Check visible copy, not code: drop scripts and styles from pages.
     const copy = file.endsWith('.html') ? text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '') : text;
-    const dashes = findLongDashes(copy);
+    const dashes = findLongDashes(copy, APPROVED_DASH_COPY[file]);
     if (dashes.length) fail(`Long dash in ${name}:\n    ${dashes.join('\n    ')}`);
   }
 }
@@ -111,6 +118,6 @@ if (failures.length) {
 }
 console.log(
   `[verify-build] OK: ${scanned} files scanned. PDF matches the resume page (${pageText.length} chars). ` +
-    `No phone numbers. Address only in the resume page and PDF. No long dashes. No inline scripts or styles. Images under 200KB.` +
+    `No phone numbers. Address only in the resume page and PDF. No unapproved long dashes. No inline scripts or styles. Images under 200KB.` +
     (SPECIFIC.length ? ` ${SPECIFIC.length} specific number(s) checked.` : ''),
 );

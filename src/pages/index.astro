@@ -4,171 +4,160 @@ import '@fontsource-variable/dm-sans/index.css';
 import '@fontsource/caveat/latin-600.css';
 import '../styles/home.css';
 
-import PhotoSlot from '../components/home/PhotoSlot.astro';
+import { getImage } from 'astro:assets';
+
+import Print from '../components/home/Print.astro';
+import Sketch from '../components/home/Sketch.astro';
+import TornEdge from '../components/home/TornEdge.astro';
 import Base from '../layouts/Base.astro';
-import { about, featuredWork, footer, hero, interests, isOffPage, learning, otherWork, site } from '../data/home';
+import { about, footerLinks, hero, isOffPage, loves, nav, pieces, signoff, site } from '../data/home';
 
 // Mel's rule: a link to a different page opens in a new tab. Same-page scrolls do not.
 const newTab = (href: string) => (isOffPage(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
-const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Learning', href: '#learning' },
-  { label: 'Interests', href: '#interests' },
-  { label: 'About', href: '#about' },
-];
-
-const learningRows = [...learning].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+// Link previews. JPEG, because not every service that reads these accepts WebP or AVIF.
+const url = new URL('/', Astro.site).href;
+const share = await getImage({ src: hero.portrait.src, format: 'jpg', width: 960, quality: 72 });
+const shareUrl = new URL(share.src, Astro.site).href;
 ---
 
-<Base title={site.name} description="Melissa Usher's personal website." bodyClass="home-page">
-  <header class="home-header">
-    <p class="home-banner">{site.banner}</p>
-    <div class="home-bar">
-      <div class="home-wrap home-bar__row">
-        <nav class="home-nav" aria-label="Sections">
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-        </nav>
-      </div>
+<Base title={site.name} description={hero.intro} bodyClass="home-page">
+  <Fragment slot="head">
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={site.name} />
+    <meta property="og:description" content={hero.intro} />
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content={hero.portrait.alt} />
+    <meta name="twitter:card" content="summary" />
+  </Fragment>
+
+  <header class="home-bar">
+    <div class="home-wrap home-bar__row">
+      <nav class="home-nav" aria-label="Main">
+        {
+          nav.map((item) => (
+            <a href={item.href} {...newTab(item.href)}>
+              {item.label}
+              {isOffPage(item.href) && <span class="sr-only"> (opens in a new tab)</span>}
+            </a>
+          ))
+        }
+      </nav>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main" class="home-main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-name">
       <div class="home-wrap home-hero__grid">
         <div class="home-hero__text">
           <h1 id="home-name" class="home-hero__name">{site.name}</h1>
+          <Sketch name="flourish" class="home-hero__flourish" />
           <p class="home-hero__intro">{hero.intro}</p>
-          <a class="home-btn" href="#work">Browse my work</a>
+          <p class="home-hero__action">
+            <a class="home-btn" href="#into">{hero.button}</a>
+            <Sketch name="arrow" class="home-hero__arrow" />
+          </p>
         </div>
-        <figure class="home-hero__portrait">
-          <PhotoSlot photo={hero.portrait} class="home-hero__photo" width={480} />
-          <figcaption class="hand home-hero__note">{hero.annotation}</figcaption>
-        </figure>
+        <div class="home-hero__portrait">
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <Print photo={hero.portrait} sizes="(min-width: 480px) 356px, 80vw" priority />
+          <Sketch name="sprig" class="home-hero__sprig" />
+        </div>
       </div>
     </section>
 
-    <section id="work" class="home-section" aria-labelledby="work-heading">
+    <section id="into" class="home-section" aria-labelledby="into-heading">
       <div class="home-wrap">
-        <h2 id="work-heading" class="home-heading">Work &amp; Projects</h2>
-        <div class="home-cards">
+        <h2 id="into-heading" class="home-heading">The paths I’m exploring</h2>
+        <div class="pieces">
           {
-            featuredWork.map((card) => (
-              <a class="home-card" href={card.href} {...newTab(card.href)}>
-                <span class="home-card__title">{card.title}</span>
-                <span class="home-card__blurb">{card.blurb}</span>
-                <span class="home-card__cue" aria-hidden="true">
-                  Open <span class="home-arrow">↗</span>
-                </span>
-              </a>
+            pieces.map((piece) => (
+              <article id={piece.id} class:list={['piece', `piece--${piece.id}`]} aria-labelledby={`${piece.id}-heading`}>
+                <div class="piece__paper">
+                  <Sketch name={piece.id} class="piece__art" />
+                  <div class="piece__text">
+                    <h3 id={`${piece.id}-heading`} class="piece__title">
+                      {piece.href ? (
+                        <a class="piece__link" href={piece.href} {...newTab(piece.href)}>
+                          {piece.label}
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        piece.label
+                      )}
+                    </h3>
+                    <p class="piece__line">{piece.line}</p>
+                    {piece.href && (
+                      <p class="piece__cue" aria-hidden="true">
+                        Open <span class="piece__arrow">↗</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {!piece.href && <p class="hand piece__note">Under Construction</p>}
+              </article>
             ))
           }
         </div>
-        <ul class="home-rows" aria-label="Other projects and income streams">
-          {
-            otherWork.map((row) => (
-              <li class="home-row">
-                {row.href ? (
-                  <a class="home-row__title" href={row.href} {...newTab(row.href)}>
-                    {row.title}
-                  </a>
-                ) : (
-                  <span class="home-row__title">{row.title}</span>
-                )}
-                <span class="home-row__note">{row.note}</span>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
 
-    <section id="learning" class="home-section home-section--sage" aria-labelledby="learning-heading">
+    <section class="home-section home-loves" aria-labelledby="loves-heading">
+      <TornEdge class="torn--top" />
       <div class="home-wrap">
-        <h2 id="learning-heading" class="home-heading">Learning</h2>
-        <ul class="home-learning">
+        <h2 id="loves-heading" class="home-heading">What makes the journey meaningful</h2>
+        <ul class="loves">
           {
-            learningRows.map((item) => (
-              <li class:list={['home-learning__row', { 'home-learning__row--featured': item.featured }]}>
-                {item.featured && <span class="home-learning__tag">My course</span>}
-                <span class="home-learning__title">
-                  {item.href ? (
-                    <a href={item.href} {...newTab(item.href)}>
-                      {item.title}
-                    </a>
-                  ) : (
-                    item.title
-                  )}
-                </span>
-                <span class="home-learning__provider">{item.provider}</span>
-                <span class="home-learning__takeaway">{item.takeaway}</span>
+            loves.map((item) => (
+              <li class={`love love--${item.sketch}`}>
+                <span class="tape" aria-hidden="true" />
+                <Sketch name={item.sketch} class="love__art" />
+                <span class="hand love__label">{item.label}</span>
               </li>
             ))
           }
         </ul>
       </div>
+      <TornEdge class="torn--bottom" />
     </section>
 
-    <section id="interests" class="home-section" aria-labelledby="interests-heading">
-      <div class="home-wrap">
-        <h2 id="interests-heading" class="home-heading">Interests</h2>
-        <ul class="home-interests">
-          {
-            interests.map((item) => (
-              <li class:list={['home-interest', item.photo && `home-interest--${item.photo.crop ?? 'square'}`]}>
-                {item.photo && (
-                  <figure class="home-interest__figure">
-                    <PhotoSlot photo={item.photo} />
-                    {item.caption && <figcaption class="hand home-interest__caption">{item.caption}</figcaption>}
-                  </figure>
-                )}
-                <h3 class="home-interest__title">
-                  {item.href ? (
-                    <a href={item.href} {...newTab(item.href)}>
-                      {item.title}
-                    </a>
-                  ) : (
-                    item.title
-                  )}
-                </h3>
-                <p class="home-interest__note">{item.note}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="about" class="home-section home-section--sage" aria-labelledby="about-heading">
+    <section id="about" class="home-section" aria-labelledby="about-heading">
       <div class="home-wrap home-about">
-        <div class="home-about__text">
-          <h2 id="about-heading" class="home-heading">About</h2>
-          {about.intro.map((p) => <p>{p}</p>)}
+        <div class="home-about__photo">
+          <span class="tape tape--corner" aria-hidden="true"></span>
+          <Print photo={about.photo} sizes="(min-width: 480px) 326px, 74vw" />
         </div>
-        {about.photo && <PhotoSlot photo={about.photo} class="home-about__photo" width={400} />}
+        <div class="home-about__page">
+          <h2 id="about-heading" class="home-heading">About</h2>
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
       </div>
     </section>
+
+    <p class="home-wrap hand home-signoff">
+      {signoff.map((phrase, i) => <Fragment>{i > 0 && ' '}<span>{phrase}</span></Fragment>)}
+    </p>
   </main>
 
   <footer class="home-footer">
-    <div class="home-wrap home-footer__grid">
+    <div class="home-wrap home-footer__row">
       <p class="home-footer__name">{site.name}</p>
-      <ul class="home-footer__social" aria-label="Social and contact links">
+      <ul class="home-footer__links">
         {
-          footer.social.length ? (
-            footer.social.map((s) => (
-              <li>
-                <a href={s.href} {...newTab(s.href)}>
-                  {s.label}
-                </a>
-              </li>
-            ))
-          ) : (
-            <li class="home-footer__pending">[Placeholder: social and contact links]</li>
-          )
+          footerLinks.map(({ label, href }) => (
+            <li>
+              <a href={href} {...newTab(href)}>
+                {label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
         }
       </ul>
-      <p class="hand home-footer__signoff">{footer.signoff}</p>
     </div>
   </footer>
 </Base>

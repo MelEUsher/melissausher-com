@@ -152,7 +152,7 @@ const shareUrl = new URL(share.src, Astro.site).href;
             <li>
               <a href={href} {...newTab(href)}>
                 {label}
-                {isOffPage(href) && <span class="sr-only"> (opens in a new tab)</span>}
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))

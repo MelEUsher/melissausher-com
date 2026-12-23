@@ -180,14 +180,14 @@ test('illustrations are hidden from assistive technology', async ({ page }) => {
   await expect(page.locator('main svg:not([aria-hidden="true"])')).toHaveCount(0);
 });
 
-test('footer: Contact opens the existing form, then Instagram and Facebook, each in a new tab', async ({ page }) => {
+test('footer: her name, then exactly two links, Instagram and Facebook, each in a new tab', async ({ page }) => {
   await open(page, 1280);
   const footer = page.locator('.home-footer');
   const expected = [
-    ['Contact', '/engineer-showcase/#contact'],
     ['Instagram', 'https://www.instagram.com/meleusher/'],
     ['Facebook', 'https://www.facebook.com/MelEUsher'],
   ] as const;
+  await expect(footer.locator('.home-footer__name')).toHaveText('Melissa Usher');
   const links = footer.locator('a');
   expect(tidy(await links.allTextContents())).toEqual(expected.map(([label]) => `${label}${NEW_TAB}`));
   for (const [i, [, href]] of expected.entries()) {
@@ -196,8 +196,6 @@ test('footer: Contact opens the existing form, then Instagram and Facebook, each
     await expect(links.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');
   }
   await expect(footer.getByText(/linkedin|github/i)).toHaveCount(0);
-  await page.goto('/engineer-showcase/#contact');
-  await expect(page.locator('#contact form')).toBeVisible();
 });
 
 test('axe finds no WCAG A/AA violations on the homepage at any width', async ({ page }) => {
@@ -211,7 +209,7 @@ test('axe finds no WCAG A/AA violations on the homepage at any width', async ({ 
 test('keyboard: every link is reached in order with a visible focus ring', async ({ page }) => {
   await open(page, 1280);
   const seen: string[] = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 11; i++) {
     await page.keyboard.press('Tab');
     const { text, ring } = await page.locator(':focus').evaluate((el) => {
       const own = getComputedStyle(el);
@@ -226,7 +224,7 @@ test('keyboard: every link is reached in order with a visible focus ring', async
   }
   expect(seen).toEqual([
     'Skip to content', `Code${NEW_TAB}`, 'Create', 'Learn', 'Grow', 'Explore', 'About',
-    'Explore the paths shaping my journey', `Code${NEW_TAB}`, `Contact${NEW_TAB}`,
+    'Explore the paths shaping my journey', `Code${NEW_TAB}`,
     `Instagram${NEW_TAB}`, `Facebook${NEW_TAB}`,
   ]);
 });

@@ -77,9 +77,7 @@ export const about = {
 /** Two phrases, so a narrow screen breaks the line between the sentences. */
 export const signoff = ['Thanks for stopping by.', 'Stay curious. — Mel'];
 
-/** Contact goes to the existing form. */
 export const footerLinks = [
-  { label: 'Contact', href: '/engineer-showcase/#contact' },
   { label: 'Instagram', href: INSTAGRAM_URL },
   { label: 'Facebook', href: FACEBOOK_URL },
 ];

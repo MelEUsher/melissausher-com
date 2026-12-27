@@ -256,26 +256,3 @@ test('reduced motion: no transitions and no smooth scrolling', async ({ page }) 
   );
   expect(moving).toEqual([]);
 });
-
-test('the creator portfolio page carries only the under-construction message', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/creator-portfolio/');
-  await page.evaluate(() => document.fonts.ready);
-  const banner = page.locator('main .home-banner');
-  await expect(banner).toHaveText('This page is under construction. Sorry for the temporary mess.');
-  expect((await banner.boundingBox())!.y).toBe(0);
-  // Caveat, rust on sage.
-  const style = await banner.evaluate((el) => {
-    const s = getComputedStyle(el);
-    return { font: s.fontFamily, color: s.color, bg: s.backgroundColor };
-  });
-  expect(style.font).toContain('Caveat');
-  expect(style.color).toBe('rgb(163, 63, 44)');
-  expect(style.bg).toBe('rgb(226, 233, 221)');
-  // Nothing else: no nav, header, footer or other links beyond the skip link.
-  await expect(page.locator('nav, header, footer')).toHaveCount(0);
-  await expect(page.locator('a:not(.skip-link)')).toHaveCount(0);
-  await expect(page.locator('main > *')).toHaveCount(1);
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-});

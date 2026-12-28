@@ -35,7 +35,7 @@ test('every heading, line of copy, and label is there, in order, and nothing els
     `p: ${SUBHEADING}`,
     `a: ${BUTTON}`,
     'h2: Meet Melissa',
-    'p: I’m Melissa, a Gen X creator and entrepreneur with a systems-thinking brain and a practical streak. I like seeing how things work, how they connect to real life, and where the story is. I bring that whole-picture perspective, and my own personality, to the camera.',
+    'p: I’m Melissa, a Gen X creator and entrepreneur with a systems-thinking brain and a practical streak. I like seeing how things work, how they connect to real life, and where the story is. I bring that whole-picture perspective along with my own personality to the camera.',
     'p: Pitch video to come',
     'p: Me on camera, introducing myself and my work',
     'h2: What I Can Do for Brands',

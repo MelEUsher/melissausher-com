@@ -1,896 +1,611 @@
 /* Creator portfolio. Its look is its own, separate from the homepage and the
-   engineer showcase, so every rule is scoped to body.portfolio-page or a pf-
-   class. Unlayered, so it wins over the shared layers in global.css.
-   Phone first. 768px: side-by-side layout. 1100px: full desktop sizes, which
-   match the 1440px design. Content stops widening at 1440px. */
+   engineer showcase, so every rule is scoped to .portfolio-page or a pf- class.
+   Unlayered, so it wins over the shared layers in global.css.
+
+   Phone layout first. From 48em (768px) the desktop layout takes over: its
+   sizes are the 1440px design multiplied by --pf-u, which is one pixel at
+   1440px and shrinks with the window. Sizes stop growing at 1440px. */
 
 .portfolio-page {
-  --pf-lamplight: #FFC791;
-  --pf-morning: #F6EFF3;
-  --pf-daylight: #DCE7EE;
-  --pf-paper: #FFFBFC;
-  --pf-blackberry: #3A1431;
-  --pf-damson: #5E2E52;
-  --pf-mauve: #BCA5B5; /* rules and placeholder edges only, never text */
-  --pf-serif: "Besley Variable", Georgia, serif;
-  --pf-sans: "Hanken Grotesk Variable", Arial, sans-serif;
-  --pf-side: 20px;
+  --pf-plum: #3A1431;
+  --pf-mid: #5E2E52;
+  --pf-peach: #FFC791;
+  --pf-pale: #F6EFF3;
+  --pf-blue: #DCE7EE;
+  --pf-steel: #A9C4D4;
+  --pf-pink: #E3C9D8;
+  --pf-white: #FFFBFC;
+  --pf-side: 1.25rem;
 
-  background: var(--pf-morning);
-  color: var(--pf-blackberry);
-  font-family: var(--pf-sans);
+  background: var(--pf-pale);
+  color: var(--pf-plum);
+  font-family: "Hanken Grotesk Variable", Arial, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
-/* Nothing is pinned to the top of this page, so links need no extra clearance. */
-html:has(.portfolio-page) {
-  scroll-padding-top: 0;
+.portfolio-page :is(h1, h2, h3),
+.pf-header__name {
+  font-family: "Besley Variable", Georgia, serif;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.portfolio-page [id] {
-  scroll-margin-top: 16px;
-}
-
-.portfolio-page :is(h1, h2, h3) {
-  font-family: var(--pf-serif);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+.portfolio-page h2 {
+  font-size: 1.9375rem;
+  line-height: 1.1;
 }
 
 .portfolio-page p {
   text-wrap: pretty;
 }
 
-.portfolio-page a {
-  color: inherit;
-}
-
-.portfolio-page a:hover {
-  color: var(--pf-damson);
+.portfolio-page .pf-spot--pitch .pf-spot__note {
+  text-wrap: balance;
 }
 
 .portfolio-page :focus-visible {
-  outline: 3px solid var(--pf-blackberry);
+  outline: 3px solid var(--pf-plum);
   outline-offset: 3px;
+}
+
+.portfolio-page .pf-plum :focus-visible,
+.portfolio-page .skip-link:focus-visible {
+  outline-color: var(--pf-white);
+}
+
+/* The phone header leaves exactly 3px around the name for its outline. */
+.portfolio-page .pf-header__name:focus-visible {
+  outline-offset: 0;
 }
 
 .portfolio-page main:focus-visible {
   outline: none;
 }
 
-.portfolio-page .pf-dark :focus-visible {
-  outline-color: var(--pf-paper);
-}
-
-.portfolio-page .skip-link,
-.portfolio-page .skip-link:hover {
-  background: var(--pf-blackberry);
-  color: var(--pf-paper);
+.portfolio-page .skip-link {
+  background: var(--pf-peach);
+  color: var(--pf-plum);
   border-radius: 0;
 }
 
-.pf-lamplight { background: var(--pf-lamplight); }
-.pf-daylight { background: var(--pf-daylight); }
-.pf-paper { background: var(--pf-paper); }
-
-.pf-dark {
-  background: var(--pf-blackberry);
-  color: var(--pf-morning);
+.pf-plum {
+  background: var(--pf-plum);
+  color: var(--pf-white);
 }
 
-.pf-wrap {
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: var(--pf-side);
-}
-
-.pf-nowrap {
+/* Text with chosen line breaks: each span is a line. */
+.pf-lines > span {
+  display: block;
   white-space: nowrap;
 }
 
-.portfolio-page .pf-heading {
-  font-size: 2.25rem;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-}
-
-.pf-dark .pf-heading {
-  color: var(--pf-paper);
-}
-
-.pf-lead {
-  margin-top: 14px;
-  font-size: 1.1875rem;
-}
-
-.portfolio-page .pf-button {
+.pf-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  padding: 14px 28px;
-  background: var(--pf-blackberry);
-  color: var(--pf-paper);
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  background: var(--pf-plum);
+  color: var(--pf-white);
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
 }
 
-.portfolio-page .pf-button:hover {
-  background: var(--pf-damson);
-  color: var(--pf-paper);
-}
+/* ---------- Header and opening ---------- */
 
-/* ---------- Header ---------- */
 .pf-header {
-  padding-top: 4px;
-}
-
-.pf-header__name,
-.pf-footer__name {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--pf-serif);
-  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.625rem;
+  padding: 0.1875rem var(--pf-side);
 }
 
 .pf-header__name {
-  font-size: 1.5rem;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  padding-block: 0.375rem;
+  font-size: 2.0625rem;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .pf-header__role {
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.3;
+  padding-bottom: 0.375rem;
+  color: var(--pf-peach);
+  font-size: 0.96875rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-/* ---------- Video box ---------- */
-.pf-video__box {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  padding: 12px;
-  border: 2px solid var(--pf-mauve);
-  background: var(--pf-damson);
-  color: var(--pf-paper);
-}
-
-.pf-video__status {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.portfolio-page .pf-video__kind {
-  font-family: var(--pf-serif);
-  font-size: 1.3125rem;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.pf-video__text {
-  margin-top: 14px;
-}
-
-.portfolio-page .pf-video__title {
-  font-size: 1.1875rem;
-}
-
-.pf-video__caption {
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-
-/* ---------- First screen ---------- */
 .pf-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 6px;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-bottom: 28px;
-}
-
-.pf-hero > :not(.pf-hero__photo, .pf-hero__video) {
-  grid-column: 1 / -1;
-  padding-inline: var(--pf-side);
-}
-
-/* On a phone, the box and its text are placed on the hero grid separately. */
-.pf-hero__video { display: contents; }
-
-.pf-hero__headline { order: 1; }
-.pf-hero__video .pf-video__box { order: 2; }
-.pf-hero__photo { order: 3; }
-.pf-hero__video .pf-video__text { order: 4; }
-.pf-hero__action { order: 5; }
-.pf-hero__intro { order: 6; }
-
-.portfolio-page .pf-hero__headline {
-  margin: 8px 0 14px;
-  font-size: min(2.5rem, 10.2vw);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
-  text-wrap: wrap;
-}
-
-.pf-hero__photo {
-  position: relative;
-  overflow: hidden;
+  background: var(--pf-peach);
 }
 
 .pf-hero__photo img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  /* Grows with the width, so the crop always holds the whole face. */
+  height: max(18.125rem, 74.3vw);
   object-fit: cover;
-  object-position: 46% 0;
+  object-position: 50% 12%;
 }
 
-.pf-hero__video .pf-video__status { font-size: 1rem; }
-.portfolio-page .pf-hero__video .pf-video__kind { font-size: 1.375rem; }
-
-.pf-hero__video .pf-video__text {
-  grid-column: 1 / -1;
-  margin-top: 0;
-  padding: 10px var(--pf-side) 0;
+.pf-hero__panel {
+  padding: 0.875rem var(--pf-side) 1.125rem;
 }
 
-.pf-hero__video .pf-video__caption {
-  margin-top: 2px;
+.portfolio-page h1 {
+  font-size: clamp(2.125rem, 1.554rem + 2.857vw, 2.25rem);
+  line-height: 1.04;
+}
+
+.pf-hero__text {
+  margin-block: 0.5rem 0.75rem;
+  font-size: 1.03125rem;
   line-height: 1.35;
 }
 
-.pf-hero__action {
-  margin-top: 12px;
-}
+/* ---------- Labeled spots for videos and photos ----------
+   The shapes are pseudo-elements behind the label. Keep plum and mid shapes
+   clear of the label, which is plum too. */
 
-.pf-hero__intro {
-  margin-top: 22px;
-  font-size: 1.1875rem;
-}
-
-/* ---------- Category links ---------- */
-.pf-nav {
-  padding-block: 12px;
-}
-
-.pf-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-/* ---------- Product Videos ---------- */
-.pf-videos {
-  padding-block: 56px;
-}
-
-.pf-videos__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 12px;
-  margin-top: 24px;
-}
-
-/* ---------- How I Evaluate a Product ---------- */
-.pf-evaluate {
-  padding-block: 56px 48px;
-}
-
-.pf-questions {
-  margin-top: 22px;
-}
-
-.pf-questions li {
-  padding-block: 16px;
-  border-top: 1px solid var(--pf-mauve);
-}
-
-.portfolio-page .pf-questions h3 {
-  font-size: 1.375rem;
-}
-
-.pf-questions p {
-  margin-top: 5px;
-}
-
-/* ---------- Where I Fit ---------- */
-.pf-fit {
-  padding-block: 56px 32px;
-}
-
-.pf-group {
-  padding-block: 22px;
-  border-top: 1px solid var(--pf-mauve);
-}
-
-.pf-fit .pf-heading {
-  margin-bottom: 22px;
-}
-
-.portfolio-page .pf-group__name {
-  font-size: 1.6875rem;
-}
-
-.pf-group__phrase {
-  margin-top: 18px;
-  font-family: var(--pf-serif);
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.pf-category {
-  margin-top: 18px;
-}
-
-.pf-group__phrase + .pf-category {
-  margin-top: 8px;
-}
-
-.pf-category h4 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.pf-category p {
-  max-width: 640px;
-  margin-top: 3px;
-}
-
-/* ---------- Ways to Work Together ---------- */
-.pf-work {
-  padding-block: 56px;
-}
-
-.pf-work__lead {
-  max-width: 620px;
-  margin-block: 16px 24px;
-}
-
-.pf-way {
-  padding-block: 16px;
-  border-top: 1px solid var(--pf-mauve);
-}
-
-.portfolio-page .pf-way h3 {
-  font-size: 1.3125rem;
-}
-
-.pf-way p {
-  margin-top: 5px;
-}
-
-.pf-work__disclosure {
-  padding-top: 16px;
-  border-top: 1px solid var(--pf-mauve);
-}
-
-.pf-steps {
-  margin-top: 36px;
-}
-
-.portfolio-page .pf-steps__heading {
-  margin-bottom: 22px;
-  font-size: 1.75rem;
-}
-
-.pf-steps li {
+.pf-spot {
   position: relative;
-  padding: 0 0 26px 54px;
-  font-size: 1.125rem;
-}
-
-.pf-steps li:last-child {
-  padding-bottom: 0;
-}
-
-.pf-steps li p {
-  padding-top: 3px;
-}
-
-/* The line that joins one number to the next. */
-.pf-steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 17px;
-  top: 18px;
-  bottom: -18px;
-  width: 2px;
-  background: var(--pf-blackberry);
-}
-
-.pf-steps__number {
-  position: absolute;
-  left: 0;
-  top: 0;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--pf-blackberry);
-  color: var(--pf-paper);
-  font-size: 1.0625rem;
+  aspect-ratio: 9 / 16;
+  border: 3px dashed var(--pf-plum);
+  background: var(--pf-pale);
+  color: var(--pf-plum);
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.15;
+  text-align: center;
 }
 
-.pf-steps__rights {
-  margin-top: 24px;
-  padding-left: 54px;
+.pf-spot::before,
+.pf-spot::after {
+  position: absolute;
+  z-index: -1;
 }
 
-/* ---------- About Me ---------- */
+.pf-spot__note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ---------- Meet Melissa ---------- */
+
 .pf-about {
-  max-width: 1440px;
-  margin-inline: auto;
-}
-
-.pf-about__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
+  padding: 1.625rem var(--pf-side) 0;
 }
 
 .pf-about__text {
-  padding: 44px var(--pf-side) 52px;
+  margin-block: 0.625rem 1.375rem;
 }
 
-.pf-about__bio,
-.pf-about__label {
-  font-size: 1.125rem;
+/* Hangs into the plum section below. */
+.pf-spot--pitch {
+  z-index: 1;
+  width: min(66%, 21.25rem);
+  margin: 0 auto -4rem;
+  padding-inline: 1rem;
+  background: var(--pf-white);
 }
 
-.pf-about__bio {
-  max-width: 640px;
-  margin-block: 14px 26px;
+.pf-spot--pitch::before {
+  content: "";
+  inset: 0 0 auto;
+  height: 22%;
+  background: var(--pf-peach);
 }
 
-.pf-about blockquote {
-  margin-top: 10px;
-  font-family: var(--pf-serif);
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 1.32;
-  text-wrap: pretty;
+.pf-spot--pitch::after {
+  content: "";
+  top: 74%;
+  left: -10%;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-pink);
 }
 
-/* ---------- Contact ---------- */
-.pf-contact {
-  padding-block: 56px;
+/* ---------- What I Can Do for Brands ---------- */
+
+.portfolio-page .pf-skills > h2 {
+  padding: 5.75rem var(--pf-side) 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.06;
 }
 
-.portfolio-page .pf-contact__heading {
-  font-size: 2.625rem;
+.pf-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.pf-contact__text {
-  margin-block: 18px 26px;
-  font-size: 1.1875rem;
+/* Subgrid keeps the headings in a row on the same baseline. */
+.pf-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.875rem;
+  padding: 1.375rem 0.75rem 1rem;
+  color: var(--pf-plum);
 }
 
-.pf-contact__email {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 10px;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.pf-card h3 {
+  align-self: end;
+  font-size: clamp(1.125rem, -0.321rem + 7.857vw, 1.59375rem);
+  line-height: 1.02;
 }
 
-/* ---------- Footer ---------- */
-.pf-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding-block: 28px;
+.pf-card .pf-spot::before,
+.pf-card .pf-spot::after {
+  content: "";
 }
 
-.portfolio-page .pf-footer__name,
-.portfolio-page .pf-footer__name:hover {
-  color: var(--pf-paper);
-  font-size: 1.375rem;
+.pf-card:nth-child(1) { background: var(--pf-peach); }
+.pf-card:nth-child(2) { background: var(--pf-blue); }
+.pf-card:nth-child(3) { background: var(--pf-white); }
+.pf-card:nth-child(4) { background: var(--pf-pink); }
+
+.pf-card:nth-child(1) .pf-spot::before {
+  top: -16%;
+  right: -38%;
+  width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-peach);
+}
+
+.pf-card:nth-child(1) .pf-spot::after {
+  inset: 0;
+  background: linear-gradient(162deg, transparent 76%, var(--pf-plum) 76.2%);
+}
+
+.pf-card:nth-child(2) .pf-spot::before {
+  inset: 0;
+  background: linear-gradient(152deg, transparent 67%, var(--pf-steel) 67.2%);
+}
+
+.pf-card:nth-child(2) .pf-spot::after {
+  inset: 0 0 auto;
+  height: 17%;
+  background: var(--pf-plum);
+}
+
+.pf-card:nth-child(3) .pf-spot::before {
+  top: 18%;
+  left: -70%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-pink);
+}
+
+.pf-card:nth-child(3) .pf-spot::after {
+  top: 7%;
+  right: 9%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-mid);
+}
+
+.pf-card:nth-child(4) .pf-spot::before {
+  inset: 0 0 68%;
+  background: repeating-linear-gradient(90deg, var(--pf-peach) 0 10%, transparent 10% 20%);
+}
+
+.pf-card:nth-child(4) .pf-spot::after {
+  inset: 76% 0 0;
+  background: var(--pf-mid);
+}
+
+/* ---------- Product Photos ---------- */
+
+.pf-photos {
+  padding: 1.625rem 0.75rem 1.75rem;
+  background: var(--pf-blue);
+}
+
+.pf-photos h2 {
+  margin: 0 0.5rem 1rem;
+}
+
+.pf-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pf-spot--photo {
+  aspect-ratio: 4 / 5;
+  padding-inline: 0.25rem;
+  border-width: 2px;
+  background: var(--pf-white);
+  font-size: 1.03125rem;
+  line-height: 1.12;
+}
+
+.pf-spot--photo .pf-spot__note {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
   line-height: 1.2;
 }
 
-.pf-footer p {
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.3;
+.pf-spot--photo::before {
+  content: "";
+  inset: 82% 0 0;
+  background: var(--pf-peach);
 }
 
-/* ---------- Large phones ---------- */
-/* Keep the first video box from growing taller than the screen. */
-@media (min-width: 560px) and (max-width: 767.98px) {
-  .pf-hero {
-    grid-template-columns: 280px minmax(0, 1fr);
+.pf-spot--photo:is(:nth-child(2), :nth-child(4))::before { background: var(--pf-pink); }
+.pf-spot--photo:is(:nth-child(3), :nth-child(5))::before { background: var(--pf-steel); }
+
+/* ---------- Contact ---------- */
+
+.pf-contact {
+  padding: 1.875rem var(--pf-side) 1.375rem;
+}
+
+.pf-contact h2 {
+  margin-bottom: 0.625rem;
+  color: var(--pf-peach);
+}
+
+.pf-contact .pf-button {
+  margin-block: 1.125rem 0.25rem;
+  background: var(--pf-peach);
+  color: var(--pf-plum);
+}
+
+.pf-contact__email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ---------- Very narrow screens ---------- */
+
+@media (max-width: 18.74em) {
+  .pf-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .pf-photos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* The rules between links belong to the stacked phone list only. */
-@media (max-width: 767.98px) {
-  .pf-nav li + li {
-    border-top: 1px solid var(--pf-mauve);
-  }
-}
+/* ---------- Desktop layout ---------- */
 
-/* ---------- Tablet and up ---------- */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .portfolio-page {
-    --pf-side: 32px;
+    --pf-u: min(100vw / 1440, 0.0625rem);
+    --pf-header: calc(182 * var(--pf-u));
+    /* 72px at 1440px; past that, whatever centers 1296px of content. */
+    --pf-side: max(72 * var(--pf-u), 50% - 40.5rem);
+  }
+
+  .portfolio-page h2 {
+    font-size: calc(58 * var(--pf-u));
+  }
+
+  .pf-button {
+    min-height: max(3rem, 60 * var(--pf-u));
+    padding-inline: calc(34 * var(--pf-u));
+    font-size: max(1.0625rem, 21 * var(--pf-u));
   }
 
   .pf-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-top: 18px;
+    flex-flow: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    row-gap: calc(14 * var(--pf-u));
+    height: var(--pf-header);
+    padding-block: calc(28 * var(--pf-u)) 0;
   }
 
-  .pf-header__name { font-size: 1.75rem; }
-  .pf-header__role { font-size: 1.1875rem; }
-
-  .pf-hero {
-    grid-template-columns: minmax(0, 1fr) min(24.72vw, 356px) min(30.56vw, 440px);
-    grid-template-rows: 1fr auto auto;
-    column-gap: 0;
-    padding: 20px 0 0 var(--pf-side);
-  }
-
-  .pf-hero > :not(.pf-hero__photo, .pf-hero__video) {
-    grid-column: 1;
-    padding-inline: 0 clamp(24px, 2.78vw, 40px);
-  }
-
-  .portfolio-page .pf-hero__headline {
-    margin: 0 0 32px;
-    font-size: clamp(2.5rem, 5.28vw, 4.75rem);
-    line-height: 1.01;
-    letter-spacing: -0.028em;
-  }
-
-  .pf-hero__intro {
-    grid-row: 2;
-    max-width: 480px;
-    margin-top: 0;
-    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
-  }
-
-  .pf-hero__action {
-    grid-row: 3;
-    margin-block: 22px 32px;
-  }
-
-  .portfolio-page .pf-button {
-    display: inline-flex;
-    white-space: nowrap;
-  }
-
-  .pf-hero__video {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / -1;
-    padding-bottom: 28px;
-  }
-
-  .pf-hero__video .pf-video__text {
-    margin-top: 14px;
+  .pf-header__name {
     padding: 0;
+    font-size: calc(88 * var(--pf-u));
   }
 
-  .pf-hero__video .pf-video__caption {
-    margin-top: 6px;
-    line-height: 1.4;
+  .portfolio-page .pf-header__name:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .pf-header__role {
+    padding: 0;
+    font-size: max(0.875rem, 26 * var(--pf-u));
+  }
+
+  /* The photo runs up beside the header, so the two together are its height. */
+  .pf-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(576 * var(--pf-u));
+    padding-left: var(--pf-side);
   }
 
   .pf-hero__photo {
-    grid-column: 3;
-    grid-row: 1 / -1;
-    margin-left: clamp(16px, 1.67vw, 24px);
+    position: relative;
+    grid-area: 1 / 2;
+    margin-top: calc(-1 * var(--pf-header));
   }
 
-  .pf-nav {
-    padding-block: 8px;
+  .pf-hero__photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
 
-  .pf-nav__list {
+  .pf-hero__panel {
+    grid-area: 1 / 1;
     display: flex;
-    flex-wrap: wrap;
-    column-gap: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: calc(720 * var(--pf-u) - var(--pf-header));
+    padding: 0 calc(40 * var(--pf-u)) 0 0;
   }
 
-  .pf-nav a {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--pf-mauve);
-    text-underline-offset: 7px;
+  .portfolio-page h1 {
+    max-width: 9.17em;
+    font-size: calc(82 * var(--pf-u));
+    line-height: 1;
   }
 
-  .pf-videos__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .portfolio-page .pf-hero__text {
+    text-wrap: balance;
   }
 
-  .pf-evaluate {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 40px;
-    align-items: start;
+  .pf-hero__text {
+    max-width: 27.5em;
+    margin-block: calc(32 * var(--pf-u));
+    font-size: max(1.0625rem, 24 * var(--pf-u));
   }
 
-  .pf-questions {
-    margin-top: 0;
-  }
-
-  .pf-questions li {
-    border-top-color: var(--pf-blackberry);
-  }
-
-  .pf-group {
-    display: grid;
-    grid-template-columns: minmax(0, 500fr) minmax(0, 768fr);
-    gap: 40px;
-    align-items: start;
-    padding-block: 30px;
-  }
-
-  .portfolio-page .pf-group__name {
-    line-height: 1.12;
-  }
-
-  .pf-group__phrase {
-    margin: 0 0 12px;
-  }
-
-  .pf-category {
-    margin-top: 22px;
-  }
-
-  .pf-category:first-child,
-  .pf-group__phrase + .pf-category {
-    margin-top: 0;
-  }
-
-  .pf-way {
-    display: grid;
-    grid-template-columns: minmax(0, 290fr) minmax(0, 446fr);
-    gap: 24px;
-    padding-block: 17px;
-  }
-
-  .pf-way p {
-    margin-top: 0;
+  .pf-spot {
+    border-width: 4px;
+    font-size: max(1.0625rem, 30 * var(--pf-u));
   }
 
   .pf-about {
     display: grid;
-    grid-template-columns: min(38.89vw, 560px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(90 * var(--pf-u));
+    align-items: center;
+    padding-top: calc(64 * var(--pf-u));
   }
 
-  /* The photo keeps its 4:5 shape, and grows with the text if that is taller. */
-  .pf-about__photo {
-    position: relative;
-    min-height: min(48.61vw, 700px);
-  }
-
-  .pf-about__photo img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    object-fit: cover;
-    object-position: 46% 0;
+  .portfolio-page .pf-about h2 {
+    font-size: calc(72 * var(--pf-u));
   }
 
   .pf-about__text {
-    align-self: center;
-    padding: 48px var(--pf-side) 48px 40px;
+    max-width: 25.8em;
+    margin-block: calc(28 * var(--pf-u)) 0;
+    font-size: max(1.0625rem, 31 * var(--pf-u));
+  }
+
+  .pf-spot--pitch {
+    width: max(12.5rem, 340 * var(--pf-u));
+    /* 64px at 768px, rising to 90px at 1440px. */
+    margin: 0 0 calc(-1 * clamp(4rem, 2.143rem + 3.869vw, 5.625rem));
+  }
+
+  .pf-spot--pitch .pf-spot__note {
+    margin-top: calc(14 * var(--pf-u));
+    font-size: max(0.875rem, 22 * var(--pf-u));
+  }
+
+  .pf-skills {
+    padding: 0 var(--pf-side) calc(72 * var(--pf-u));
+  }
+
+  .portfolio-page .pf-skills > h2 {
+    padding: calc(72 * var(--pf-u)) 0 calc(36 * var(--pf-u));
+    font-size: calc(64 * var(--pf-u));
+  }
+
+  .pf-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: calc(20 * var(--pf-u));
+  }
+
+  .pf-card {
+    row-gap: calc(20 * var(--pf-u));
+    padding: calc(26 * var(--pf-u)) calc(15 * var(--pf-u)) calc(15 * var(--pf-u));
+  }
+
+  .pf-card h3 {
+    font-size: max(1.125rem, 34.5 * var(--pf-u));
+    line-height: 1.04;
+  }
+
+  /* Two lines: the first word, then the rest. */
+  .pf-card h3 > span + span {
+    display: inline;
+  }
+
+  .pf-photos {
+    padding: calc(64 * var(--pf-u)) var(--pf-side) calc(72 * var(--pf-u));
+  }
+
+  .pf-photos h2 {
+    margin: 0 0 calc(32 * var(--pf-u));
+  }
+
+  .pf-photos__grid {
+    gap: calc(16 * var(--pf-u));
+  }
+
+  .pf-spot--photo {
+    border-width: 3px;
+    font-size: 1.4375rem;
+  }
+
+  .pf-spot--photo .pf-spot__note {
+    margin-top: calc(10 * var(--pf-u));
+    font-size: 1.125rem;
   }
 
   .pf-contact {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 64px;
-    align-items: end;
-    padding-block: 64px;
+    column-gap: calc(40 * var(--pf-u));
+    align-items: center;
+    padding-block: calc(64 * var(--pf-u));
   }
 
-  .portfolio-page .pf-contact__heading {
-    font-size: clamp(2.625rem, 5vw, 4.5rem);
+  .pf-contact h2 {
+    margin: 0;
   }
 
   .pf-contact__text {
-    margin-block: 20px 0;
+    margin-top: calc(14 * var(--pf-u));
+    font-size: max(1.0625rem, 24 * var(--pf-u));
   }
 
-  .pf-contact__links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+  .pf-contact .pf-button {
+    margin-block: 0 0.5rem;
   }
 
   .pf-contact__email {
-    margin-top: 0;
-    font-size: 1.25rem;
-  }
-
-  .pf-footer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    margin-bottom: -0.5rem;
+    font-size: max(1.0625rem, 20 * var(--pf-u));
   }
 }
 
-/* ---------- Desktop ---------- */
-@media (min-width: 1100px) {
-  .portfolio-page {
-    --pf-side: 40px;
-
-    font-size: 1.125rem;
+@media (min-width: 64em) {
+  .pf-photos__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .portfolio-page .pf-heading {
-    font-size: 3.25rem;
+  .pf-spot--photo {
+    font-size: max(1.0625rem, 23 * var(--pf-u));
   }
 
-  .pf-lead {
-    margin-top: 18px;
-    font-size: 1.3125rem;
-  }
-
-  .pf-video__box { padding: 18px; }
-  .pf-video__status { font-size: 1.0625rem; }
-  .portfolio-page .pf-video__kind { font-size: clamp(1.5rem, 2.08vw, 1.875rem); }
-  .portfolio-page .pf-video__title { font-size: 1.5rem; }
-  .pf-video__caption { font-size: 1.0625rem; }
-
-  .pf-hero__video .pf-video__box { padding: 20px; }
-  .pf-hero__video .pf-video__status { font-size: 1.125rem; }
-  .portfolio-page .pf-hero__video .pf-video__kind { font-size: 2rem; }
-  .pf-hero__video .pf-video__caption { font-size: 1rem; }
-
-  .pf-nav {
-    padding-block: 0;
-  }
-
-  .pf-nav__list {
-    justify-content: space-between;
-  }
-
-  .pf-nav a {
-    min-height: 72px;
-    font-size: 1.1875rem;
-  }
-
-  .pf-videos {
-    padding-block: 80px 84px;
-  }
-
-  .pf-videos__grid {
-    margin-top: 36px;
-  }
-
-  .pf-evaluate {
-    grid-template-columns: minmax(0, 500fr) minmax(0, 768fr);
-    gap: 92px;
-    padding-block: 84px;
-  }
-
-  .pf-questions li { padding-block: 22px; }
-  .portfolio-page .pf-questions h3 { font-size: 1.875rem; }
-  .pf-questions p { margin-top: 6px; }
-
-  .pf-fit {
-    padding-block: 80px 56px;
-  }
-
-  .pf-fit .pf-heading {
-    margin-bottom: 32px;
-  }
-
-  .pf-group {
-    gap: 92px;
-  }
-
-  .portfolio-page .pf-group__name {
-    font-size: 2.25rem;
-  }
-
-  .pf-category h4 {
-    font-size: 1.25rem;
-    line-height: 1.35;
-  }
-
-  .pf-category p {
-    margin-top: 4px;
-  }
-
-  .pf-work {
-    display: grid;
-    grid-template-columns: minmax(0, 760fr) minmax(0, 496fr);
-    gap: clamp(64px, 7.22vw, 104px);
-    align-items: start;
-    padding-block: 80px;
-  }
-
-  .pf-work__lead {
-    margin-block: 16px 26px;
-  }
-
-  .pf-work__disclosure {
-    padding-top: 18px;
-  }
-
-  .pf-steps {
-    margin-top: 0;
-    padding-top: 12px;
-  }
-
-  .portfolio-page .pf-steps__heading {
-    margin-bottom: 26px;
-    font-size: 2rem;
-  }
-
-  .pf-steps li {
-    font-size: 1.1875rem;
-  }
-
-  .pf-steps__rights {
-    margin-top: 28px;
-  }
-
-  .pf-about__text {
-    padding: 64px 40px 56px 72px;
-  }
-
-  .pf-about__bio {
-    margin-block: 16px 26px;
-    font-size: 1.25rem;
-  }
-
-  .pf-about__label {
-    font-size: 1.1875rem;
-  }
-
-  .pf-about blockquote {
-    font-size: 2rem;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-
-  .pf-contact {
-    padding-block: 88px;
-  }
-
-  .portfolio-page .pf-contact__heading {
-    font-size: clamp(3.4rem, 5vw, 4.5rem);
-  }
-
-  .pf-contact__text {
-    font-size: 1.375rem;
+  .pf-spot--photo .pf-spot__note {
+    font-size: max(0.875rem, 18 * var(--pf-u));
   }
 }

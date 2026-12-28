@@ -5,188 +5,92 @@ import '../../styles/portfolio.css';
 
 import { Picture } from 'astro:assets';
 
-import KeepTogether from '../../components/portfolio/KeepTogether.astro';
-import VideoBox from '../../components/portfolio/VideoBox.astro';
-import {
-  about,
-  categoryGroups,
-  contact,
-  EMAIL,
-  EMAIL_BUTTON,
-  EMAIL_HREF,
-  evaluation,
-  featuredVideo,
-  footerLine,
-  intro,
-  portrait,
-  productVideos,
-  work,
-} from '../../data/portfolio';
+import { about, contact, EMAIL, EMAIL_BUTTON, EMAIL_HREF, intro, photos, pitchVideo, portrait, skills } from '../../data/portfolio';
 import Base from '../../layouts/Base.astro';
 import { HOME_URL } from '../../lib/site';
-
-const photo = {
-  src: portrait.src,
-  alt: portrait.alt,
-  formats: ['webp' as const],
-  fallbackFormat: 'jpg' as const,
-  width: 720,
-  widths: [480, 720, 960],
-  quality: 70,
-  decoding: 'async' as const,
-};
 ---
 
 <Base title="Creator Portfolio, Melissa Usher" description={intro.text} bodyClass="portfolio-page" noindex>
-  <header class="pf-lamplight">
-    <div class="pf-wrap pf-header">
-      <a class="pf-header__name" href={HOME_URL} target="_blank" rel="noopener noreferrer">
-        {intro.name}<span class="sr-only"> (homepage, opens in a new tab)</span>
-      </a>
-      <p class="pf-header__role">{intro.role}</p>
-    </div>
+  <header class="pf-header pf-plum">
+    <a class="pf-header__name" href={HOME_URL} target="_blank" rel="noopener noreferrer"
+      >{intro.name}<span class="sr-only"> (homepage, opens in a new tab)</span></a
+    >
+    <p class="pf-header__role">{intro.role}</p>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="pf-lamplight" aria-labelledby="headline">
-      <div class="pf-hero">
-        <h1 id="headline" class="pf-hero__headline">{intro.headline}</h1>
-        <p class="pf-hero__intro">{intro.text}</p>
-        <p class="pf-hero__action"><a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a></p>
-        <VideoBox video={featuredVideo} heading="h2" class="pf-hero__video" />
-        <div class="pf-hero__photo">
-          <Picture
-            {...photo}
-            sizes="(min-width: 1440px) 590px, (min-width: 768px) 41vw, 73vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
+    <section class="pf-hero" aria-labelledby="headline">
+      <div class="pf-hero__photo">
+        <Picture
+          src={portrait.src}
+          alt={portrait.alt}
+          formats={['webp']}
+          fallbackFormat="jpg"
+          width={720}
+          widths={[480, 720, 960]}
+          quality={70}
+          sizes="(min-width: 90em) 576px, (min-width: 48em) 40vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="pf-hero__panel">
+        <h1 id="headline">{intro.headline}</h1>
+        <p class="pf-hero__text">{intro.text}</p>
+        <a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
       </div>
     </section>
 
-    <nav class="pf-nav" aria-label="Categories">
-      <ul class="pf-wrap pf-nav__list" role="list">
-        {categoryGroups.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a></li>)}
-      </ul>
-    </nav>
-
-    <section class="pf-dark" aria-labelledby="videos-heading">
-      <div class="pf-wrap pf-videos">
-        <h2 id="videos-heading" class="pf-heading">Product Videos</h2>
-        <ul class="pf-videos__grid" role="list">
-          {productVideos.map((video) => <li><VideoBox video={video} heading="h3" /></li>)}
-        </ul>
+    <section class="pf-about" aria-labelledby="about-heading">
+      <div>
+        <h2 id="about-heading">{about.heading}</h2>
+        <p class="pf-about__text">{about.text}</p>
+      </div>
+      <div class="pf-spot pf-spot--pitch">
+        <p class="pf-lines">{pitchVideo.label.map((line) => <><span>{line}</span>{' '}</>)}</p>
+        <p class="pf-spot__note">{pitchVideo.note}</p>
       </div>
     </section>
 
-    <section class="pf-daylight" aria-labelledby="evaluate-heading">
-      <div class="pf-wrap pf-evaluate">
-        <div>
-          <h2 id="evaluate-heading" class="pf-heading">{evaluation.heading}</h2>
-          <p class="pf-lead">{evaluation.lead}</p>
-        </div>
-        <ol class="pf-questions" role="list">
-          {
-            evaluation.questions.map(({ question, answer }, i) => (
-              <li>
-                <h3>{`${i + 1}. ${question}`}</h3>
-                <p>{answer}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <section aria-labelledby="fit-heading">
-      <div class="pf-wrap pf-fit">
-        <h2 id="fit-heading" class="pf-heading">Where I Fit</h2>
+    <section class="pf-skills pf-plum" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{skills.heading}</h2>
+      <ul class="pf-cards" role="list">
         {
-          categoryGroups.map((group) => (
-            <div id={group.id} class="pf-group">
-              <h3 class="pf-group__name">{group.name}</h3>
-              <div>
-                {group.phrase && <p class="pf-group__phrase">{group.phrase}</p>}
-                {group.categories.map(({ name, text }) => (
-                  <div class="pf-category">
-                    <h4><KeepTogether text={name} /></h4>
-                    <p><KeepTogether text={text} /></p>
-                  </div>
-                ))}
+          skills.cards.map(({ title, label }) => (
+            <li class="pf-card">
+              <h3 class="pf-lines">{title.map((line) => <><span>{line}</span>{' '}</>)}</h3>
+              <div class="pf-spot">
+                <p class="pf-lines">{label.map((line) => <><span>{line}</span>{' '}</>)}</p>
               </div>
-            </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </section>
 
-    <section class="pf-paper" aria-labelledby="work-heading">
-      <div class="pf-wrap pf-work">
-        <div>
-          <h2 id="work-heading" class="pf-heading">{work.heading}</h2>
-          <p class="pf-lead pf-work__lead">{work.lead}</p>
-          {
-            work.ways.map(({ name, text }) => (
-              <div class="pf-way">
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </div>
-            ))
-          }
-          <p class="pf-work__disclosure">{work.disclosure}</p>
-        </div>
-        <div class="pf-steps">
-          <h3 class="pf-steps__heading">How It Works</h3>
-          <ol role="list">
-            {
-              work.steps.map((step, i) => (
-                <li>
-                  <span class="pf-steps__number" aria-hidden="true">{i + 1}</span>
-                  <p>{step}</p>
-                </li>
-              ))
-            }
-          </ol>
-          <p class="pf-steps__rights">{work.rights}</p>
-        </div>
-      </div>
+    <section class="pf-photos" aria-labelledby="photos-heading">
+      <h2 id="photos-heading">{photos.heading}</h2>
+      <ul class="pf-photos__grid" role="list">
+        {
+          photos.items.map(({ label, note }) => (
+            <li class="pf-spot pf-spot--photo">
+              <p class="pf-lines">{label.map((line) => <><span>{line}</span>{' '}</>)}</p>
+              <p class="pf-spot__note">{note}</p>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <section class="pf-daylight" aria-labelledby="about-heading">
-      <div class="pf-about">
-        <div class="pf-about__photo">
-          <Picture {...photo} sizes="(min-width: 1440px) 560px, (min-width: 1100px) 50vw, (min-width: 768px) 70vw, 100vw" loading="lazy" />
-        </div>
-        <div class="pf-about__text">
-          <h2 id="about-heading" class="pf-heading">About Me</h2>
-          <p class="pf-about__bio">{about.text}</p>
-          <p class="pf-about__label">{about.missionLabel}</p>
-          <blockquote>{about.mission}</blockquote>
-        </div>
+    <section class="pf-contact pf-plum" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">{contact.heading}</h2>
+        <p class="pf-contact__text">{contact.text}</p>
       </div>
-    </section>
-
-    <section class="pf-lamplight" aria-labelledby="contact-heading">
-      <div class="pf-wrap pf-contact">
-        <div>
-          <h2 id="contact-heading" class="pf-heading pf-contact__heading">{contact.heading}</h2>
-          <p class="pf-contact__text">{contact.text}</p>
-        </div>
-        <div class="pf-contact__links">
-          <a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
-          <a class="pf-contact__email" href={EMAIL_HREF}>{EMAIL}</a>
-        </div>
+      <div>
+        <a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
+        <a class="pf-contact__email" href={EMAIL_HREF}>{EMAIL}</a>
       </div>
     </section>
   </main>
-
-  <footer class="pf-dark">
-    <div class="pf-wrap pf-footer">
-      <a class="pf-footer__name" href={HOME_URL} target="_blank" rel="noopener noreferrer">
-        {intro.name}<span class="sr-only"> (homepage, opens in a new tab)</span>
-      </a>
-      <p>{footerLine}</p>
-    </div>
-  </footer>
 </Base>

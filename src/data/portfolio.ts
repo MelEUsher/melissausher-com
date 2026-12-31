@@ -22,8 +22,8 @@ export const portrait = {
 };
 
 export const about = {
-  heading: 'Meet Melissa',
-  text: 'I’m Melissa, a Gen X creator and entrepreneur with a systems-thinking brain and a practical streak. I like seeing how things work, how they connect to real life, and where the story is. I bring that whole-picture perspective along with my own personality to the camera.',
+  heading: 'Meet Mel',
+  text: 'I’m Mel, a Gen X creator and entrepreneur with a systems-thinking brain and a practical streak. I like seeing how things work, how they connect to real life, and where the story is. I bring that whole-picture perspective along with my own personality to the camera.',
 };
 
 export const pitchVideo = {

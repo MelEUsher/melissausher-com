@@ -43,6 +43,7 @@ test('every heading, line of copy, and label is there, in order, and nothing els
     ...card('Problem & Solution'),
     ...card('Clear Product Demo'),
     ...card('Relatable Everyday Story'),
+    `a: ${BUTTON}`,
     'h2: Product Photos',
     ...photo('Me with a product'),
     ...photo('Me with a product'),
@@ -89,14 +90,14 @@ test('one pitch, four product, and six photo spots, with nothing to play or focu
   }
 });
 
-test('the name opens the homepage in a new tab and says so, and all three email links match', async ({ page }) => {
+test('the name opens the homepage in a new tab and says so, and all four email links match', async ({ page }) => {
   await open(page, 1440);
   const name = page.getByRole('banner').getByRole('link', { name: NAME_LINK, exact: true });
   await expect(name).toHaveAttribute('href', 'https://melissausher.com/');
   await expect(name).toHaveAttribute('target', '_blank');
   await expect(name).toHaveAttribute('rel', 'noopener noreferrer');
   const hrefs = await page.$$eval('a[href^="mailto:"]', (els) => els.map((e) => e.getAttribute('href')));
-  expect(hrefs).toEqual([MAILTO, MAILTO, MAILTO]);
+  expect(hrefs).toEqual([MAILTO, MAILTO, MAILTO, MAILTO]);
 });
 
 test('nothing loads from outside the site, and only this page’s two fonts load', async ({ page, baseURL }) => {
@@ -230,7 +231,7 @@ test('keyboard: every link is reached in order with a 3px outline that suits its
   const plum = 'rgb(58, 20, 49)';
   const white = 'rgb(255, 251, 252)';
   const seen: string[][] = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     await page.keyboard.press('Tab');
     seen.push(
       await page.locator(':focus').evaluate((el) => {
@@ -244,9 +245,10 @@ test('keyboard: every link is reached in order with a 3px outline that suits its
     [NAME_LINK, 'solid', '3px', white],
     [BUTTON, 'solid', '3px', plum],
     [BUTTON, 'solid', '3px', white],
+    [BUTTON, 'solid', '3px', white],
     ['ugcbymelusher@gmail.com', 'solid', '3px', white],
   ]);
-  await expect(page.locator('a')).toHaveCount(5);
+  await expect(page.locator('a')).toHaveCount(6);
 });
 
 test('no animations, transitions, or smooth scrolling', async ({ page }) => {

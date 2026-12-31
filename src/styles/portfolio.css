@@ -223,6 +223,10 @@
 
 /* ---------- What I Can Do for Brands ---------- */
 
+.pf-skills {
+  padding-bottom: 0.75rem;
+}
+
 .portfolio-page .pf-skills > h2 {
   padding: 5.75rem var(--pf-side) 1.5rem;
   font-size: 2.25rem;
@@ -311,6 +315,20 @@
 .pf-card:nth-child(4) .pf-spot::after {
   inset: 76% 0 0;
   background: var(--pf-mid);
+}
+
+/* A text link, lighter than the buttons at the top and bottom of the page. */
+.pf-skills__email {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin: 0.75rem auto 0;
+  color: var(--pf-peach);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ---------- Product Photos ---------- */
@@ -519,7 +537,7 @@
   }
 
   .pf-skills {
-    padding: 0 var(--pf-side) calc(72 * var(--pf-u));
+    padding: 0 var(--pf-side) calc(32 * var(--pf-u));
   }
 
   .portfolio-page .pf-skills > h2 {
@@ -545,6 +563,11 @@
   /* Two lines: the first word, then the rest. */
   .pf-card h3 > span + span {
     display: inline;
+  }
+
+  .pf-skills__email {
+    margin-block: calc(28 * var(--pf-u)) 0;
+    font-size: max(1.0625rem, 22 * var(--pf-u));
   }
 
   .pf-photos {

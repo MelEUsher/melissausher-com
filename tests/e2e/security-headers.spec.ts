@@ -24,7 +24,7 @@ const installViolationRecorder = (page: Page) =>
   });
 
 test('security headers are served on every page', async ({ request }) => {
-  for (const path of ['/engineer-showcase/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/Melissa-Usher-Resume.pdf']) {
+  for (const path of ['/creator-portfolio/', '/engineer-showcase/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/Melissa-Usher-Resume.pdf']) {
     const res = await request.get(path);
     const h = res.headers();
     expect(h['content-security-policy'], path).toContain("script-src 'self'");
@@ -72,7 +72,7 @@ test('no CSP violations or console errors across the page and its features', asy
   expect(problems).toEqual([]);
 });
 
-for (const path of ['/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/not-sent/']) {
+for (const path of ['/', '/creator-portfolio/', '/engineer-showcase/resume/', '/engineer-showcase/sent/', '/engineer-showcase/not-sent/']) {
   test(`no CSP violations on ${path}`, async ({ page }) => {
     await installViolationRecorder(page);
     const problems = watch(page);

@@ -1,0 +1,634 @@
+/* Creator portfolio. Its look is its own, separate from the homepage and the
+   engineer showcase, so every rule is scoped to .portfolio-page or a pf- class.
+   Unlayered, so it wins over the shared layers in global.css.
+
+   Phone layout first. From 48em (768px) the desktop layout takes over: its
+   sizes are the 1440px design multiplied by --pf-u, which is one pixel at
+   1440px and shrinks with the window. Sizes stop growing at 1440px. */
+
+.portfolio-page {
+  --pf-plum: #3A1431;
+  --pf-mid: #5E2E52;
+  --pf-peach: #FFC791;
+  --pf-pale: #F6EFF3;
+  --pf-blue: #DCE7EE;
+  --pf-steel: #A9C4D4;
+  --pf-pink: #E3C9D8;
+  --pf-white: #FFFBFC;
+  --pf-side: 1.25rem;
+
+  background: var(--pf-pale);
+  color: var(--pf-plum);
+  font-family: "Hanken Grotesk Variable", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.portfolio-page :is(h1, h2, h3),
+.pf-header__name {
+  font-family: "Besley Variable", Georgia, serif;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.portfolio-page h2 {
+  font-size: 1.9375rem;
+  line-height: 1.1;
+}
+
+.portfolio-page p {
+  text-wrap: pretty;
+}
+
+.portfolio-page .pf-spot--pitch .pf-spot__note {
+  text-wrap: balance;
+}
+
+.portfolio-page :focus-visible {
+  outline: 3px solid var(--pf-plum);
+  outline-offset: 3px;
+}
+
+.portfolio-page .pf-plum :focus-visible,
+.portfolio-page .skip-link:focus-visible {
+  outline-color: var(--pf-white);
+}
+
+/* The phone header leaves exactly 3px around the name for its outline. */
+.portfolio-page .pf-header__name:focus-visible {
+  outline-offset: 0;
+}
+
+.portfolio-page main:focus-visible {
+  outline: none;
+}
+
+.portfolio-page .skip-link {
+  background: var(--pf-peach);
+  color: var(--pf-plum);
+  border-radius: 0;
+}
+
+.pf-plum {
+  background: var(--pf-plum);
+  color: var(--pf-white);
+}
+
+/* Text with chosen line breaks: each span is a line. */
+.pf-lines > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.pf-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  background: var(--pf-plum);
+  color: var(--pf-white);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ---------- Header and opening ---------- */
+
+.pf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.625rem;
+  padding: 0.1875rem var(--pf-side);
+}
+
+.pf-header__name {
+  padding-block: 0.375rem;
+  font-size: 2.0625rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-header__role {
+  padding-bottom: 0.375rem;
+  color: var(--pf-peach);
+  font-size: 0.96875rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-hero {
+  background: var(--pf-peach);
+}
+
+.pf-hero__photo img {
+  display: block;
+  width: 100%;
+  /* Grows with the width, so the crop always holds the whole face. */
+  height: max(18.125rem, 74.3vw);
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.pf-hero__panel {
+  padding: 0.875rem var(--pf-side) 1.125rem;
+}
+
+.portfolio-page h1 {
+  font-size: clamp(2.125rem, 1.554rem + 2.857vw, 2.25rem);
+  line-height: 1.04;
+}
+
+.pf-hero__text {
+  margin-block: 0.5rem 0.75rem;
+  font-size: 1.03125rem;
+  line-height: 1.35;
+}
+
+/* ---------- Labeled spots for videos and photos ----------
+   The shapes are pseudo-elements behind the label. Keep plum and mid shapes
+   clear of the label, which is plum too. */
+
+.pf-spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 9 / 16;
+  border: 3px dashed var(--pf-plum);
+  background: var(--pf-pale);
+  color: var(--pf-plum);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.pf-spot::before,
+.pf-spot::after {
+  position: absolute;
+  z-index: -1;
+}
+
+.pf-spot__note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ---------- Meet Mel ---------- */
+
+.pf-about {
+  padding: 1.625rem var(--pf-side) 0;
+}
+
+.pf-about__text {
+  margin-block: 0.625rem 1.375rem;
+}
+
+/* Hangs into the plum section below. */
+.pf-spot--pitch {
+  z-index: 1;
+  width: min(66%, 21.25rem);
+  margin: 0 auto -4rem;
+  padding-inline: 1rem;
+  background: var(--pf-white);
+}
+
+.pf-spot--pitch::before {
+  content: "";
+  inset: 0 0 auto;
+  height: 22%;
+  background: var(--pf-peach);
+}
+
+.pf-spot--pitch::after {
+  content: "";
+  top: 74%;
+  left: -10%;
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-pink);
+}
+
+/* ---------- What I Can Do for Brands ---------- */
+
+.pf-skills {
+  padding-bottom: 0.75rem;
+}
+
+.portfolio-page .pf-skills > h2 {
+  padding: 5.75rem var(--pf-side) 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.06;
+}
+
+.pf-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Subgrid keeps the headings in a row on the same baseline. */
+.pf-card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.875rem;
+  padding: 1.375rem 0.75rem 1rem;
+  color: var(--pf-plum);
+}
+
+.pf-card h3 {
+  align-self: end;
+  font-size: clamp(1.125rem, -0.321rem + 7.857vw, 1.59375rem);
+  line-height: 1.02;
+}
+
+.pf-card .pf-spot::before,
+.pf-card .pf-spot::after {
+  content: "";
+}
+
+.pf-card:nth-child(1) { background: var(--pf-peach); }
+.pf-card:nth-child(2) { background: var(--pf-blue); }
+.pf-card:nth-child(3) { background: var(--pf-white); }
+.pf-card:nth-child(4) { background: var(--pf-pink); }
+
+.pf-card:nth-child(1) .pf-spot::before {
+  top: -16%;
+  right: -38%;
+  width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-peach);
+}
+
+.pf-card:nth-child(1) .pf-spot::after {
+  inset: 0;
+  background: linear-gradient(162deg, transparent 76%, var(--pf-plum) 76.2%);
+}
+
+.pf-card:nth-child(2) .pf-spot::before {
+  inset: 0;
+  background: linear-gradient(152deg, transparent 67%, var(--pf-steel) 67.2%);
+}
+
+.pf-card:nth-child(2) .pf-spot::after {
+  inset: 0 0 auto;
+  height: 17%;
+  background: var(--pf-plum);
+}
+
+.pf-card:nth-child(3) .pf-spot::before {
+  top: 18%;
+  left: -70%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-pink);
+}
+
+.pf-card:nth-child(3) .pf-spot::after {
+  top: 7%;
+  right: 9%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pf-mid);
+}
+
+.pf-card:nth-child(4) .pf-spot::before {
+  inset: 0 0 68%;
+  background: repeating-linear-gradient(90deg, var(--pf-peach) 0 10%, transparent 10% 20%);
+}
+
+.pf-card:nth-child(4) .pf-spot::after {
+  inset: 76% 0 0;
+  background: var(--pf-mid);
+}
+
+/* A text link, lighter than the buttons at the top and bottom of the page. */
+.pf-skills__email {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin: 0.75rem auto 0;
+  color: var(--pf-peach);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Product Photos ---------- */
+
+.pf-photos {
+  padding: 1.625rem 0.75rem 1.75rem;
+  background: var(--pf-blue);
+}
+
+.pf-photos h2 {
+  margin: 0 0.5rem 1rem;
+}
+
+.pf-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pf-spot--photo {
+  aspect-ratio: 4 / 5;
+  padding-inline: 0.25rem;
+  border-width: 2px;
+  background: var(--pf-white);
+  font-size: 1.03125rem;
+  line-height: 1.12;
+}
+
+.pf-spot--photo .pf-spot__note {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.pf-spot--photo::before {
+  content: "";
+  inset: 82% 0 0;
+  background: var(--pf-peach);
+}
+
+.pf-spot--photo:is(:nth-child(2), :nth-child(4))::before { background: var(--pf-pink); }
+.pf-spot--photo:is(:nth-child(3), :nth-child(5))::before { background: var(--pf-steel); }
+
+/* ---------- Contact ---------- */
+
+.pf-contact {
+  padding: 1.875rem var(--pf-side) 1.375rem;
+}
+
+.pf-contact h2 {
+  margin-bottom: 0.625rem;
+  color: var(--pf-peach);
+}
+
+.pf-contact .pf-button {
+  margin-block: 1.125rem 0.25rem;
+  background: var(--pf-peach);
+  color: var(--pf-plum);
+}
+
+.pf-contact__email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ---------- Very narrow screens ---------- */
+
+@media (max-width: 18.74em) {
+  .pf-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .pf-photos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Desktop layout ---------- */
+
+@media (min-width: 48em) {
+  .portfolio-page {
+    --pf-u: min(100vw / 1440, 0.0625rem);
+    --pf-header: calc(182 * var(--pf-u));
+    /* 72px at 1440px; past that, whatever centers 1296px of content. */
+    --pf-side: max(72 * var(--pf-u), 50% - 40.5rem);
+  }
+
+  .portfolio-page h2 {
+    font-size: calc(58 * var(--pf-u));
+  }
+
+  .pf-button {
+    min-height: max(3rem, 60 * var(--pf-u));
+    padding-inline: calc(34 * var(--pf-u));
+    font-size: max(1.0625rem, 21 * var(--pf-u));
+  }
+
+  .pf-header {
+    flex-flow: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    row-gap: calc(14 * var(--pf-u));
+    height: var(--pf-header);
+    padding-block: calc(28 * var(--pf-u)) 0;
+  }
+
+  .pf-header__name {
+    padding: 0;
+    font-size: calc(88 * var(--pf-u));
+  }
+
+  .portfolio-page .pf-header__name:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .pf-header__role {
+    padding: 0;
+    font-size: max(0.875rem, 26 * var(--pf-u));
+  }
+
+  /* The photo runs up beside the header, so the two together are its height. */
+  .pf-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(576 * var(--pf-u));
+    padding-left: var(--pf-side);
+  }
+
+  .pf-hero__photo {
+    position: relative;
+    grid-area: 1 / 2;
+    margin-top: calc(-1 * var(--pf-header));
+  }
+
+  .pf-hero__photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .pf-hero__panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: calc(720 * var(--pf-u) - var(--pf-header));
+    padding: 0 calc(40 * var(--pf-u)) 0 0;
+  }
+
+  .portfolio-page h1 {
+    max-width: 9.17em;
+    font-size: calc(82 * var(--pf-u));
+    line-height: 1;
+  }
+
+  .portfolio-page .pf-hero__text {
+    text-wrap: balance;
+  }
+
+  .pf-hero__text {
+    max-width: 27.5em;
+    margin-block: calc(32 * var(--pf-u));
+    font-size: max(1.0625rem, 24 * var(--pf-u));
+  }
+
+  .pf-spot {
+    border-width: 4px;
+    font-size: max(1.0625rem, 30 * var(--pf-u));
+  }
+
+  .pf-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(90 * var(--pf-u));
+    align-items: center;
+    padding-top: calc(64 * var(--pf-u));
+  }
+
+  .portfolio-page .pf-about h2 {
+    font-size: calc(72 * var(--pf-u));
+  }
+
+  .pf-about__text {
+    max-width: 25.8em;
+    margin-block: calc(28 * var(--pf-u)) 0;
+    font-size: max(1.0625rem, 31 * var(--pf-u));
+  }
+
+  .pf-spot--pitch {
+    width: max(12.5rem, 340 * var(--pf-u));
+    /* 64px at 768px, rising to 90px at 1440px. */
+    margin: 0 0 calc(-1 * clamp(4rem, 2.143rem + 3.869vw, 5.625rem));
+  }
+
+  .pf-spot--pitch .pf-spot__note {
+    margin-top: calc(14 * var(--pf-u));
+    font-size: max(0.875rem, 22 * var(--pf-u));
+  }
+
+  .pf-skills {
+    padding: 0 var(--pf-side) calc(32 * var(--pf-u));
+  }
+
+  .portfolio-page .pf-skills > h2 {
+    padding: calc(72 * var(--pf-u)) 0 calc(36 * var(--pf-u));
+    font-size: calc(64 * var(--pf-u));
+  }
+
+  .pf-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: calc(20 * var(--pf-u));
+  }
+
+  .pf-card {
+    row-gap: calc(20 * var(--pf-u));
+    padding: calc(26 * var(--pf-u)) calc(15 * var(--pf-u)) calc(15 * var(--pf-u));
+  }
+
+  .pf-card h3 {
+    font-size: max(1.125rem, 34.5 * var(--pf-u));
+    line-height: 1.04;
+  }
+
+  /* Two lines: the first word, then the rest. */
+  .pf-card h3 > span + span {
+    display: inline;
+  }
+
+  .pf-skills__email {
+    margin-block: calc(28 * var(--pf-u)) 0;
+    font-size: max(1.0625rem, 22 * var(--pf-u));
+  }
+
+  .pf-photos {
+    padding: calc(64 * var(--pf-u)) var(--pf-side) calc(72 * var(--pf-u));
+  }
+
+  .pf-photos h2 {
+    margin: 0 0 calc(32 * var(--pf-u));
+  }
+
+  .pf-photos__grid {
+    gap: calc(16 * var(--pf-u));
+  }
+
+  .pf-spot--photo {
+    border-width: 3px;
+    font-size: 1.4375rem;
+  }
+
+  .pf-spot--photo .pf-spot__note {
+    margin-top: calc(10 * var(--pf-u));
+    font-size: 1.125rem;
+  }
+
+  .pf-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: calc(40 * var(--pf-u));
+    align-items: center;
+    padding-block: calc(64 * var(--pf-u));
+  }
+
+  .pf-contact h2 {
+    margin: 0;
+  }
+
+  .pf-contact__text {
+    margin-top: calc(14 * var(--pf-u));
+    font-size: max(1.0625rem, 24 * var(--pf-u));
+  }
+
+  .pf-contact .pf-button {
+    margin-block: 0 0.5rem;
+  }
+
+  .pf-contact__email {
+    margin-bottom: -0.5rem;
+    font-size: max(1.0625rem, 20 * var(--pf-u));
+  }
+}
+
+@media (min-width: 64em) {
+  .pf-photos__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pf-spot--photo {
+    font-size: max(1.0625rem, 23 * var(--pf-u));
+  }
+
+  .pf-spot--photo .pf-spot__note {
+    font-size: max(0.875rem, 18 * var(--pf-u));
+  }
+}

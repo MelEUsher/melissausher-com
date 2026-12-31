@@ -11,6 +11,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         ![
+          '/creator-portfolio/',
           '/engineer-showcase/resume/',
           '/engineer-showcase/sent/',
           '/engineer-showcase/not-sent/',

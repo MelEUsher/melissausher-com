@@ -1,16 +1,97 @@
 ---
-import '@fontsource/caveat/latin-600.css';
-import '../../styles/home.css';
+import '@fontsource-variable/besley/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../../styles/portfolio.css';
 
+import { Picture } from 'astro:assets';
+
+import { about, contact, EMAIL, EMAIL_BUTTON, EMAIL_HREF, intro, photos, pitchVideo, portrait, skills } from '../../data/portfolio';
 import Base from '../../layouts/Base.astro';
-import { site } from '../../data/home';
-
-// Mel's ruling, 2026-12-19: until the creator portfolio is built, this page
-// carries only the under-construction message, in the homepage banner's style.
+import { HOME_URL } from '../../lib/site';
 ---
 
-<Base title="Creator Portfolio, Melissa Usher" bodyClass="home-page">
+<Base title="Creator Portfolio, Melissa Usher" description={intro.text} bodyClass="portfolio-page" noindex>
+  <header class="pf-header pf-plum">
+    <a class="pf-header__name" href={HOME_URL} target="_blank" rel="noopener noreferrer"
+      >{intro.name}<span class="sr-only"> (homepage, opens in a new tab)</span></a
+    >
+    <p class="pf-header__role">{intro.role}</p>
+  </header>
+
   <main id="main" tabindex="-1">
-    <h1 class="home-banner">{site.banner}</h1>
+    <section class="pf-hero" aria-labelledby="headline">
+      <div class="pf-hero__photo">
+        <Picture
+          src={portrait.src}
+          alt={portrait.alt}
+          formats={['webp']}
+          fallbackFormat="jpg"
+          width={720}
+          widths={[480, 720, 960]}
+          quality={70}
+          sizes="(min-width: 90em) 576px, (min-width: 48em) 40vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="pf-hero__panel">
+        <h1 id="headline">{intro.headline}</h1>
+        <p class="pf-hero__text">{intro.text}</p>
+        <a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
+      </div>
+    </section>
+
+    <section class="pf-about" aria-labelledby="about-heading">
+      <div>
+        <h2 id="about-heading">{about.heading}</h2>
+        <p class="pf-about__text">{about.text}</p>
+      </div>
+      <div class="pf-spot pf-spot--pitch">
+        <p class="pf-lines">{pitchVideo.label.map((line) => <><span>{line}</span>{' '}</>)}</p>
+        <p class="pf-spot__note">{pitchVideo.note}</p>
+      </div>
+    </section>
+
+    <section class="pf-skills pf-plum" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{skills.heading}</h2>
+      <ul class="pf-cards" role="list">
+        {
+          skills.cards.map(({ title, label }) => (
+            <li class="pf-card">
+              <h3 class="pf-lines">{title.map((line) => <><span>{line}</span>{' '}</>)}</h3>
+              <div class="pf-spot">
+                <p class="pf-lines">{label.map((line) => <><span>{line}</span>{' '}</>)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="pf-skills__email" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
+    </section>
+
+    <section class="pf-photos" aria-labelledby="photos-heading">
+      <h2 id="photos-heading">{photos.heading}</h2>
+      <ul class="pf-photos__grid" role="list">
+        {
+          photos.items.map(({ label, note }) => (
+            <li class="pf-spot pf-spot--photo">
+              <p class="pf-lines">{label.map((line) => <><span>{line}</span>{' '}</>)}</p>
+              <p class="pf-spot__note">{note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="pf-contact pf-plum" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">{contact.heading}</h2>
+        <p class="pf-contact__text">{contact.text}</p>
+      </div>
+      <div>
+        <a class="pf-button" href={EMAIL_HREF}>{EMAIL_BUTTON}</a>
+        <a class="pf-contact__email" href={EMAIL_HREF}>{EMAIL}</a>
+      </div>
+    </section>
   </main>
 </Base>
